@@ -1,0 +1,14 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  Main Palette  -->
+    <Color x:Key="PrimaryColour">#2D5F3F</Color>
+    <Color x:Key="SecondaryColour">#153315</Color>
+    <Color x:Key="BackgroundColour">#F8F8F6</Color>
+
+
+    <!--  Brushes  -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColour}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColour}" />
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColour}" />
+
+</ResourceDictionary>
