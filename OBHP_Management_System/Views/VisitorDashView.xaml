@@ -47,6 +47,74 @@
 
         <!--  Row 1  -->
         <!--  Hero Section  -->
+        <StackPanel
+            Grid.Row="1"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource PrimaryFontFamily}"
+                FontSize="50"
+                FontWeight="Bold"
+                Foreground="{StaticResource PrimaryBrush}"
+                Text="Welcome to Onewhero Bay" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource PrimaryFontFamily}"
+                FontSize="20"
+                FontWeight="Medium"
+                Foreground="{StaticResource PrimaryBrush}"
+                Text="Experience the wonders of Northland" />
+            <UniformGrid
+                Margin="0,20,0,0"
+                HorizontalAlignment="Center"
+                Columns="3">
+                <Border Style="{StaticResource MiniCard}">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource MiniCardTitle}" Text="Open Today" />
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            Style="{StaticResource MiniCardText}"
+                            Text="8:00 AM - 8:00 PM" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource MiniCard}">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource MiniCardTitle}" Text="5 Events" />
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            Style="{StaticResource MiniCardText}"
+                            Text="This Week" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource MiniCard}">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource MiniCardTitle}" Text="Free Entry" />
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            Style="{StaticResource MiniCardText}"
+                            Text="Children Under 5" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
 
+
+        </StackPanel>
+
+        <!--  Row 2  -->
+        <!--  Quick Actions  -->
+        <Grid Grid.Row="2" Margin="40,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                FontFamily="{StaticResource PrimaryFontFamily}"
+                FontSize="25"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource PrimaryBrush}"
+                Text="Quick Actions" />
+            
+        </Grid>
     </Grid>
 </Window>
