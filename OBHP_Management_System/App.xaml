@@ -10,6 +10,7 @@
                 <ResourceDictionary Source="/Styles/Colours.xaml" />
                 <ResourceDictionary Source="/Styles/Typography.xaml" />
                 <ResourceDictionary Source="/Styles/Buttons.xaml" />
+                <ResourceDictionary Source="/Styles/MiniCard.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
