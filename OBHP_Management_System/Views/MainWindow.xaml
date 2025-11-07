@@ -93,7 +93,7 @@
                 HorizontalAlignment="Center"
                 Cursor="Hand"
                 FontWeight="SemiBold"
-                Foreground="#1B4D3E"
+                Foreground="{StaticResource PrimaryBrush}"
                 Text="Create an account"
                 TextDecorations="Underline">
                 <TextBlock.InputBindings>
