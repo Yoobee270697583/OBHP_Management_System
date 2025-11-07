@@ -2,7 +2,7 @@
 
     <!--  color & shadow definitions  -->
     <SolidColorBrush x:Key="CardBackground" Color="White" />
-    <SolidColorBrush x:Key="CardTitleColor" Color="#215A3E" />
+    <SolidColorBrush x:Key="CardTitleColor" Color="{StaticResource PrimaryColour}" />
     <SolidColorBrush x:Key="CardTextColor" Color="#6C7A80" />
 
     <DropShadowEffect
