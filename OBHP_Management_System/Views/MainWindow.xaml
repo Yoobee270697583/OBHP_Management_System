@@ -25,7 +25,7 @@
             Height="Auto"
             Padding="12"
             HorizontalAlignment="Center"
-            Background="{StaticResource SecondaryBrush}"
+            Background="{StaticResource PrimaryBrush}"
             FontSize="14"
             FontWeight="SemiBold"
             Foreground="White"
