@@ -25,7 +25,7 @@
             Height="Auto"
             Padding="12"
             HorizontalAlignment="Center"
-            Background="{StaticResource SecondaryBrush}"
+            Background="{StaticResource PrimaryBrush}"
             FontSize="14"
             FontWeight="SemiBold"
             Foreground="White"
@@ -93,7 +93,7 @@
                 HorizontalAlignment="Center"
                 Cursor="Hand"
                 FontWeight="SemiBold"
-                Foreground="#1B4D3E"
+                Foreground="{StaticResource PrimaryBrush}"
                 Text="Create an account"
                 TextDecorations="Underline">
                 <TextBlock.InputBindings>
