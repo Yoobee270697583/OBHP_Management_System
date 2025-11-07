@@ -12,7 +12,7 @@
         x:Key="PrimaryButton"
         BasedOn="{StaticResource BaseButton}"
         TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource SecondaryBrush}" />
+        <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
         <Setter Property="Foreground" Value="White" />
     </Style>
     <Style
@@ -20,8 +20,8 @@
         BasedOn="{StaticResource BaseButton}"
         TargetType="Button">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource SecondaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
         <Setter Property="BorderThickness" Value="2" />
-        <Setter Property="Foreground" Value="{StaticResource SecondaryBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
     </Style>
 </ResourceDictionary>
