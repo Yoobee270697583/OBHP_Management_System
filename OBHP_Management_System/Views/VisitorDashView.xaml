@@ -14,8 +14,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="70" />
             <RowDefinition Height="2*" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="1.5*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -110,6 +110,7 @@
             </Grid.RowDefinitions>
             <!--  Section Title  -->
             <TextBlock
+                Padding="0,20,0,15"
                 FontFamily="{StaticResource PrimaryFontFamily}"
                 FontSize="25"
                 FontWeight="Medium"
@@ -220,6 +221,116 @@
 
                     </Grid>
                 </Border>
+            </UniformGrid>
+
+
+
+        </Grid>
+
+        <!--  Row 3  -->
+        <!--  Featured Events  -->
+        <Grid Grid.Row="3" Margin="40,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <!--  Section Title  -->
+            <TextBlock
+                Padding="0,20,0,15"
+                FontFamily="{StaticResource PrimaryFontFamily}"
+                FontSize="25"
+                FontWeight="Medium"
+                Foreground="{StaticResource PrimaryBrush}"
+                Text="Featured Events" />
+            <!--  Section Cards  -->
+
+            <UniformGrid
+                Grid.Row="1"
+                Width="Auto"
+                Height="Auto"
+                HorizontalAlignment="Stretch"
+                Columns="2">
+                <!--  Event Card  -->
+                <Border Style="{StaticResource FeaturedEventCard}">
+                    <Grid VerticalAlignment="Stretch">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+
+                        <StackPanel Grid.Row="1">
+                            <TextBlock
+                                Margin="0,0,0,10"
+                                Style="{StaticResource FeaturedEventCardTitle}"
+                                Text="Kiwi House Night Tour" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Segoe Fluent Icons"
+                                    FontSize="10"
+                                    FontWeight="Bold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="&#xE787;" />
+                                <TextBlock Style="{StaticResource FeaturedEventDate}" Text="Dec 18th , 2025 - 7:00 PM" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource FeaturedEventText}"
+                                Text="See our nocturnal kiwis in action during this exclusive evening experience"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button
+                            Grid.Row="2"
+                            Content="Book Now"
+                            Style="{StaticResource QuickActionButton}" />
+                    </Grid>
+                </Border>
+                <!--  Event Card  -->
+                <Border Style="{StaticResource FeaturedEventCard}">
+                    <Grid VerticalAlignment="Stretch">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+
+                        <StackPanel Grid.Row="1">
+                            <TextBlock
+                                Margin="0,0,0,10"
+                                Style="{StaticResource FeaturedEventCardTitle}"
+                                Text="Reptile Encounter" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Segoe Fluent Icons"
+                                    FontSize="10"
+                                    FontWeight="Bold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="&#xE787;" />
+                                <TextBlock Style="{StaticResource FeaturedEventDate}" Text="Dec 19th , 2025 - 6:00 PM" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource FeaturedEventText}"
+                                Text="Get up close with native reptiles and learn about conservation"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button
+                            Grid.Row="2"
+                            Content="Book Now"
+                            Style="{StaticResource QuickActionButton}" />
+                    </Grid>
+                </Border>
+
             </UniformGrid>
 
 
