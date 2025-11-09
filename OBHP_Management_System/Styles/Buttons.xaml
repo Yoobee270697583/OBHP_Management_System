@@ -8,6 +8,7 @@
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
 
+    <!--Green Button w/White Text-->
     <Style
         x:Key="PrimaryButton"
         BasedOn="{StaticResource BaseButton}"
@@ -42,6 +43,8 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <!--Transparent Button w/Green Text, Green Border Outline-->
     <Style
         x:Key="SecondaryButton"
         BasedOn="{StaticResource BaseButton}"
@@ -64,6 +67,8 @@
             </Setter.Value>
         </Setter>
     </Style>
+    
+    
     <Style x:Key="NavButton" TargetType="Button">
         <Setter Property="Margin" Value="6,8" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />

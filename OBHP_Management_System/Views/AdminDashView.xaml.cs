@@ -17,7 +17,7 @@ namespace OBHP_Management_System.Views
     /// <summary>
     /// Interaction logic for AdminDashView.xaml
     /// </summary>
-    public partial class AdminDashView : Window
+    public partial class AdminDashView : UserControl
     {
         public AdminDashView()
         {
