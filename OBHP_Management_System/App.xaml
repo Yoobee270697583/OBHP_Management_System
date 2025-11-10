@@ -12,6 +12,7 @@
                 <ResourceDictionary Source="/Styles/Buttons.xaml" />
                 <ResourceDictionary Source="/Styles/MiniCard.xaml" />
                 <ResourceDictionary Source="/Styles/QuickActionCard.xaml" />
+                <ResourceDictionary Source="/Styles/FeaturedEventCard.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
