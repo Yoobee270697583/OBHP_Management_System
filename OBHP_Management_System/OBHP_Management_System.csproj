@@ -13,7 +13,7 @@
     <None Remove="Fonts\Poppins-Medium.ttf" />
     <None Remove="Fonts\Poppins-Regular.ttf" />
     <None Remove="Fonts\Poppins-SemiBold.ttf" />
-    <None Remove="Images\OBHP_2048.png" />
+    <None Remove="Images\OBHP_LOGO.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -25,9 +25,15 @@
     <Resource Include="Fonts\Poppins-Medium.ttf" />
     <Resource Include="Fonts\Poppins-Regular.ttf" />
     <Resource Include="Fonts\Poppins-SemiBold.ttf" />
-    <Resource Include="Images\OBHP_2048.png">
+    <Resource Include="Images\OBHP_LOGO.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Styles\StatCard.xaml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Page>
   </ItemGroup>
 
 </Project>

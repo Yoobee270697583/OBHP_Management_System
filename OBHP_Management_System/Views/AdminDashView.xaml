@@ -1,12 +1,231 @@
-﻿<Window x:Class="OBHP_Management_System.Views.AdminDashView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:OBHP_Management_System.Views"
-        mc:Ignorable="d"
-        Title="AdminDashView" Height="450" Width="800">
-    <Grid>
+﻿<UserControl x:Class="OBHP_Management_System.Views.AdminDashView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1400" d:DesignHeight="750">
+
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Colours.xaml"/>
+                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Buttons.xaml"/>
+                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/MiniCard.xaml"/>
+                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/QuickActionCard.xaml"/>
+                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/StatCard.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Page background colour -->
+    <Border Background="{StaticResource BackgroundBrush}">
         
-    </Grid>
-</Window>
+        <!-- Page Grid: 
+        Row 0 = top bar 
+        Row 1 = body (sidebar + main card) -->
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/><!-- Top bar -->
+                <RowDefinition Height="*"/><!-- Body -->
+            </Grid.RowDefinitions>
+
+            <!-- ===================== ROW 0: TOP BAR ===================== -->
+            <Grid 
+                Grid.Row="0" 
+                Background="{StaticResource PrimaryBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Title -->
+                <TextBlock Text="Admin Dashboard"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           Margin="50,12,0,12"
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+
+                <!-- Avatar + Name/Role -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock 
+                            Text="John Smith" 
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            FontSize="16"/>
+                        <TextBlock 
+                            Text="Park Lead"  
+                            Foreground="White"/>
+                    </StackPanel>
+                    <Ellipse Width="60" Height="60"
+                             Fill="{StaticResource SecondaryBrush}"
+                             Margin="40,0,50,0"/>
+                </StackPanel>
+            </Grid><!-- ====== End of Row 0 Top Bar ====== -->
+           
+
+            <!-- ===================== ROW 1: BODY ===================== -->
+            <Grid Grid.Row="1" Margin="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="260"/> <!-- Sidebar -->
+                    <ColumnDefinition Width="*"/> <!-- Main Card -->
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar -->
+                <Border Style="{StaticResource QuickActionCard}"
+                        Grid.Column="0" 
+                        Background="White"
+                        CornerRadius="10"
+                        BorderBrush="#15000000"
+                        BorderThickness="1">
+                    
+                    <Grid Margin="16,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="1">
+                            <Button Content="Dashboard" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10"/>
+                            <Button Content="Visitors"  Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
+                            <Button Content="Events"    Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
+                            <Button Content="Analytics" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
+                            <Button Content="Marketing" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
+                            <Button Content="Settings"  Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
+                        </StackPanel>
+
+                        <Button Grid.Row="2"
+                                Content="Logout"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="0,24,0,0"
+                                Foreground="#CC2020"
+                                BorderBrush="#CC2020">
+                        </Button>
+                    </Grid>
+                </Border><!-- End Of Sidebar -->
+
+                
+                <!-- Main Card -->
+                <Border Style="{StaticResource QuickActionCard}"
+                        Grid.Column="2"
+                        Background="White"
+                        CornerRadius="10"
+                        Padding="28"
+                        BorderBrush="#15000000"
+                        BorderThickness="1">
+
+                    <!-- Use Grid rows inside the main card -->
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/> <!-- Welcome -->
+                            <RowDefinition Height="Auto"/> <!-- Stat Cards -->
+                            <RowDefinition Height="*"/> <!-- Recent Activity -->
+                        </Grid.RowDefinitions>
+
+                        <!-- Welcome line -->
+                        <TextBlock 
+                            Grid.Row="0"
+                            Text="Welcome back, John"
+                            FontSize="50"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource PrimaryBrush}"
+                            Margin="0,0,0,18"/>
+
+                        <!-- Stat Cards -->
+                        <Grid Grid.Row="1" Margin="0,0,0,22">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Today’s Visitors -->
+                            <Border Grid.Column="0" Style="{StaticResource StatCard}">
+                                <StackPanel>
+                                    <TextBlock Text="Todays Visitors" Style="{StaticResource StatCardTitle}"/>
+                                    <TextBlock Text="250" Style="{StaticResource StatCardValue}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- spacer col 1 -->
+
+                            <!-- Active Bookings -->
+                            <Border Grid.Column="2" Style="{StaticResource StatCard}">
+                                <StackPanel>
+                                    <TextBlock Text="Active Bookings" Style="{StaticResource StatCardTitle}"/>
+                                    <TextBlock Text="38" Style="{StaticResource StatCardValue}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- spacer col 3 -->
+
+                            <!-- Revenue -->
+                            <Border Grid.Column="4" Style="{StaticResource StatCard}">
+                                <StackPanel>
+                                    <TextBlock Text="Revenue" Style="{StaticResource StatCardTitle}"/>
+                                    <TextBlock Text="$2.5k" Style="{StaticResource StatCardValue}"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid> <!-- End of Stat Cards -->
+
+                        <!-- Recent Activity -->
+                        <StackPanel Grid.Row="2">
+                            <TextBlock Text="Recent Activity"
+                                       Style="{StaticResource H3}"
+                                       Foreground="{StaticResource SecondaryBrush}"
+                                       Margin="0,0,0,12"/>
+
+                            <Border Style="{StaticResource QuickActionCard}" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="14" Height="14" Fill="{StaticResource SecondaryBrush}" Margin="6,6,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="New Event Booking" Style="{StaticResource QuickActionCardTitle}"/>
+                                        <TextBlock Text="Susan Jones — Booked an event for 30th August at 9am"
+                                                   Style="{StaticResource QuickActionCardText}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource QuickActionCard}" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="14" Height="14" Fill="{StaticResource SecondaryBrush}" Margin="6,6,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Visitor Registration" Style="{StaticResource QuickActionCardTitle}"/>
+                                        <TextBlock Text="Jerry Xeno — Registered as a new visitor"
+                                                   Style="{StaticResource QuickActionCardText}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource QuickActionCard}" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="14" Height="14" Fill="{StaticResource SecondaryBrush}" Margin="6,6,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Event Published" Style="{StaticResource QuickActionCardTitle}"/>
+                                        <TextBlock Text="Dr Mary Jane — Created a new event"
+                                                   Style="{StaticResource QuickActionCardText}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            
+                        </StackPanel> <!-- End Of Recent Activity -->
+                        
+                    </Grid> <!-- Main Card Grid Definition-->
+                    
+                </Border> <!-- End of Main Card-->
+                
+            </Grid> <!-- ===================== END OF ROW 1: BODY ===================== -->
+            
+        </Grid><!-- Screen Grid Definition-->
+        
+    </Border> <!-- Page Background (Backgrond Brush) -->
+    
+</UserControl>
