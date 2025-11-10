@@ -51,15 +51,15 @@
                 Text="Admin Login" />
             <StackPanel Margin="0,0,0,20">
 
-                <Label Style="{StaticResource InputLabel}" Content="Email" />
-                <TextBox Height="30"/>
-                
-                <Label Style="{StaticResource InputLabel}" Content="Password" />
+                <Label Content="Email" Style="{StaticResource InputLabel}" />
+                <TextBox Height="30" />
+
+                <Label Content="Password" Style="{StaticResource InputLabel}" />
                 <TextBox Height="30" />
 
 
             </StackPanel>
-            <Button Content="Login" Style="{StaticResource PrimaryButton}"/>
+            <Button Content="Login" Style="{StaticResource PrimaryButton}" />
 
 
         </StackPanel>
