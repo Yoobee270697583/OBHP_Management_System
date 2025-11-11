@@ -13,7 +13,7 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="70" />
+                <RowDefinition Height="120" />
                 <RowDefinition Height="500" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -22,12 +22,21 @@
 
             <!--  Row 0  -->
             <!--  Navigation Bar  -->
-            <Rectangle Grid.Row="0" Fill="{StaticResource PrimaryBrush}" />
             <Grid Grid.Row="0" Margin="40,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="2*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="3*" />
+                    <RowDefinition Height="2*" />
+                </Grid.RowDefinitions>
+                <Rectangle
+                    Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    Margin="-40,0,-40,0"
+                    Fill="{StaticResource PrimaryBrush}" />
+
                 <TextBlock
                     Grid.Column="0"
                     VerticalAlignment="Center"
@@ -44,6 +53,31 @@
                     <Button Content="Events" Style="{StaticResource NavButton}" />
                     <Button Content="Info" Style="{StaticResource NavButton}" />
                 </UniformGrid>
+
+                <Rectangle
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Margin="-40,0,-40,0"
+                    Fill="{StaticResource SecondaryBrush}" />
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+
+                    <TextBlock
+                        Foreground="White"
+                        Style="{StaticResource NavHeading}"
+                        Text="Placeholder Name" />
+                    <TextBlock
+                        Margin="10,0,0,0"
+                        FontFamily="Segoe Fluent Icons"
+                        FontSize="25"
+                        FontWeight="Medium"
+                        Foreground="White"
+                        Text="&#xE77B;" />
+                </StackPanel>
             </Grid>
 
             <!--  Row 1  -->
