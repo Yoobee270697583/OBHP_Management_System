@@ -14,7 +14,6 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="120" />
-                <RowDefinition Height="500" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -82,7 +81,7 @@
 
             <!--  Row 1  -->
             <!--  Hero Section  -->
-            <StackPanel
+            <!--<StackPanel
                 Grid.Row="1"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center">
@@ -134,11 +133,11 @@
                 </UniformGrid>
 
 
-            </StackPanel>
+            </StackPanel>-->
 
             <!--  Row 2  -->
             <!--  Quick Actions  -->
-            <Grid Grid.Row="2" Margin="40,20">
+            <Grid Grid.Row="1" Margin="40,20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
@@ -264,7 +263,7 @@
 
             <!--  Row 3  -->
             <!--  Featured Events  -->
-            <Grid Grid.Row="3" Margin="40,20">
+            <Grid Grid.Row="2" Margin="40,20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
@@ -387,7 +386,7 @@
 
             <!--  Row 4  -->
             <!--  Popular Attractions  -->
-            <Grid Grid.Row="4" Margin="40,20">
+            <Grid Grid.Row="3" Margin="40,20">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
