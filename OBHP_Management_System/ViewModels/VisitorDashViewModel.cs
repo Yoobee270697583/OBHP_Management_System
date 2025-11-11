@@ -1,0 +1,164 @@
+﻿using OBHP_Management_System.Models;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Windows.Input;
+
+namespace OBHP_Management_System.ViewModels
+{
+    public class VisitorDashViewModel : INotifyPropertyChanged
+    {
+        // ==================== INOTIFYPROPERTYCHANGED IMPLEMENTATION ====================
+        public event PropertyChangedEventHandler? PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        }
+
+        // ==================== PRIVATE FIELDS (BACKING FIELDS FOR PROPERTIES) ====================
+        private Visitor? _currentVisitor; // Holds the logged in visitor data
+        private object? _currentContent; // Current content area (Home/Events/Info)
+
+        // ==================== PUBLIC PROPERTIES (FOR DATA BINDING) ====================
+        // Current logged in visitor
+        public Visitor? CurrentVisitor
+        {
+            get => _currentVisitor;
+            set
+            {
+                _currentVisitor = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public object? CurrentContent
+        {
+            get => _currentContent;
+            set
+            {
+                _currentContent = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // ==================== OBSERVABLE COLLECTIONS (FOR LIST BINDING) ====================
+        // List of events shown in the featured events section
+        public ObservableCollection<Event> FeaturedEvents { get; set; }
+
+        // List of visitor's bookings (for "My Bookings" functionality)
+        public ObservableCollection<Booking> MyBookings { get; set; }
+
+        // List of popular attractions (hardcoded)
+        public ObservableCollection<string> PopularAttractions { get; set; }
+
+        // ==================== COMMANDS (FOR BUTTON BINDING) ====================
+        // Quick action commands
+        public ICommand RegisterForVisitCommand { get; set; }   // "Register Now" button
+        public ICommand ViewEventsCommand { get; set; }         // "View Events" button
+        public ICommand ViewParkInfoCommand { get; set; }       // "Learn More" button
+
+        // Navigation Commands - bound to nav bar buttons
+        public ICommand HomeCommand { get; set; }               // "Home" nav button
+        public ICommand EventsCommand { get; set; }             // "Events" nav button
+        public ICommand InfoCommand { get; set; }               // "Info" nav button
+
+        // Event Booking Commands - Bound to event cards
+        public ICommand BookEventCommand { get; set; }          // "Book Now" buttons on events
+        public ICommand ViewMyBookingsCommand { get; set; }     // View Booking History
+
+        // ==================== CONSTRUCTOR ====================
+        public VisitorDashViewModel()
+        {
+            InitializeCollections();    // Create empty collections
+            InitializeCommands();       // Set up all command bindings
+            LoadSampleData();           // Load Demo data for UI Testing
+            NavigateToHome();           // Start at home
+        }
+
+        // ==================== INITIALIZATION METHODS ====================
+
+        // Creates all the ObservableCollection instances
+        private void InitializeCollections()
+        {
+            // Initialize collections as empty - will be populated later
+        }
+
+        // Sets up all ICommand instances with RelayCommand
+        private void InitializeCommands()
+        {
+            // Create RelayCommand instances for each button/action
+        }
+
+        // Loads demo/sample data for development and testing
+        private void LoadSampleData()
+        {
+            // Add sample events, attractions, etc. for UI development
+        }
+
+        // ==================== NAVIGATION METHODS ====================
+        private void NavigateToHome()
+        {
+            // Handle Home navigation
+        }
+        private void NavigateToEvents()
+        {
+            // Handle Events navigation
+        }
+        private void NavigateToInfo()
+        {
+            // Handle Info navigation
+        }
+
+        // ==================== ACTION METHODS (COMMAND IMPLEMENTATIONS) ====================
+        private void RegisterForVisit()
+        {
+            // Navigate to registration/booking form
+        }
+        private void ViewAllEvents()
+        {
+            // Navigate to full events list
+        }
+        private void ViewParkInfo()
+        {
+            // Navigate to park information
+        }
+
+        // Event Booking Actions
+        private void BookEvent(object parameter)
+        {
+            // Handle event booking (parameter will be Event object)
+        }
+        private void ViewMyBookings()
+        {
+            // Show currentVisitors event booking history
+        }
+
+        // ==================== DATA LOADING METHODS ====================
+        private void LoadVisitorBookings()
+        {
+            // Load current visitors bookings
+        }
+        private void LoadFeaturedEvents()
+        {
+            // Load events for the featured section
+        }
+
+        // ==================== CANEXECUTE METHODS (COMMAND VALIDATION) ====================
+        private bool CanRegisterForVisit(object parameter)
+        {
+            // Return true if visitor can register
+            return true; // Until properly implemented
+        }
+        private bool CanBookEvent(object parameter)
+        {
+            // Check if event can be booked (not full, active, etc.)
+            return true; // Until properly implemented
+        }
+        private bool CanViewMyBookings(object parameter)
+        {
+            // Check if visitor has bookings to view
+            return true; // Until properly implemented
+
+        }
+    }
+}
