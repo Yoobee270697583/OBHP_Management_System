@@ -6,8 +6,8 @@
     xmlns:local="clr-namespace:OBHP_Management_System.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="VisitorDash"
-    Width="1280"
-    Height="Auto"
+    Width="1200"
+    Height="800"
     Background="{StaticResource BackgroundBrush}"
     mc:Ignorable="d">
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
