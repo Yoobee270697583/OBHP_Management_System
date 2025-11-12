@@ -47,6 +47,9 @@ namespace OBHP_Management_System.ViewModels
         // List of events shown in the featured events section
         public ObservableCollection<Event> FeaturedEvents { get; set; }
 
+        // List of All Events
+        public ObservableCollection<Event> AllEvents { get; set; }
+
         // List of visitor's bookings (for "My Bookings" functionality)
         public ObservableCollection<Booking> MyBookings { get; set; }
 
@@ -74,7 +77,7 @@ namespace OBHP_Management_System.ViewModels
             InitializeCollections();    // Create empty collections
             InitializeCommands();       // Set up all command bindings
             LoadSampleData();           // Load Demo data for UI Testing
-            NavigateToHome();           // Start at home
+            NavigateToEvents();           // Start at home
         }
 
         // ==================== INITIALIZATION METHODS ====================
@@ -83,6 +86,7 @@ namespace OBHP_Management_System.ViewModels
         private void InitializeCollections()
         {
             // Initialize collections as empty - will be populated later
+            AllEvents = new ObservableCollection<Event>();
             FeaturedEvents = new ObservableCollection<Event>();
             MyBookings = new ObservableCollection<Booking>();
             PopularAttractions = new ObservableCollection<string>();
@@ -147,6 +151,9 @@ namespace OBHP_Management_System.ViewModels
             // Sample featured events
             LoadFeaturedEvents();
 
+            // Load all events for event page
+            LoadAllEvents();
+
             // Popular attractions (hardcoded)
             PopularAttractions.Add("Museum - Maori & colonial history");
             PopularAttractions.Add("Kiwi House - Nocturnal bird sanctuary");
@@ -209,6 +216,93 @@ namespace OBHP_Management_System.ViewModels
         private void LoadVisitorBookings()
         {
             // Load current visitors bookings
+        }
+        private void LoadAllEvents()
+        {
+            AllEvents.Clear();
+            foreach (var evt in GetAllEvents())
+            {
+                AllEvents.Add(evt);
+            }
+        }
+        private List<Event> GetAllEvents()
+        {
+            return new List<Event>
+            {
+                new Event
+                {
+                    Id = 1,
+                    Title = "Kiwi House Night Tour",
+                    Description = "See our nocturnal kiwis in action during this exclusive evening experience",
+                    EventDate = DateTime.Now.AddDays(7).Date.AddHours(19),
+                    Duration = TimeSpan.FromHours(2),
+                    MaxCapacity = 20,
+                    CurrentBookings = 12,
+                    Price = 25.00m,
+                    IsActive = true
+                },
+                new Event
+                {
+                    Id = 2,
+                    Title = "Reptile Encounter",
+                    Description = "Get up close with native reptiles and learn about conservation",
+                    EventDate = DateTime.Now.AddDays(8).Date.AddHours(18),
+                    Duration = TimeSpan.FromHours(1.5),
+                    MaxCapacity = 15,
+                    CurrentBookings = 8,
+                    Price = 20.00m,
+                    IsActive = true
+                },
+                // Additional Events for the Events page
+                new Event
+                {
+                    Id = 3,
+                    Title = "Heritage Museum Tour",
+                    Description = "Discover the rich Māori and colonial history of the region",
+                    EventDate = DateTime.Now.AddDays(5).Date.AddHours(10),
+                    Duration = TimeSpan.FromHours(1),
+                    MaxCapacity = 30,
+                    CurrentBookings = 18,
+                    Price = 15.00m,
+                    IsActive = true
+                },
+                new Event
+                {
+                    Id = 4,
+                    Title = "Bird Feeding Experience",
+                    Description = "Help feed our native birds and learn about conservation efforts",
+                    EventDate = DateTime.Now.AddDays(6).Date.AddHours(14),
+                    Duration = TimeSpan.FromMinutes(45),
+                    MaxCapacity = 25,
+                    CurrentBookings = 5,
+                    Price = 12.00m,
+                    IsActive = true
+                },
+                new Event
+                {
+                    Id = 5,
+                    Title = "Photography Workshop",
+                    Description = "Learn wildlife photography techniques with our expert guides",
+                    EventDate = DateTime.Now.AddDays(10).Date.AddHours(9),
+                    Duration = TimeSpan.FromHours(3),
+                    MaxCapacity = 12,
+                    CurrentBookings = 8,
+                    Price = 45.00m,
+                    IsActive = true
+                },
+                new Event
+                {
+                    Id = 6,
+                    Title = "Children's Nature Walk",
+                    Description = "Family-friendly guided walk perfect for young explorers",
+                    EventDate = DateTime.Now.AddDays(9).Date.AddHours(11),
+                    Duration = TimeSpan.FromHours(1),
+                    MaxCapacity = 20,
+                    CurrentBookings = 15,
+                    Price = 8.00m,
+                    IsActive = true
+                }
+            };
         }
         private void LoadFeaturedEvents()
         {

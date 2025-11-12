@@ -20,7 +20,7 @@
             </Grid.RowDefinitions>
 
             <!--  Row 0 - Quick Actions  -->
-            <Grid Grid.Row="0" Margin="40,20">
+            <Grid Grid.Row="0">
                 <!--  Quick Actions  -->
                 <Grid Grid.Row="1" Margin="40,20">
                     <Grid.RowDefinitions>
@@ -31,7 +31,7 @@
                     <TextBlock
                         Padding="0,20,0,15"
                         FontFamily="{StaticResource PrimaryFontFamily}"
-                        FontSize="25"
+                        FontSize="24"
                         FontWeight="Medium"
                         Foreground="{StaticResource PrimaryBrush}"
                         Text="Quick Actions" />
@@ -145,7 +145,7 @@
             </Grid>
 
             <!--  Row 1 - Featured Events  -->
-            <Grid Grid.Row="1" Margin="40,20">
+            <Grid Grid.Row="1">
 
                 <Grid Grid.Row="2" Margin="40,20">
                     <Grid.RowDefinitions>
@@ -156,7 +156,7 @@
                     <TextBlock
                         Padding="0,20,0,15"
                         FontFamily="{StaticResource PrimaryFontFamily}"
-                        FontSize="25"
+                        FontSize="24"
                         FontWeight="Medium"
                         Foreground="{StaticResource PrimaryBrush}"
                         Text="Featured Events" />
@@ -228,7 +228,7 @@
             </Grid>
 
             <!--  Row 2 - Popular Attractions  -->
-            <Grid Grid.Row="2" Margin="40,20">
+            <Grid Grid.Row="2">
                 <Grid Grid.Row="3" Margin="40,20">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -238,7 +238,7 @@
                     <TextBlock
                         Padding="0,20,0,15"
                         FontFamily="{StaticResource PrimaryFontFamily}"
-                        FontSize="25"
+                        FontSize="24"
                         FontWeight="Medium"
                         Foreground="{StaticResource PrimaryBrush}"
                         Text="Popular Attractions" />

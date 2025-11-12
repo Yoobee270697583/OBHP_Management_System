@@ -1,12 +1,135 @@
-﻿<UserControl x:Class="OBHP_Management_System.Views.VisitorDash.Content.EventsContentView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:OBHP_Management_System.Views.VisitorDash.Content"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+﻿<UserControl
+    x:Class="OBHP_Management_System.Views.VisitorDash.Content.EventsContentView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:OBHP_Management_System.Views.VisitorDash.Content"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!--  Header  -->
+                <RowDefinition Height="Auto" />
+                <!--  Filter/Search  -->
+                <RowDefinition Height="*" />
+                <!--  Events List  -->
+            </Grid.RowDefinitions>
+
+            <!--  Page Header  -->
+            <Grid Grid.Row="0" Margin="40,20">
+                <TextBlock
+                    FontSize="32"
+                    FontWeight="Bold"
+                    Foreground="{StaticResource PrimaryBrush}"
+                    Text="All Events" />
+            </Grid>
+            <!--  Search/Filter Section  -->
+            <Grid Grid.Row="1" Margin="40,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Background="#F0F0F0" CornerRadius="8">
+                    <TextBox
+                        Grid.Column="0"
+                        Padding="10"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        FontSize="14"
+                        Foreground="#6B6B6B"
+                        Tag="Search events..."
+                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, FallbackValue='Search'}" />
+                </Border>
+                <Button
+                    Grid.Column="1"
+                    Width="120"
+                    Margin="40,0,0,0"
+                    Command="{Binding FilterEventsCommand}"
+                    Content="Filter"
+                    Style="{StaticResource SecondaryButton}" />
+            </Grid>
+            <!--  Events List  -->
+            <Grid Grid.Row="2" Margin="40,20">
+                <ItemsControl ItemsSource="{Binding AllEvents}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,10" Style="{StaticResource FeaturedEventCard}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120" />
+                                        <!--  Date  -->
+                                        <ColumnDefinition Width="*" />
+                                        <!--  Content  -->
+                                        <ColumnDefinition Width="Auto" />
+                                        <!--  Actions  -->
+                                    </Grid.ColumnDefinitions>
+
+                                    <!--  Event Date Display  -->
+                                    <Border
+                                        Grid.Column="0"
+                                        Margin="10"
+                                        Background="{StaticResource PrimaryBrush}"
+                                        CornerRadius="8">
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                FontSize="12"
+                                                Foreground="White"
+                                                Text="{Binding EventDate, StringFormat='MMM'}" />
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                FontSize="24"
+                                                FontWeight="Bold"
+                                                Foreground="White"
+                                                Text="{Binding EventDate, StringFormat='dd'}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!--  Event Details  -->
+                                    <StackPanel Grid.Column="1" Margin="20,10">
+                                        <TextBlock Style="{StaticResource FeaturedEventCardTitle}" Text="{Binding Title}" />
+                                        <TextBlock
+                                            Margin="0,5"
+                                            Style="{StaticResource FeaturedEventDate}"
+                                            Text="{Binding FormattedDate}" />
+                                        <TextBlock
+                                            MaxWidth="400"
+                                            Style="{StaticResource FeaturedEventText}"
+                                            Text="{Binding Description}"
+                                            TextWrapping="Wrap" />
+                                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                            <TextBlock FontWeight="Medium" Text="Available: " />
+                                            <TextBlock Text="{Binding AvailableSpots}" />
+                                            <TextBlock Text=" / " />
+                                            <TextBlock Text="{Binding MaxCapacity}" />
+                                            <TextBlock
+                                                Margin="20,0,0,0"
+                                                FontWeight="Medium"
+                                                Text=" | $" />
+                                            <TextBlock Text="{Binding Price, StringFormat='F2'}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!--  Book Button  -->
+                                    <Button
+                                        Grid.Column="2"
+                                        Width="120"
+                                        Margin="10"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding DataContext.BookEventCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        Content="Book Now"
+                                        Style="{StaticResource SecondaryButton}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
 </UserControl>
