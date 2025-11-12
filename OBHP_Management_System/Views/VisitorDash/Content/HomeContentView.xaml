@@ -1,0 +1,284 @@
+﻿<UserControl
+    x:Class="OBHP_Management_System.Views.VisitorDash.Content.HomeContentView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:OBHP_Management_System.Views.VisitorDash.Content"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!--  Quick Actions  -->
+                <RowDefinition Height="Auto" />
+                <!--  Featured Events  -->
+                <RowDefinition Height="Auto" />
+                <!--  Popular Attractions  -->
+            </Grid.RowDefinitions>
+
+            <!--  Row 0 - Quick Actions  -->
+            <Grid Grid.Row="0" Margin="40,20">
+                <!--  Quick Actions  -->
+                <Grid Grid.Row="1" Margin="40,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <!--  Section Title  -->
+                    <TextBlock
+                        Padding="0,20,0,15"
+                        FontFamily="{StaticResource PrimaryFontFamily}"
+                        FontSize="25"
+                        FontWeight="Medium"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="Quick Actions" />
+                    <!--  Section Cards  -->
+
+                    <UniformGrid
+                        Grid.Row="1"
+                        Width="Auto"
+                        Height="Auto"
+                        HorizontalAlignment="Stretch"
+                        Columns="3">
+                        <Border Style="{StaticResource QuickActionCard}">
+                            <Grid VerticalAlignment="Stretch">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <!--  Register Icon  -->
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Margin="0,0,0,10"
+                                    HorizontalAlignment="Left"
+                                    FontFamily="Segoe Fluent Icons"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="&#xF67B;" />
+
+                                <StackPanel Grid.Row="1">
+                                    <TextBlock Style="{StaticResource QuickActionCardTitle}" Text="Register for Visit" />
+                                    <TextBlock
+                                        Margin="0,6,0,0"
+                                        Style="{StaticResource QuickActionCardText}"
+                                        Text="Book your visit to the park and explore our attractions"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Row="2"
+                                    Command="{Binding RegisterForVisitCommand}"
+                                    Content="Register Now"
+                                    Style="{StaticResource QuickActionButton}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource QuickActionCard}">
+                            <Grid VerticalAlignment="Stretch">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <!--  Calendar Icon  -->
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Margin="0,0,0,10"
+                                    HorizontalAlignment="Left"
+                                    FontFamily="Segoe Fluent Icons"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="&#xE787;" />
+                                <StackPanel Grid.Row="1">
+                                    <TextBlock Style="{StaticResource QuickActionCardTitle}" Text="Events" />
+                                    <TextBlock
+                                        Margin="0,6,0,0"
+                                        Style="{StaticResource QuickActionCardText}"
+                                        Text="Browse upcoming special exhibitions and encounters"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Row="2"
+                                    Command="{Binding ViewEventsCommand}"
+                                    Content="View Events"
+                                    Style="{StaticResource QuickActionButton}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource QuickActionCard}">
+                            <Grid VerticalAlignment="Stretch">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <!--  Info Icon  -->
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Margin="0,0,0,10"
+                                    HorizontalAlignment="Left"
+                                    FontFamily="Segoe Fluent Icons"
+                                    FontSize="30"
+                                    FontWeight="Bold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="&#xE946;" />
+                                <StackPanel Grid.Row="1">
+                                    <TextBlock Style="{StaticResource QuickActionCardTitle}" Text="Park Info" />
+                                    <TextBlock
+                                        Margin="0,6,0,0"
+                                        Style="{StaticResource QuickActionCardText}"
+                                        Text="Book your visit to the park and explore our attractions"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Row="2"
+                                    Command="{Binding ViewParkInfoCommand}"
+                                    Content="Learn More"
+                                    Style="{StaticResource QuickActionButton}" />
+                            </Grid>
+                        </Border>
+                    </UniformGrid>
+                </Grid>
+            </Grid>
+
+            <!--  Row 1 - Featured Events  -->
+            <Grid Grid.Row="1" Margin="40,20">
+
+                <Grid Grid.Row="2" Margin="40,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <!--  Section Title  -->
+                    <TextBlock
+                        Padding="0,20,0,15"
+                        FontFamily="{StaticResource PrimaryFontFamily}"
+                        FontSize="25"
+                        FontWeight="Medium"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="Featured Events" />
+                    <!--  Section Cards  -->
+
+                    <ItemsControl
+                        Grid.Row="1"
+                        Margin="0,20,0,0"
+                        ItemsSource="{Binding FeaturedEvents}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="10" Style="{StaticResource FeaturedEventCard}">
+                                    <Grid VerticalAlignment="Stretch">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="160" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <!--  Event Header  -->
+                                        <Border
+                                            Grid.Row="0"
+                                            Margin="-14,-14,-14,0"
+                                            Background="{StaticResource PrimaryBrush}"
+                                            CornerRadius="10,10,0,0" />
+
+                                        <!--  Event Content  -->
+                                        <StackPanel Grid.Row="1">
+                                            <TextBlock
+                                                Margin="0,10,0,10"
+                                                Style="{StaticResource FeaturedEventCardTitle}"
+                                                Text="{Binding Title}" />
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock
+                                                    Margin="0,0,5,0"
+                                                    FontFamily="Segoe Fluent Icons"
+                                                    FontSize="10"
+                                                    Text="&#xE787;" />
+                                                <TextBlock Style="{StaticResource FeaturedEventDate}" Text="{Binding FormattedDate}" />
+                                            </StackPanel>
+
+                                            <TextBlock
+                                                Margin="0,6,0,0"
+                                                Style="{StaticResource FeaturedEventText}"
+                                                Text="{Binding Description}"
+                                                TextWrapping="Wrap" />
+                                        </StackPanel>
+
+                                        <!--  Book Now Button  -->
+                                        <Button
+                                            Grid.Row="2"
+                                            Command="{Binding DataContext.BookEventCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}"
+                                            Content="Book Now"
+                                            Style="{StaticResource QuickActionButton}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Grid>
+
+            <!--  Row 2 - Popular Attractions  -->
+            <Grid Grid.Row="2" Margin="40,20">
+                <Grid Grid.Row="3" Margin="40,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <!--  Section Title  -->
+                    <TextBlock
+                        Padding="0,20,0,15"
+                        FontFamily="{StaticResource PrimaryFontFamily}"
+                        FontSize="25"
+                        FontWeight="Medium"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="Popular Attractions" />
+                    <!--  Section Cards  -->
+
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding PopularAttractions}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="5" Style="{StaticResource PopularAttractionsCard}">
+                                    <Grid VerticalAlignment="Stretch">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="160" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Border
+                                            Grid.Row="0"
+                                            Margin="-14,-14,-14,0"
+                                            Background="{StaticResource PrimaryBrush}"
+                                            CornerRadius="10,10,0,0" />
+
+                                        <StackPanel Grid.Row="1">
+                                            <TextBlock
+                                                Margin="0,15,0,5"
+                                                Style="{StaticResource PopularAttractionsCardTitle}"
+                                                Text="{Binding}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

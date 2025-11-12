@@ -1,5 +1,6 @@
 ﻿using OBHP_Management_System.Commands;
 using OBHP_Management_System.Models;
+using OBHP_Management_System.Views.VisitorDash.Content;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -159,17 +160,17 @@ namespace OBHP_Management_System.ViewModels
         {
             // Handle Home navigation
             // Clear current content to show dashboard
-            CurrentContent = null;
+            CurrentContent = new HomeContentView() { DataContext = this };
         }
         private void NavigateToEvents()
         {
             // Handle Events navigation
-            CurrentContent = "EventsListView"; // PLACEHOLDER
+            CurrentContent = new EventsContentView() { DataContext = this };
         }
         private void NavigateToInfo()
         {
             // Handle Info navigation
-            CurrentContent = "ParkInfoView"; // PLACEHOLDER
+            CurrentContent = new InfoContentView() { DataContext = this };
 
         }
 

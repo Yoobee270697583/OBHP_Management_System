@@ -1,13 +1,13 @@
 ﻿using System.Windows;
 
-namespace OBHP_Management_System.Views
+namespace OBHP_Management_System.Views.VisitorDash
 {
     /// <summary>
     /// Interaction logic for VisitorDash.xaml
     /// </summary>
-    public partial class VisitorDash : Window
+    public partial class VisitorDashView : Window
     {
-        public VisitorDash()
+        public VisitorDashView()
         {
             InitializeComponent();
         }
