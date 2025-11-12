@@ -18,7 +18,7 @@
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Padding" Value="14" />
         <Setter Property="Width" Value="Auto" />
-        <Setter Property="Height" Value="Auto" />
+        <Setter Property="Height" Value="250" />
         <Setter Property="Margin" Value="10" />
         <Setter Property="Effect" Value="{StaticResource CardShadow}" />
     </Style>

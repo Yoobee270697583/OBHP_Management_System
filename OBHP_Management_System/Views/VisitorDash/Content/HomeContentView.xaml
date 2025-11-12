@@ -150,7 +150,7 @@
                 <Grid Grid.Row="2" Margin="40,20">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
+                        <RowDefinition Height="400" />
                     </Grid.RowDefinitions>
                     <!--  Section Title  -->
                     <TextBlock
@@ -162,13 +162,10 @@
                         Text="Featured Events" />
                     <!--  Section Cards  -->
 
-                    <ItemsControl
-                        Grid.Row="1"
-                        Margin="0,20,0,0"
-                        ItemsSource="{Binding FeaturedEvents}">
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding FeaturedEvents}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <UniformGrid Columns="2" />
+                                <UniformGrid Columns="3" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
 
@@ -177,8 +174,8 @@
                                 <Border Margin="10" Style="{StaticResource FeaturedEventCard}">
                                     <Grid VerticalAlignment="Stretch">
                                         <Grid.RowDefinitions>
-                                            <RowDefinition Height="160" />
-                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="200" />
+                                            <RowDefinition Height="*" />
                                             <RowDefinition Height="Auto" />
                                         </Grid.RowDefinitions>
 
@@ -186,8 +183,11 @@
                                         <Border
                                             Grid.Row="0"
                                             Margin="-14,-14,-14,0"
-                                            Background="{StaticResource PrimaryBrush}"
-                                            CornerRadius="10,10,0,0" />
+                                            CornerRadius="10,10,0,0">
+                                            <Border.Background>
+                                                <ImageBrush AlignmentY="Top" ImageSource="{Binding SafeImage}" Stretch="UniformToFill" />
+                                            </Border.Background>
+                                        </Border>
 
                                         <!--  Event Content  -->
                                         <StackPanel Grid.Row="1">
@@ -253,7 +253,7 @@
 
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Margin="5" Style="{StaticResource PopularAttractionsCard}">
+                                <Border Margin="10" Style="{StaticResource PopularAttractionsCard}">
                                     <Grid VerticalAlignment="Stretch">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="160" />
@@ -263,7 +263,7 @@
                                         <Border
                                             Grid.Row="0"
                                             Margin="-14,-14,-14,0"
-                                            Background="{StaticResource PrimaryBrush}"
+                                            Background="#F0F0F0"
                                             CornerRadius="10,10,0,0" />
 
                                         <StackPanel Grid.Row="1">
