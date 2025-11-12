@@ -1,4 +1,5 @@
-﻿using OBHP_Management_System.Models;
+﻿using OBHP_Management_System.Commands;
+using OBHP_Management_System.Models;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -81,32 +82,95 @@ namespace OBHP_Management_System.ViewModels
         private void InitializeCollections()
         {
             // Initialize collections as empty - will be populated later
+            FeaturedEvents = new ObservableCollection<Event>();
+            MyBookings = new ObservableCollection<Booking>();
+            PopularAttractions = new ObservableCollection<string>();
         }
 
         // Sets up all ICommand instances with RelayCommand
         private void InitializeCommands()
         {
             // Create RelayCommand instances for each button/action
+            // Quick Action Commands
+            RegisterForVisitCommand = new RelayCommand(
+                executeMethod: (param) => RegisterForVisit(),
+                CanExecuteMethod: (param) => CanRegisterForVisit(param)
+            );
+            ViewEventsCommand = new RelayCommand(
+                executeMethod: (param) => ViewAllEvents(),
+                CanExecuteMethod: (param) => true
+            );
+            ViewParkInfoCommand = new RelayCommand(
+                executeMethod: (param) => ViewParkInfo(),
+                CanExecuteMethod: (param) => true
+            );
+
+            // Navigation Commands
+            HomeCommand = new RelayCommand(
+                executeMethod: (param) => NavigateToHome(),
+                CanExecuteMethod: (param) => true
+            );
+            EventsCommand = new RelayCommand(
+                executeMethod: (param) => NavigateToEvents(),
+                CanExecuteMethod: (param) => true
+            );
+            InfoCommand = new RelayCommand(
+                executeMethod: (param) => NavigateToInfo(),
+                CanExecuteMethod: (param) => true
+            );
+
+            // Bookings Commands
+            BookEventCommand = new RelayCommand(
+                executeMethod: (param) => BookEvent(param),
+                CanExecuteMethod: (param) => CanBookEvent(param)
+            );
+            ViewMyBookingsCommand = new RelayCommand(
+                executeMethod: (param) => ViewMyBookings(),
+                CanExecuteMethod: (param) => CanViewMyBookings(param)
+            );
         }
 
         // Loads demo/sample data for development and testing
         private void LoadSampleData()
         {
             // Add sample events, attractions, etc. for UI development
+            CurrentVisitor = new Visitor
+            {
+                Id = 1,
+                FirstName = "John",
+                LastName = "Doe",
+                Email = "john@example.com",
+                PhoneNum = "021-123-4567"
+            };
+
+            // Sample featured events
+            LoadFeaturedEvents();
+
+            // Popular attractions (hardcoded)
+            PopularAttractions.Add("Museum - Maori & colonial history");
+            PopularAttractions.Add("Kiwi House - Nocturnal bird sanctuary");
+            PopularAttractions.Add("Bird Exhibits - Native bird aviaries");
+            PopularAttractions.Add("Reptile House - Native reptile encounters");
+
         }
 
         // ==================== NAVIGATION METHODS ====================
         private void NavigateToHome()
         {
             // Handle Home navigation
+            // Clear current content to show dashboard
+            CurrentContent = null;
         }
         private void NavigateToEvents()
         {
             // Handle Events navigation
+            CurrentContent = "EventsListView"; // PLACEHOLDER
         }
         private void NavigateToInfo()
         {
             // Handle Info navigation
+            CurrentContent = "ParkInfoView"; // PLACEHOLDER
+
         }
 
         // ==================== ACTION METHODS (COMMAND IMPLEMENTATIONS) ====================
@@ -141,6 +205,39 @@ namespace OBHP_Management_System.ViewModels
         private void LoadFeaturedEvents()
         {
             // Load events for the featured section
+            var sampleEvents = new List<Event>
+            {
+                new Event
+                {
+                    Id = 1,
+                    Title = "Kiwi House Night Tour",
+                    Description = "See our nocturnal kiwis in action during this exclusive evening experience",
+                    EventDate = DateTime.Now.AddDays(7).Date.AddHours(19), // 7PM next week
+                    Duration = TimeSpan.FromHours(2),
+                    MaxCapacity = 20,
+                    CurrentBookings = 12,
+                    Price = 25.00m,
+                    IsActive = true
+                },
+                new Event
+                {
+                    Id = 2,
+                    Title = "Reptile Encounter",
+                    Description = "Get up close with native reptiles and learn about conservation",
+                    EventDate = DateTime.Now.AddDays(8).Date.AddHours(18), // 6PM day after
+                    Duration = TimeSpan.FromHours(1.5),
+                    MaxCapacity = 15,
+                    CurrentBookings = 8,
+                    Price = 20.00m,
+                    IsActive = true
+                }
+            };
+
+            FeaturedEvents.Clear();
+            foreach (var eventItem in sampleEvents)
+            {
+                FeaturedEvents.Add(eventItem);
+            }
         }
 
         // ==================== CANEXECUTE METHODS (COMMAND VALIDATION) ====================
