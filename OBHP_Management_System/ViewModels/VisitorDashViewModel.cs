@@ -77,7 +77,7 @@ namespace OBHP_Management_System.ViewModels
             InitializeCollections();    // Create empty collections
             InitializeCommands();       // Set up all command bindings
             LoadSampleData();           // Load Demo data for UI Testing
-            NavigateToEvents();           // Start at home
+            NavigateToHome();           // Start at home
         }
 
         // ==================== INITIALIZATION METHODS ====================
@@ -319,7 +319,8 @@ namespace OBHP_Management_System.ViewModels
                     MaxCapacity = 20,
                     CurrentBookings = 12,
                     Price = 25.00m,
-                    IsActive = true
+                    IsActive = true,
+                    Image = "pack://application:,,,/Images/FeaturedEvent/KiwiHouseNightTour.png"
                 },
                 new Event
                 {
@@ -331,8 +332,23 @@ namespace OBHP_Management_System.ViewModels
                     MaxCapacity = 15,
                     CurrentBookings = 8,
                     Price = 20.00m,
-                    IsActive = true
-                }
+                    IsActive = true,
+                    Image = "pack://application:,,,/Images/FeaturedEvent/HeritageMuseum.png"
+
+                },
+                new Event
+                {
+                    Id = 3,
+                    Title = "Heritage Museum Tour",
+                    Description = "Discover the rich Māori and colonial history of the region",
+                    EventDate = DateTime.Now.AddDays(5).Date.AddHours(10),
+                    Duration = TimeSpan.FromHours(1),
+                    MaxCapacity = 30,
+                    CurrentBookings = 18,
+                    Price = 15.00m,
+                    IsActive = true,
+                    Image = "pack://application:,,,/Images/FeaturedEvent/ReptileEncounter.png"
+                },
             };
 
             FeaturedEvents.Clear();
