@@ -19,4 +19,12 @@
         <Setter Property="FontSize" Value="18" />
     </Style>
 
+    <Style x:Key="SectionTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontFamily}" />
+        <Setter Property="FontSize" Value="25" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+        <Setter Property="Padding" Value="0,20,0,15" />
+    </Style>
+
 </ResourceDictionary>
