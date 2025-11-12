@@ -177,20 +177,27 @@ namespace OBHP_Management_System.ViewModels
         private void RegisterForVisit()
         {
             // Navigate to registration/booking form
+            System.Windows.MessageBox.Show("Register for Visit clicked!");
         }
         private void ViewAllEvents()
         {
             // Navigate to full events list
+            System.Windows.MessageBox.Show("View Events clicked!");
         }
         private void ViewParkInfo()
         {
             // Navigate to park information
+            System.Windows.MessageBox.Show("Park Info clicked!");
         }
 
         // Event Booking Actions
         private void BookEvent(object parameter)
         {
             // Handle event booking (parameter will be Event object)
+            if (parameter is Event evt)
+            {
+                System.Windows.MessageBox.Show($"Booking event: {evt.Title}");
+            }
         }
         private void ViewMyBookings()
         {
