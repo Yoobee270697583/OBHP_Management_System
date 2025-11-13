@@ -1,5 +1,7 @@
 ﻿using System.Windows.Input;
 
+#nullable disable
+
 namespace OBHP_Management_System.Commands
 {
     public class RelayCommand : ICommand

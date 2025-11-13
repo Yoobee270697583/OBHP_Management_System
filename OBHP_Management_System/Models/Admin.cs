@@ -11,8 +11,11 @@
         public DateTime CreatedDate { get; set; }
         public DateTime LastLoginDate { get; set; }
         public bool IsActive { get; set; }
+        public string JobTitle { get; set; } = string.Empty;
+        public string ProfilePicture { get; set; } = string.Empty;
 
         public string FullName => $"{FirstName} {LastName}";
+
         public Admin()
         {
             CreatedDate = DateTime.Now;
