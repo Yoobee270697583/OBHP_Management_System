@@ -28,17 +28,17 @@
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontSize" Value="18" />
-        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontFamily}" />
+        <Setter Property="FontFamily" Value="{DynamicResource PrimaryFontFamily}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource CardTitleColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource CardTitleColor}" />
     </Style>
 
     <Style x:Key="QuickActionCardText" TargetType="TextBlock">
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontFamily}" />
+        <Setter Property="FontFamily" Value="{DynamicResource PrimaryFontFamily}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{StaticResource CardTextColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource CardTextColor}" />
     </Style>
 
     <!--  QuickActionCard Buttons  -->

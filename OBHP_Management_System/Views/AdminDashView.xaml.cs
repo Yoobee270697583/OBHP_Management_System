@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 
 namespace OBHP_Management_System.Views
 {
-    public partial class AdminDashView : UserControl
+    public partial class AdminDashView : Window
     {
         public AdminDashView()
         {
