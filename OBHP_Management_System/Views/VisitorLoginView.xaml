@@ -75,12 +75,15 @@
 
             <!--  Buttons  -->
             <Button
-                Margin="0,12.5,0,0"
+                Margin="0,10,0,10"
                 Command="{Binding LoginCommand}"
                 Content="Login"
                 Foreground="White"
                 Style="{StaticResource PrimaryButton}" />
-
+            <Button
+                Command="{Binding BackToMainCommand}"
+                Content="Back"
+                Style="{StaticResource SecondaryButton}" />
         </StackPanel>
 
         <!--  Footer  -->
