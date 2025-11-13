@@ -1,0 +1,99 @@
+﻿<Window
+    x:Class="OBHP_Management_System.Views.VisitorDash.VisitorDashView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:OBHP_Management_System.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:OBHP_Management_System.ViewModels"
+    Title="VisitorDash"
+    Width="1200"
+    Height="800"
+    Background="{StaticResource BackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Window.DataContext>
+        <viewModels:VisitorDashViewModel />
+    </Window.DataContext>
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="120" />
+            <RowDefinition Height="*" />
+
+        </Grid.RowDefinitions>
+
+        <!--  Row 0  -->
+        <!--  Navigation Bar  -->
+        <Grid Grid.Row="0" Margin="40,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="3*" />
+                <RowDefinition Height="2*" />
+            </Grid.RowDefinitions>
+            <Rectangle
+                Grid.Row="0"
+                Grid.ColumnSpan="2"
+                Margin="-40,0,-40,0"
+                Fill="{StaticResource PrimaryBrush}" />
+
+            <TextBlock
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Foreground="White"
+                Style="{StaticResource NavHeading}"
+                Text="Onewhero Bay Heritage Park" />
+            <UniformGrid
+                Grid.Column="1"
+                Margin="0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Columns="3">
+                <Button
+                    Command="{Binding HomeCommand}"
+                    Content="Home"
+                    Style="{StaticResource NavButton}" />
+                <Button
+                    Command="{Binding EventsCommand}"
+                    Content="Events"
+                    Style="{StaticResource NavButton}" />
+                <Button
+                    Command="{Binding InfoCommand}"
+                    Content="Info"
+                    Style="{StaticResource NavButton}" />
+            </UniformGrid>
+
+            <Rectangle
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                Margin="-40,0,-40,0"
+                Fill="{StaticResource SecondaryBrush}" />
+            <StackPanel
+                Grid.Row="1"
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+
+                <TextBlock
+                    Foreground="White"
+                    Style="{StaticResource NavHeading}"
+                    Text="{Binding CurrentVisitor.FullName, FallbackValue='Guest'}" />
+                <TextBlock
+                    Margin="10,0,0,0"
+                    FontFamily="Segoe Fluent Icons"
+                    FontSize="25"
+                    FontWeight="Medium"
+                    Foreground="White"
+                    Text="&#xE77B;" />
+            </StackPanel>
+        </Grid>
+
+        <ContentPresenter Grid.Row="1" Margin="20" Content="{Binding CurrentContent}" />
+    </Grid>
+
+</Window>
