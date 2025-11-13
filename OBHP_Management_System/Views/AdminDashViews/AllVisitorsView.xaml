@@ -4,8 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
-             d:DesignWidth="1400" d:DesignHeight="750">
-
+             d:DesignWidth="1000" d:DesignHeight="600">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -13,326 +12,182 @@
                 <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Colours.xaml"/>
                 <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Typography.xaml"/>
                 <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Buttons.xaml"/>
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/MiniCard.xaml"/>
                 <ResourceDictionary Source="/OBHP_Management_System;component/Styles/QuickActionCard.xaml"/>
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/StatCard.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <!-- Page background colour -->
-    <Border Background="{StaticResource BackgroundBrush}">
+    <!-- This is JUST the main card content -->
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Title -->
+            <RowDefinition Height="*"/>
+            <!-- Visitor List -->
+            <RowDefinition Height="Auto"/>
+            <!-- Search Box & Buttons -->
+        </Grid.RowDefinitions>
 
-        <!-- Page Grid: 
-        Row 0 = top bar 
-        Row 1 = body (sidebar + main card) -->
+        <!-- Row 0: Title -->
+        <TextBlock 
+            Grid.Row="0"
+            Text="All Park Visitors"
+            FontSize="50"
+            FontWeight="SemiBold"
+            Foreground="{StaticResource PrimaryBrush}"
+            Margin="10,0,0,10"/>
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="80"/>
-                <!-- Top bar -->
-                <RowDefinition Height="*"/>
-                <!-- Body -->
-            </Grid.RowDefinitions>
+        <!--  Row 1: Visitors List Card  -->
+        <Border
+            Grid.Row="1"
+            Margin="0"
+            Padding="0"
+            Style="{StaticResource QuickActionCard}"
+            CornerRadius="12">
 
-            <!-- ===================== ROW 0: TOP BAR ===================== -->
-            <Grid 
-                Grid.Row="0" 
-                Background="{StaticResource PrimaryBrush}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-                <!-- Title -->
-                <TextBlock Text="Admin Dashboard"
-                           FontSize="30"
-                           FontWeight="SemiBold"
-                           Margin="50,12,0,12"
-                           Foreground="White"
-                           VerticalAlignment="Center"/>
+                <!--  Visitor Details Heading  -->
+                <Border
+                    Grid.Row="0"
+                    Padding="20,15"
+                    Background="{StaticResource PrimaryBrush}"
+                    CornerRadius="12,12,0,0">
+                    <TextBlock
+                        FontSize="18"
+                        FontWeight="SemiBold"
+                        Foreground="White"
+                        Text="Visitor Details" />
+                </Border>
 
-                <!-- Avatar + Name/Role -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock 
-                            Text="{Binding CurrentAdmin.FullName}" 
-                            Foreground="White"
-                            FontWeight="SemiBold"
-                            FontSize="16"/>
-                        <TextBlock 
-                            Text="{Binding CurrentAdmin.JobTitle}"  
-                            Foreground="White"
-                            FontSize="14"/>
-                    </StackPanel>
-                    <Ellipse Width="60" Height="60"
-                             Margin="40,0,50,0">
-                        <Ellipse.Fill>
-                            <ImageBrush ImageSource="{Binding CurrentAdmin.ProfilePicture}" Stretch="UniformToFill">
-                                <ImageBrush.RelativeTransform>
-                                    <TransformGroup>
-                                        <ScaleTransform CenterX="0.5" CenterY="0.5"/>
-                                        <SkewTransform CenterX="0.5" CenterY="0.5"/>
-                                        <RotateTransform CenterX="0.5" CenterY="0.5"/>
-                                        <TranslateTransform/>
-                                    </TransformGroup>
-                                </ImageBrush.RelativeTransform>
-                            </ImageBrush>
-                        </Ellipse.Fill>
-                        <!-- Fallback color if no image is set -->
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
+                <!--  Visitors List -->
+                <ListView
+                    Grid.Row="1"
+                    Background="{StaticResource BackgroundBrush}"
+                    ItemsSource="{Binding Visitors}"
+                    SelectedItem="{Binding SelectedVisitor}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn
+                                Width="180"
+                                DisplayMemberBinding="{Binding FullName}"
+                                Header="Name" />
+                            <GridViewColumn
+                                Width="150"
+                                DisplayMemberBinding="{Binding Phone}"
+                                Header="Phone:" />
+                            <GridViewColumn
+                                Width="120"
+                                DisplayMemberBinding="{Binding Email}"
+                                Header="Email" />
+                            <GridViewColumn
+                                Width="120"
+                                DisplayMemberBinding="{Binding Interests}"
+                                Header="Interests" />
+                            <GridViewColumn
+                                Width="120"
+                                DisplayMemberBinding="{Binding VisitedDate, StringFormat='yyyy-MM-dd'}"
+                                Header="Dates Visited" />
+                            <GridViewColumn
+                                Width="200"
+                                DisplayMemberBinding="{Binding EventsBooked}"
+                                Header="Events Booked by Event Name" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+            </Grid>
+            <!-- End of Visitors List Grid -->
+
+        </Border>
+        <!-- End of Visitors List Card -->
+
+        <!-- Row 2: Search Box & Buttons -->
+        <Grid Grid.Row="2" Margin="0,20,20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Search Box (Left) -->
+            <StackPanel 
+                Grid.Column="0"
+                Orientation="Horizontal" 
+                HorizontalAlignment="Left"
+                Margin="10,0,0,0">
+
+                <!-- TextBox with Placeholder Overlay -->
+                <Grid Width="280" Height="35">
+                    <TextBox 
+                        x:Name="SearchTextBox"
+                        VerticalContentAlignment="Center"
+                        Padding="12,0,10,0"
+                        Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}"
+                        FontSize="14">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+
+                    <!-- Placeholder Text -->
+                    <TextBlock 
+                        Text="Search visitors by name, email, or phone..." 
+                        FontSize="14"
+                        Foreground="#999999"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CurrentAdmin.ProfilePicture}" Value="{x:Null}">
-                                        <Setter Property="Fill" Value="{StaticResource SecondaryBrush}"/>
+                                    <DataTrigger Binding="{Binding ElementName=SearchTextBox, Path=Text}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
-                </StackPanel>
-            </Grid>
-            <!-- ====== End of Row 0 Top Bar ====== -->
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
 
+                <Button 
+                    Content="Search" 
+                    Width="120" 
+                    Height="35"
+                    Margin="10,0,0,0"
+                    Command="{Binding SearchCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    FontSize="14" />
+            </StackPanel>
 
-            <!-- ===================== ROW 1: BODY ===================== -->
-            <Grid Grid.Row="1" Margin="12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="260"/>
-                    <!-- Sidebar -->
-                    <ColumnDefinition Width="*"/>
-                    <!-- Main Card -->
-                </Grid.ColumnDefinitions>
-
-                <!-- Sidebar -->
-                <Border Style="{StaticResource QuickActionCard}"
-                        Grid.Column="0" 
-                        Background="White"
-                        CornerRadius="10"
-                        BorderBrush="#15000000"
-                        BorderThickness="1">
-
-                    <Grid Margin="16,20">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <StackPanel Grid.Row="1">
-                            <Button Content="Dashboard" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Visitors"  Style="{StaticResource PrimaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Events"    Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Analytics" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Marketing" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Settings"  Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                        </StackPanel>
-
-                        <Button Grid.Row="2"
-                                Content="Logout"
-                                Style="{StaticResource SecondaryButton}"
-                                Margin="0,24,0,0"
-                                Foreground="#CC2020"
-                                BorderBrush="#CC2020">
-                        </Button>
-                    </Grid>
-                </Border>
-                <!-- End Of Sidebar -->
-
-
-                <!-- Main Card -->
-                <Border Style="{StaticResource QuickActionCard}"
-                        Grid.Column="2"
-                        Background="White"
-                        CornerRadius="10"
-                        Padding="28"
-                        BorderBrush="#15000000"
-                        BorderThickness="1">
-
-                    <!-- Use Grid rows inside the main card -->
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <!-- Title -->
-                            <RowDefinition Height="*"/>
-                            <!-- Visitor List -->
-                            <RowDefinition Height="Auto"/>
-                            <!-- Search Box & Buttons -->
-                        </Grid.RowDefinitions>
-
-                        <!-- Row 0: Title -->
-                        <TextBlock 
-                            Grid.Row="0"
-                            Text="All Park Visitors"
-                            FontSize="50"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource PrimaryBrush}"
-                            Margin="10,0,0,10"/>
-
-                        <!--  Row 1: Visitors List Card  -->
-                        <Border
-                            Grid.Row="1"
-                            Margin="0"
-                            Padding="0"
-                            Style="{StaticResource QuickActionCard}"
-                            CornerRadius="12">
-
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
-
-                                <!--  Visitor Details Heading  -->
-                                <Border
-                                    Grid.Row="0"
-                                    Padding="20,15"
-                                    Background="{StaticResource PrimaryBrush}"
-                                    CornerRadius="12,12,0,0">
-                                    <TextBlock
-                                        FontSize="18"
-                                        FontWeight="SemiBold"
-                                        Foreground="White"
-                                        Text="Visitor Details" />
-                                </Border>
-
-                                <!--  Visitors List -->
-                                <ListView
-                                    Grid.Row="1"
-                                    Background="{StaticResource BackgroundBrush}"
-                                    ItemsSource="{Binding Visitors}"
-                                    SelectedItem="{Binding SelectedVisitor}">
-                                    <ListView.View>
-                                        <GridView>
-                                            <GridViewColumn
-                                                Width="180"
-                                                DisplayMemberBinding="{Binding FullName}"
-                                                Header="Name" />
-                                            <GridViewColumn
-                                                Width="150"
-                                                DisplayMemberBinding="{Binding Phone}"
-                                                Header="Phone:" />
-                                            <GridViewColumn
-                                                Width="120"
-                                                DisplayMemberBinding="{Binding Email}"
-                                                Header="Email" />
-                                            <GridViewColumn
-                                                Width="120"
-                                                DisplayMemberBinding="{Binding Interests}"
-                                                Header="Interests" />
-                                            <GridViewColumn
-                                                Width="120"
-                                                DisplayMemberBinding="{Binding VisitedDate, StringFormat='yyyy-MM-dd'}"
-                                                Header="Dates Visited" />
-                                            <GridViewColumn
-                                                Width="200"
-                                                DisplayMemberBinding="{Binding EventsBooked}"
-                                                Header="Events Booked by Event Name" />
-                                        </GridView>
-                                    </ListView.View>
-                                </ListView>
-
-                            </Grid>
-                            <!-- End of Visitors List Grid -->
-
-                        </Border>
-                        <!-- End of Visitors List Card -->
-
-                        <!-- Row 2: Search Box & Buttons -->
-                        <Grid Grid.Row="2" Margin="0,20,20,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <!-- Search Box (Left) -->
-                            <StackPanel 
-                                Grid.Column="0"
-                                Orientation="Horizontal" 
-                                HorizontalAlignment="Left"
-                                Margin="10,0,0,0">
-
-                                <!-- TextBox with Placeholder Overlay -->
-                                <Grid Width="280" Height="35">
-                                    <TextBox 
-                                        x:Name="SearchTextBox"
-                                        VerticalContentAlignment="Center"
-                                        Padding="12,0,10,0"
-                                        Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}"
-                                        FontSize="14">
-                                        <TextBox.InputBindings>
-                                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
-                                        </TextBox.InputBindings>
-                                    </TextBox>
-
-                                    <!-- Placeholder Text -->
-                                    <TextBlock 
-                                        Text="Search visitors by name, email, or phone..." 
-                                        FontSize="14"
-                                        Foreground="#999999"
-                                        Margin="12,0,0,0"
-                                        VerticalAlignment="Center"
-                                        IsHitTestVisible="False">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding ElementName=SearchTextBox, Path=Text}" Value="">
-                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </Grid>
-
-                                <Button 
-                                    Content="Search" 
-                                    Width="120" 
-                                    Height="35"
-                                    Margin="10,0,0,0"
-                                    Command="{Binding SearchCommand}"
-                                    Style="{StaticResource PrimaryButton}"
-                                    FontSize="14" />
-                            </StackPanel>
-
-                            <!-- Action Buttons (Right) -->
-                            <StackPanel 
-                                Grid.Column="1"
-                                Orientation="Horizontal"
-                                HorizontalAlignment="Right">
-                                <Button 
-                                    Content="Add Visitor" 
-                                    Style="{StaticResource PrimaryButton}"
-                                    Width="120"
-                                    Margin="0,0,10,0"/>
-                                <Button 
-                                    Content="Edit Visitor" 
-                                    Style="{StaticResource SecondaryButton}"
-                                    Width="120" 
-                                    Margin="0,0,10,0"/>
-                                <Button 
-                                    Content="Delete Visitor" 
-                                    Style="{StaticResource SecondaryButton}"
-                                    Width="120"
-                                    Foreground="#CC2020"
-                                    BorderBrush="#CC2020"/>
-                            </StackPanel>
-                        </Grid>
-
-                    </Grid>
-                    <!-- Main Card Grid Definition-->
-
-                </Border>
-                <!-- End of Main Card-->
-
-            </Grid>
-            <!-- ===================== END OF ROW 1: BODY ===================== -->
-
+            <!-- Action Buttons (Right) -->
+            <StackPanel 
+                Grid.Column="1"
+                Orientation="Horizontal" 
+                HorizontalAlignment="Right">
+                <Button 
+                    Content="Add Visitor" 
+                    Style="{StaticResource PrimaryButton}" 
+                    Width="120" 
+                    Margin="0,0,10,0"/>
+                <Button 
+                    Content="Edit Visitor" 
+                    Style="{StaticResource SecondaryButton}" 
+                    Width="120" 
+                    Margin="0,0,10,0"/>
+                <Button 
+                    Content="Delete Visitor" 
+                    Style="{StaticResource SecondaryButton}" 
+                    Width="120"
+                    Foreground="#CC2020"
+                    BorderBrush="#CC2020"/>
+            </StackPanel>
         </Grid>
-        <!-- Screen Grid Definition-->
 
-    </Border>
-    <!-- Page Background (Backgrond Brush) -->
+    </Grid>
 
 </UserControl>

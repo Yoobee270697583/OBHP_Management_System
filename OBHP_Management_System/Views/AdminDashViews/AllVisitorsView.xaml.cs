@@ -15,9 +15,6 @@ using System.Windows.Shapes;
 
 namespace OBHP_Management_System.Views.AdminDashViews
 {
-    /// <summary>
-    /// Interaction logic for ViewVisitorsView.xaml
-    /// </summary>
     public partial class AllVisitorsView : UserControl
     {
         public AllVisitorsView()
