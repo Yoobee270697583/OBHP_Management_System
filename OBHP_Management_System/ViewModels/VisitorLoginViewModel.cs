@@ -62,6 +62,7 @@ namespace OBHP_Management_System.ViewModels
         // ==================== COMMANDS ====================
         public ICommand LoginCommand { get; set; }
         public ICommand CreateAccountCommand { get; set; }
+        public ICommand BackToMainCommand { get; set; }
 
         // ==================== CONSTRUCTOR ====================
         public VisitorLoginViewModel()
@@ -78,6 +79,10 @@ namespace OBHP_Management_System.ViewModels
             CreateAccountCommand = new RelayCommand(
                 executeMethod: (param) => CreateAccount(),
                 CanExecuteMethod: (param) => true
+            );
+            BackToMainCommand = new RelayCommand(
+              executeMethod: (param) => GoBackToMain(),
+              CanExecuteMethod: (param) => true
             );
         }
         private void Login()
@@ -120,6 +125,17 @@ namespace OBHP_Management_System.ViewModels
             {
                 IsLoginEnabled = true;
             }
+        }
+        private void GoBackToMain()
+        {
+            // Navigate back to main login selection window
+            var mainWindow = new MainWindow();
+            mainWindow.Show();
+
+            // Close current admin login window
+            Application.Current.Windows
+                .OfType<Window>()
+                .FirstOrDefault(w => w.DataContext == this)?.Close();
         }
         private void CreateAccount()
         {
