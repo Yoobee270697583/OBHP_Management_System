@@ -4,7 +4,11 @@ namespace OBHP_Management_System.Commands
 {
     public class RelayCommand : ICommand
     {
-        public event EventHandler? CanExecuteChanged;
+        public event EventHandler? CanExecuteChanged
+        {
+            add { CommandManager.RequerySuggested += value; }     // Add this
+            remove { CommandManager.RequerySuggested -= value; }
+        }
 
         private Action<object> _Execute { get; set; }
         private Predicate<object> _CanExecute { get; set; }
@@ -26,7 +30,7 @@ namespace OBHP_Management_System.Commands
         }
         public void RaiseCanExecuteChanged()
         {
-            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 }

@@ -12,11 +12,6 @@
     Background="{StaticResource BackgroundBrush}"
     mc:Ignorable="d">
 
-    <Window.DataContext>
-        <viewModels:VisitorDashViewModel />
-    </Window.DataContext>
-
-
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="120" />
