@@ -6,7 +6,7 @@
              mc:Ignorable="d"
              d:DesignWidth="1400" d:DesignHeight="750">
 
-    
+
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -22,15 +22,17 @@
 
     <!-- Page background colour -->
     <Border Background="{StaticResource BackgroundBrush}">
-        
+
         <!-- Page Grid: 
         Row 0 = top bar 
         Row 1 = body (sidebar + main card) -->
-        
+
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="80"/><!-- Top bar -->
-                <RowDefinition Height="*"/><!-- Body -->
+                <!-- Top bar -->
+                <RowDefinition Height="80"/>
+                <!-- Body -->
+                <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
             <!-- ===================== ROW 0: TOP BAR ===================== -->
@@ -54,26 +56,52 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock 
-                            Text="John Smith" 
+                            Text="{Binding CurrentAdmin.FullName}" 
                             Foreground="White"
                             FontWeight="SemiBold"
                             FontSize="16"/>
                         <TextBlock 
-                            Text="Park Lead"  
-                            Foreground="White"/>
+                            Text="{Binding CurrentAdmin.JobTitle}"  
+                            Foreground="White"
+                            FontSize="14"/>
                     </StackPanel>
                     <Ellipse Width="60" Height="60"
-                             Fill="{StaticResource SecondaryBrush}"
-                             Margin="40,0,50,0"/>
+                             Margin="40,0,50,0">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="{Binding CurrentAdmin.ProfilePicture}" Stretch="UniformToFill">
+                                <ImageBrush.RelativeTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform CenterX="0.5" CenterY="0.5"/>
+                                        <SkewTransform CenterX="0.5" CenterY="0.5"/>
+                                        <RotateTransform CenterX="0.5" CenterY="0.5"/>
+                                        <TranslateTransform/>
+                                    </TransformGroup>
+                                </ImageBrush.RelativeTransform>
+                            </ImageBrush>
+                        </Ellipse.Fill>
+                        <!-- Fallback color if no image is set -->
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentAdmin.ProfilePicture}" Value="{x:Null}">
+                                        <Setter Property="Fill" Value="{StaticResource SecondaryBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
                 </StackPanel>
-            </Grid><!-- ====== End of Row 0 Top Bar ====== -->
-           
+            </Grid>
+            <!-- ====== End of Row 0 Top Bar ====== -->
+
 
             <!-- ===================== ROW 1: BODY ===================== -->
             <Grid Grid.Row="1" Margin="12">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="260"/> <!-- Sidebar -->
-                    <ColumnDefinition Width="*"/> <!-- Main Card -->
+                    <!-- Sidebar -->
+                    <ColumnDefinition Width="260"/>
+                    <!-- Main Card -->
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Sidebar -->
@@ -83,7 +111,7 @@
                         CornerRadius="10"
                         BorderBrush="#15000000"
                         BorderThickness="1">
-                    
+
                     <Grid Margin="16,20">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -92,12 +120,30 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="1">
-                            <Button Content="Dashboard" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Visitors"  Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Events"    Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Analytics" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Marketing" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
-                            <Button Content="Settings"  Style="{StaticResource SecondaryButton}" Margin="0,0,0,10"/>
+                            <Button Content="Dashboard" 
+                                    Style="{StaticResource PrimaryButton}" 
+                                    Margin="0,0,0,10"
+                                    Command="{Binding NavigateToDashboardCommand}"/>
+                            <Button Content="Visitors"  
+                                    Style="{StaticResource SecondaryButton}" 
+                                    Margin="0,0,0,10"
+                                    Command="{Binding NavigateToVisitorsCommand}"/>
+                            <Button Content="Events"    
+                                    Style="{StaticResource SecondaryButton}" 
+                                    Margin="0,0,0,10"
+                                    Command="{Binding NavigateToEventsCommand}"/>
+                            <Button Content="Analytics" 
+                                    Style="{StaticResource SecondaryButton}" 
+                                    Margin="0,0,0,10"
+                                    Command="{Binding NavigateToAnalyticsCommand}"/>
+                            <Button Content="Marketing" 
+                                    Style="{StaticResource SecondaryButton}" 
+                                    Margin="0,0,0,10"
+                                    Command="{Binding NavigateToMarketingCommand}"/>
+                            <Button Content="Settings"  
+                                    Style="{StaticResource SecondaryButton}" 
+                                    Margin="0,0,0,10"
+                                    Command="{Binding NavigateToSettingsCommand}"/>
                         </StackPanel>
 
                         <Button Grid.Row="2"
@@ -105,127 +151,36 @@
                                 Style="{StaticResource SecondaryButton}"
                                 Margin="0,24,0,0"
                                 Foreground="#CC2020"
-                                BorderBrush="#CC2020">
+                                BorderBrush="#CC2020"
+                                Command="{Binding LogoutCommand}">
                         </Button>
                     </Grid>
-                </Border><!-- End Of Sidebar -->
+                </Border>
+                <!-- End Of Sidebar -->
 
-                
-                <!-- Main Card -->
+
+                <!-- Main Card - ContentControl hosts the current view -->
                 <Border Style="{StaticResource QuickActionCard}"
-                        Grid.Column="2"
+                        Grid.Column="1"
                         Background="White"
                         CornerRadius="10"
-                        Padding="28"
+                        Padding="0"
                         BorderBrush="#15000000"
                         BorderThickness="1">
 
-                    <!-- Use Grid rows inside the main card -->
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/> <!-- Welcome -->
-                            <RowDefinition Height="Auto"/> <!-- Stat Cards -->
-                            <RowDefinition Height="*"/> <!-- Recent Activity -->
-                        </Grid.RowDefinitions>
+                    <!-- ContentControl displays the current view (Dashboard, Visitors, Events, etc.) -->
+                    <ContentControl Content="{Binding CurrentView}" />
 
-                        <!-- Welcome line -->
-                        <TextBlock 
-                            Grid.Row="0"
-                            Text="Welcome back, John"
-                            FontSize="50"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource PrimaryBrush}"
-                            Margin="0,0,0,18"/>
+                </Border>
+                <!-- End of Main Card-->
 
-                        <!-- Stat Cards -->
-                        <Grid Grid.Row="1" Margin="0,0,0,22">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="24"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="24"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+            </Grid>
+            <!-- ===================== END OF ROW 1: BODY ===================== -->
 
-                            <!-- Today’s Visitors -->
-                            <Border Grid.Column="0" Style="{StaticResource StatCard}">
-                                <StackPanel>
-                                    <TextBlock Text="Todays Visitors" Style="{StaticResource StatCardTitle}"/>
-                                    <TextBlock Text="250" Style="{StaticResource StatCardValue}"/>
-                                </StackPanel>
-                            </Border>
+        </Grid>
+        <!-- Screen Grid Definition-->
 
-                            <!-- spacer col 1 -->
+    </Border>
+    <!-- Page Background (Backgrond Brush) -->
 
-                            <!-- Active Bookings -->
-                            <Border Grid.Column="2" Style="{StaticResource StatCard}">
-                                <StackPanel>
-                                    <TextBlock Text="Active Bookings" Style="{StaticResource StatCardTitle}"/>
-                                    <TextBlock Text="38" Style="{StaticResource StatCardValue}"/>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- spacer col 3 -->
-
-                            <!-- Revenue -->
-                            <Border Grid.Column="4" Style="{StaticResource StatCard}">
-                                <StackPanel>
-                                    <TextBlock Text="Revenue" Style="{StaticResource StatCardTitle}"/>
-                                    <TextBlock Text="$2.5k" Style="{StaticResource StatCardValue}"/>
-                                </StackPanel>
-                            </Border>
-                        </Grid> <!-- End of Stat Cards -->
-
-                        <!-- Recent Activity -->
-                        <StackPanel Grid.Row="2">
-                            <TextBlock Text="Recent Activity"
-                                       Style="{StaticResource H3}"
-                                       Foreground="{StaticResource SecondaryBrush}"
-                                       Margin="0,0,0,12"/>
-
-                            <Border Style="{StaticResource QuickActionCard}" Margin="0,0,0,10">
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="14" Height="14" Fill="{StaticResource SecondaryBrush}" Margin="6,6,12,0"/>
-                                    <StackPanel>
-                                        <TextBlock Text="New Event Booking" Style="{StaticResource QuickActionCardTitle}"/>
-                                        <TextBlock Text="Susan Jones — Booked an event for 30th August at 9am"
-                                                   Style="{StaticResource QuickActionCardText}"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource QuickActionCard}" Margin="0,0,0,10">
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="14" Height="14" Fill="{StaticResource SecondaryBrush}" Margin="6,6,12,0"/>
-                                    <StackPanel>
-                                        <TextBlock Text="Visitor Registration" Style="{StaticResource QuickActionCardTitle}"/>
-                                        <TextBlock Text="Jerry Xeno — Registered as a new visitor"
-                                                   Style="{StaticResource QuickActionCardText}"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource QuickActionCard}" Margin="0,0,0,10">
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="14" Height="14" Fill="{StaticResource SecondaryBrush}" Margin="6,6,12,0"/>
-                                    <StackPanel>
-                                        <TextBlock Text="Event Published" Style="{StaticResource QuickActionCardTitle}"/>
-                                        <TextBlock Text="Dr Mary Jane — Created a new event"
-                                                   Style="{StaticResource QuickActionCardText}"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
-                            
-                        </StackPanel> <!-- End Of Recent Activity -->
-                        
-                    </Grid> <!-- Main Card Grid Definition-->
-                    
-                </Border> <!-- End of Main Card-->
-                
-            </Grid> <!-- ===================== END OF ROW 1: BODY ===================== -->
-            
-        </Grid><!-- Screen Grid Definition-->
-        
-    </Border> <!-- Page Background (Backgrond Brush) -->
-    
 </UserControl>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OBHP_Management_System.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,14 +15,12 @@ using System.Windows.Shapes;
 
 namespace OBHP_Management_System.Views
 {
-    /// <summary>
-    /// Interaction logic for AdminDashView.xaml
-    /// </summary>
     public partial class AdminDashView : UserControl
     {
         public AdminDashView()
         {
             InitializeComponent();
+            DataContext = new AdminDashViewModel();
         }
     }
 }
