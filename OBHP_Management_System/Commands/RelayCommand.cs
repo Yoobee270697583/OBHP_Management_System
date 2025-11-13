@@ -1,6 +1,6 @@
 ﻿using System.Windows.Input;
 
-#nullable disable
+#nullable enable
 
 namespace OBHP_Management_System.Commands
 {
@@ -19,13 +19,18 @@ namespace OBHP_Management_System.Commands
 
         public bool CanExecute(object? parameter)
         {
-            return _CanExecute(parameter);
+            // Ensure parameter is not null before passing to Predicate<object>
+            return parameter != null && _CanExecute(parameter);
         }
 
         public void Execute(object? parameter)
         {
-            _Execute(parameter);
+            if (CanExecute(parameter))
+            {
+                _Execute(parameter!);
+            }
         }
+
         public void RaiseCanExecuteChanged()
         {
             CanExecuteChanged?.Invoke(this, EventArgs.Empty);
