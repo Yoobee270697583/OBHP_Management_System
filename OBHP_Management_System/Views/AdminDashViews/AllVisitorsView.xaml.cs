@@ -19,7 +19,6 @@ namespace OBHP_Management_System.Views.AdminDashViews
     {
         public AllVisitorsView()
         {
-            // Explicitly qualify InitializeComponent to resolve ambiguity
             InitializeComponent();
         }
     }

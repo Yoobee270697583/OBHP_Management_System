@@ -1,5 +1,6 @@
 ﻿using OBHP_Management_System.Commands;
 using OBHP_Management_System.Models;
+using OBHP_Management_System.Services;
 using OBHP_Management_System.Views.VisitorDash.Content;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -72,12 +73,12 @@ namespace OBHP_Management_System.ViewModels
         public ICommand ViewMyBookingsCommand { get; set; }     // View Booking History
 
         // ==================== CONSTRUCTOR ====================
-        public VisitorDashViewModel()
+        public VisitorDashViewModel(Visitor? loggedInVisitor = null)
         {
-            InitializeCollections();    // Create empty collections
-            InitializeCommands();       // Set up all command bindings
-            LoadSampleData();           // Load Demo data for UI Testing
-            NavigateToHome();           // Start at home
+            InitializeCollections();            // Create empty collections
+            InitializeCommands();               // Set up all command bindings
+            LoadSampleData(loggedInVisitor);    // Load Demo data for UI Testing
+            NavigateToHome();                   // Start at home
         }
 
         // ==================== INITIALIZATION METHODS ====================
@@ -89,7 +90,7 @@ namespace OBHP_Management_System.ViewModels
             AllEvents = new ObservableCollection<Event>();
             FeaturedEvents = new ObservableCollection<Event>();
             MyBookings = new ObservableCollection<Booking>();
-            PopularAttractions = new ObservableCollection<string>();
+            PopularAttractions = new ObservableCollection<Attraction>();
         }
 
         // Sets up all ICommand instances with RelayCommand
@@ -136,17 +137,19 @@ namespace OBHP_Management_System.ViewModels
         }
 
         // Loads demo/sample data for development and testing
-        private void LoadSampleData()
+        private void LoadSampleData(Visitor? loggedInVisitor = null)
         {
             // Add sample events, attractions, etc. for UI development
-            CurrentVisitor = new Visitor
+            // Pass visitor from the login window
+            if (loggedInVisitor != null)
             {
-                Id = 1,
-                FirstName = "John",
-                LastName = "Doe",
-                Email = "john@example.com",
-                PhoneNum = "021-123-4567"
-            };
+                CurrentVisitor = loggedInVisitor;
+            }
+            else
+            {
+                // Fallback for development
+                CurrentVisitor = SampleDataService.GetSampleVisitors().First();
+            }
 
             // Sample featured events
             LoadFeaturedEvents();
@@ -154,11 +157,8 @@ namespace OBHP_Management_System.ViewModels
             // Load all events for event page
             LoadAllEvents();
 
-            // Popular attractions (hardcoded)
-            PopularAttractions.Add("Museum - Maori & colonial history");
-            PopularAttractions.Add("Kiwi House - Nocturnal bird sanctuary");
-            PopularAttractions.Add("Bird Exhibits - Native bird aviaries");
-            PopularAttractions.Add("Reptile House - Native reptile encounters");
+            // Popular attractions
+            LoadPopularAttractions();
 
         }
 
@@ -217,6 +217,7 @@ namespace OBHP_Management_System.ViewModels
         {
             // Load current visitors bookings
         }
+
         private void LoadAllEvents()
         {
             AllEvents.Clear();
@@ -303,6 +304,42 @@ namespace OBHP_Management_System.ViewModels
                     IsActive = true
                 }
             };
+        }
+        // Popular Attractions Samples
+        private void LoadPopularAttractions()
+        {
+            var attractions = new List<Attraction>
+            {
+                new Attraction
+                {
+                    Id = 1,
+                    Name = "Museum",
+                    Description = "Maori & colonial history"
+                },
+                new Attraction
+                {
+                    Id = 2,
+                    Name = "Kiwi House",
+                    Description = "Nocturnal bird sanctuary"
+                },
+                new Attraction
+                {
+                    Id = 3,
+                    Name = "Bird Exhibits",
+                    Description = "Native bird aviaries"
+                },
+                new Attraction
+                {
+                    Id = 4,
+                    Name = "Reptile House",
+                    Description = "Native reptile encounters"
+                }
+            };
+            PopularAttractions.Clear();
+            foreach (var attraction in attractions)
+            {
+                PopularAttractions.Add(attraction);
+            }
         }
         private void LoadFeaturedEvents()
         {

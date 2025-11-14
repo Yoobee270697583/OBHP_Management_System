@@ -36,6 +36,10 @@
                 <!-- Top bar -->
                 <RowDefinition Height="*"/>
                 <!-- Body -->
+                <!-- Top bar -->
+                <RowDefinition Height="80"/>
+                <!-- Body -->
+                <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
             <!-- ===================== ROW 0: TOP BAR ===================== -->
@@ -105,6 +109,10 @@
                     <!-- Sidebar -->
                     <ColumnDefinition Width="*"/>
                     <!-- Main Card -->
+                    <!-- Sidebar -->
+                    <ColumnDefinition Width="260"/>
+                    <!-- Main Card -->
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Sidebar -->

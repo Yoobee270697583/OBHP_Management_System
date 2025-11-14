@@ -185,7 +185,10 @@
                                             Margin="-14,-14,-14,0"
                                             CornerRadius="10,10,0,0">
                                             <Border.Background>
-                                                <ImageBrush AlignmentY="Top" ImageSource="{Binding SafeImage}" Stretch="UniformToFill" />
+                                                <ImageBrush
+                                                    AlignmentY="Top"
+                                                    ImageSource="{Binding SafeImage}"
+                                                    Stretch="UniformToFill" />
                                             </Border.Background>
                                         </Border>
 
@@ -263,14 +266,18 @@
                                         <Border
                                             Grid.Row="0"
                                             Margin="-14,-14,-14,0"
-                                            Background="#F0F0F0"
+                                            Background="{StaticResource PrimaryBrush}"
                                             CornerRadius="10,10,0,0" />
 
                                         <StackPanel Grid.Row="1">
                                             <TextBlock
                                                 Margin="0,15,0,5"
                                                 Style="{StaticResource PopularAttractionsCardTitle}"
-                                                Text="{Binding}" />
+                                                Text="{Binding Name}" />
+                                            <TextBlock
+                                                Margin="0,15,0,5"
+                                                Style="{StaticResource PopularAttractionsText}"
+                                                Text="{Binding Description}" />
                                         </StackPanel>
                                     </Grid>
                                 </Border>
