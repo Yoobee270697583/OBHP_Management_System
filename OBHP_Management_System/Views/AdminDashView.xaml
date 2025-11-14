@@ -105,7 +105,7 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Sidebar -->
-                <Border Style="{StaticResource QuickActionCard}"
+                <Border Style="{StaticResource AdminDashCard}"
                         Grid.Column="0" 
                         Background="White"
                         CornerRadius="10"
@@ -160,7 +160,7 @@
 
 
                 <!-- Main Card - ContentControl hosts the current view -->
-                <Border Style="{StaticResource QuickActionCard}"
+                <Border Style="{StaticResource AdminDashCard}"
                         Grid.Column="1"
                         Background="White"
                         CornerRadius="10"

@@ -42,7 +42,7 @@
             Grid.Row="1"
             Margin="0"
             Padding="0"
-            Style="{StaticResource QuickActionCard}"
+            Style="{StaticResource AdminDashCard}"
             CornerRadius="12">
 
             <Grid>
