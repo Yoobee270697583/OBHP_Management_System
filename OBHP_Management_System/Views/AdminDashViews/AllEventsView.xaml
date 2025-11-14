@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="OBHP_Management_System.Views.AdminDashViews.AllVisitorsView"
+﻿<UserControl x:Class="OBHP_Management_System.Views.AdminDashViews.AllEventsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -119,7 +119,7 @@
                 <!-- TextBox with Placeholder Overlay -->
                 <Grid Width="280" Height="35">
                     <TextBox 
-                        x:Name="SearchTextBox"
+                        x:Name="SearccEventsFor"
                         VerticalContentAlignment="Center"
                         Padding="12,0,10,0"
                         Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}"
@@ -141,7 +141,7 @@
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ElementName=SearchTextBox, Path=Text}" Value="">
+                                    <DataTrigger Binding="{Binding ElementName=SearccEventsFor, Path=Text}" Value="">
                                         <Setter Property="Visibility" Value="Visible"/>
                                     </DataTrigger>
                                 </Style.Triggers>
