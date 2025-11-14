@@ -1,4 +1,10 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="QuickActionCard.xaml" />
+        <ResourceDictionary Source="Colours.xaml" />
+        <ResourceDictionary Source="Typography.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <Style
         x:Key="PopularAttractionsCard"
         BasedOn="{StaticResource QuickActionCard}"
@@ -13,17 +19,16 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontSize" Value="18" />
-        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontFamily}" />
+        <Setter Property="FontFamily" Value="{DynamicResource PrimaryFontFamily}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource CardTitleColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource CardTitleColor}" />
     </Style>
     <Style x:Key="PopularAttractionsText" TargetType="TextBlock">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="TextAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontFamily}" />
+        <Setter Property="FontFamily" Value="{DynamicResource PrimaryFontFamily}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{StaticResource CardTextColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource CardTextColor}" />
     </Style>
-
 </ResourceDictionary>

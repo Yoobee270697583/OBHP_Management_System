@@ -13,7 +13,7 @@ namespace OBHP_Management_System.ViewModels
     {
         // ==================== INOTIFYPROPERTYCHANGED IMPLEMENTATION ====================
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        protected void OnPropertyChanged([CallerMemberName] string name = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
@@ -46,16 +46,16 @@ namespace OBHP_Management_System.ViewModels
 
         // ==================== OBSERVABLE COLLECTIONS (FOR LIST BINDING) ====================
         // List of events shown in the featured events section
-        public ObservableCollection<Event> FeaturedEvents { get; set; }
+        public ObservableCollection<Event> FeaturedEvents { get; set; } = new ObservableCollection<Event>();
 
         // List of All Events
-        public ObservableCollection<Event> AllEvents { get; set; }
+        public ObservableCollection<Event> AllEvents { get; set; } = new ObservableCollection<Event>();
 
         // List of visitor's bookings (for "My Bookings" functionality)
-        public ObservableCollection<Booking> MyBookings { get; set; }
+        public ObservableCollection<Booking> MyBookings { get; set; } = new ObservableCollection<Booking>();
 
         // List of popular attractions (hardcoded)
-        public ObservableCollection<Attraction> PopularAttractions { get; set; }
+        public ObservableCollection<string> PopularAttractions { get; set; } = new ObservableCollection<string>();
 
         // ==================== COMMANDS (FOR BUTTON BINDING) ====================
         // Quick action commands
