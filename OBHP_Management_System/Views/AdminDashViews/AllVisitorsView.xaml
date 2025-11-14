@@ -123,7 +123,7 @@
                 <!-- TextBox with Placeholder Overlay -->
                 <Grid Width="280" Height="35">
                     <TextBox 
-                        x:Name="SearchTextBox"
+                        x:Name="SearchVisitorsFor"
                         VerticalContentAlignment="Center"
                         Padding="12,0,10,0"
                         Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}"
@@ -145,7 +145,7 @@
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ElementName=SearchTextBox, Path=Text}" Value="">
+                                    <DataTrigger Binding="{Binding ElementName=SearchVisitorsFor, Path=Text}" Value="">
                                         <Setter Property="Visibility" Value="Visible"/>
                                     </DataTrigger>
                                 </Style.Triggers>

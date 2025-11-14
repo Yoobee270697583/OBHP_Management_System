@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="OBHP_Management_System.Views.AdminDashViews.AllEventsView"
+<UserControl x:Class="OBHP_Management_System.Views.AdminDashViews.AllEventsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 

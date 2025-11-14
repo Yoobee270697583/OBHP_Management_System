@@ -2,7 +2,7 @@
 
     <!--  color & shadow definitions  -->
     <SolidColorBrush x:Key="CardBackground" Color="White" />
-    <SolidColorBrush x:Key="CardTitleColor" Color="{StaticResource PrimaryColour}" />
+    <SolidColorBrush x:Key="CardTitleColor" Color="{DynamicResource PrimaryColour}" />
     <SolidColorBrush x:Key="CardTextColor" Color="#6C7A80" />
 
     <DropShadowEffect
@@ -14,13 +14,13 @@
 
     <!--  MiniCard style  -->
     <Style x:Key="MiniCard" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource CardBackground}" />
+        <Setter Property="Background" Value="{DynamicResource CardBackground}" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Padding" Value="14" />
         <Setter Property="Width" Value="220" />
         <Setter Property="Height" Value="96" />
         <Setter Property="Margin" Value="10" />
-        <Setter Property="Effect" Value="{StaticResource CardShadow}" />
+        <Setter Property="Effect" Value="{DynamicResource CardShadow}" />
     </Style>
 
     <!--  Text styles for inside cards  -->
@@ -28,17 +28,17 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontSize" Value="18" />
-        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontFamily}" />
+        <Setter Property="FontFamily" Value="{DynamicResource PrimaryFontFamily}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource CardTitleColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource CardTitleColor}" />
     </Style>
 
     <Style x:Key="MiniCardText" TargetType="TextBlock">
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontFamily}" />
+        <Setter Property="FontFamily" Value="{DynamicResource PrimaryFontFamily}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{StaticResource CardTextColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource CardTextColor}" />
     </Style>
 
 </ResourceDictionary>

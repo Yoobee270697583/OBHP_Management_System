@@ -4,18 +4,20 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:OBHP_Management_System"
     StartupUri="Views/VisitorLoginView.xaml">
+    
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Styles/Colours.xaml" />
-                <ResourceDictionary Source="/Styles/Typography.xaml" />
-                <ResourceDictionary Source="/Styles/Buttons.xaml" />
-                <ResourceDictionary Source="/Styles/MiniCard.xaml" />
-                <ResourceDictionary Source="/Styles/QuickActionCard.xaml" />
-                <ResourceDictionary Source="/Styles/FeaturedEventCard.xaml" />
-                <ResourceDictionary Source="/Styles/PopularAttractions.xaml" />
-                <ResourceDictionary Source="/Styles/AdminDashCard.xaml" />
+                 <ResourceDictionary Source="/Styles/Colours.xaml" />
+                 <ResourceDictionary Source="/Styles/Typography.xaml" />
+                 <ResourceDictionary Source="/Styles/Buttons.xaml" />
+                 <ResourceDictionary Source="/Styles/MiniCard.xaml" />
+                 <ResourceDictionary Source="/Styles/QuickActionCard.xaml" />
+                 <ResourceDictionary Source="/Styles/FeaturedEventCard.xaml" />
+                 <ResourceDictionary Source="/Styles/PopularAttractions.xaml" />
+                 <ResourceDictionary Source="/Styles/AdminDashCard.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
+    
 </Application>
