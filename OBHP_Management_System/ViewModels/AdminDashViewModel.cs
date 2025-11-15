@@ -53,7 +53,7 @@ namespace OBHP_Management_System.ViewModels
             LogoutCommand = new RelayCommand(Logout, CanNavigate);
 
             // Set default view to Visitors (since Dashboard doesn't exist yet)
-            NavigateToVisitors(null);
+            NavigateToEvents(null);
 
             // Load current admin
             LoadCurrentAdmin();
@@ -73,8 +73,7 @@ namespace OBHP_Management_System.ViewModels
 
         private void NavigateToEvents(object parameter)
         {
-            // TODO: Create AllEventsView
-            // CurrentView = new AllEventsView();
+            CurrentView = new AllEventsView();
         }
 
         private void NavigateToAnalytics(object parameter)

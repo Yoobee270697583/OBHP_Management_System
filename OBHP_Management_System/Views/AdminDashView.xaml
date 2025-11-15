@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="OBHP_Management_System.Views.AdminDashView"
+﻿<Window x:Class="OBHP_Management_System.Views.AdminDashView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,7 +7,7 @@
              d:DesignWidth="1400" d:DesignHeight="750">
 
 
-    <UserControl.Resources>
+    <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Colours.xaml"/>
@@ -18,7 +18,7 @@
                 <ResourceDictionary Source="/OBHP_Management_System;component/Styles/StatCard.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
-    </UserControl.Resources>
+    </Window.Resources>
 
     <!-- Page background colour -->
     <Border Background="{StaticResource BackgroundBrush}">
@@ -105,12 +105,8 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Sidebar -->
-                <Border Style="{StaticResource QuickActionCard}"
-                        Grid.Column="0" 
-                        Background="White"
-                        CornerRadius="10"
-                        BorderBrush="#15000000"
-                        BorderThickness="1">
+                <Border Style="{StaticResource AdminDashCard}"
+                        Grid.Column="0" >
 
                     <Grid Margin="16,20">
                         <Grid.RowDefinitions>
@@ -160,13 +156,9 @@
 
 
                 <!-- Main Card - ContentControl hosts the current view -->
-                <Border Style="{StaticResource QuickActionCard}"
+                <Border Style="{StaticResource AdminDashCard}"
                         Grid.Column="1"
-                        Background="White"
-                        CornerRadius="10"
-                        Padding="0"
-                        BorderBrush="#15000000"
-                        BorderThickness="1">
+                        Margin="15,5,5,5">
 
                     <!-- ContentControl displays the current view (Dashboard, Visitors, Events, etc.) -->
                     <ContentControl Content="{Binding CurrentView}" />
@@ -183,4 +175,4 @@
     </Border>
     <!-- Page Background (Backgrond Brush) -->
 
-</UserControl>
+</Window>

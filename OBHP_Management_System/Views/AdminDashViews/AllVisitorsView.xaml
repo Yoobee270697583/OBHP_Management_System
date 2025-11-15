@@ -42,7 +42,7 @@
             Grid.Row="1"
             Margin="0"
             Padding="0"
-            Style="{StaticResource QuickActionCard}"
+            Style="{StaticResource AdminDashCard}"
             CornerRadius="12">
 
             <Grid>
@@ -181,10 +181,8 @@
                     Margin="0,0,10,0"/>
                 <Button 
                     Content="Delete Visitor" 
-                    Style="{StaticResource SecondaryButton}" 
-                    Width="120"
-                    Foreground="#CC2020"
-                    BorderBrush="#CC2020"/>
+                    Style="{StaticResource DeleteButton}"                  Width="120" 
+                    Margin="0,0,10,0"/>
             </StackPanel>
         </Grid>
 
