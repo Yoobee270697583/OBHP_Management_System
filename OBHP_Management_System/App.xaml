@@ -15,6 +15,7 @@
                 <ResourceDictionary Source="/Styles/FeaturedEventCard.xaml" />
                 <ResourceDictionary Source="/Styles/PopularAttractions.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

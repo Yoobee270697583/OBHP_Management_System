@@ -47,7 +47,7 @@
                 Margin="0"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
-                Columns="3">
+                Columns="4">
                 <Button
                     Command="{Binding HomeCommand}"
                     Content="Home"
@@ -59,6 +59,10 @@
                 <Button
                     Command="{Binding InfoCommand}"
                     Content="Info"
+                    Style="{StaticResource NavButton}" />
+                <Button
+                    Command="{Binding MyBookingsCommand}"
+                    Content="Bookings"
                     Style="{StaticResource NavButton}" />
             </UniformGrid>
 
@@ -88,7 +92,10 @@
             </StackPanel>
         </Grid>
 
-        <ContentPresenter Grid.Row="1" Margin="20" Content="{Binding CurrentContent}" />
+        <ContentPresenter
+            Grid.Row="1"
+            Margin="20"
+            Content="{Binding CurrentContent}" />
     </Grid>
 
 </Window>

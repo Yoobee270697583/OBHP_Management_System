@@ -1,26 +1,26 @@
 ﻿using OBHP_Management_System.Commands;
 using OBHP_Management_System.Services;
+using OBHP_Management_System.ViewModels.Base;
 using OBHP_Management_System.Views;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 
 namespace OBHP_Management_System.ViewModels
 {
-    public class AdminLoginViewModel : INotifyPropertyChanged
+    public class AdminLoginViewModel : ViewModelBase
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
-
-        // ==================== FIELDS ====================
+        private readonly DatabaseService _databaseService;
         private string _username = string.Empty;
         private string _password = string.Empty;
         private string _errorMessage = string.Empty;
         private bool _isLoading = false;
+
+        // ==================== CONSTRUCTOR ====================
+        public AdminLoginViewModel()
+        {
+            _databaseService = ServiceLocator.Instance.GetService<DatabaseService>();
+            InitializeCommands();
+        }
 
         // ==================== PROPERTIES ====================
         public string Username
@@ -28,8 +28,7 @@ namespace OBHP_Management_System.ViewModels
             get => _username;
             set
             {
-                _username = value;
-                OnPropertyChanged();
+                SetProperty(ref _username, value);
                 (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
@@ -39,8 +38,7 @@ namespace OBHP_Management_System.ViewModels
             get => _password;
             set
             {
-                _password = value;
-                OnPropertyChanged();
+                SetProperty(ref _password, value);
                 (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
@@ -48,7 +46,7 @@ namespace OBHP_Management_System.ViewModels
         public string ErrorMessage
         {
             get => _errorMessage;
-            set { _errorMessage = value; OnPropertyChanged(); }
+            set => SetProperty(ref _errorMessage, value);
         }
 
         public bool IsLoading
@@ -56,52 +54,45 @@ namespace OBHP_Management_System.ViewModels
             get => _isLoading;
             set
             {
-                _isLoading = value;
-                OnPropertyChanged();
+                SetProperty(ref _isLoading, value);
                 (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
 
         // ==================== COMMANDS ====================
-        public ICommand LoginCommand { get; set; }
-        public ICommand BackToMainCommand { get; set; }
+        public ICommand LoginCommand { get; private set; }
+        public ICommand BackToMainCommand { get; private set; }
 
-        // ==================== CONSTRUCTOR ====================
-        public AdminLoginViewModel()
-        {
-            InitializeCommands();
-        }
 
         // ==================== METHODS ====================
         private void InitializeCommands()
         {
             LoginCommand = new RelayCommand(
-                executeMethod: (param) => Login(),
-                CanExecuteMethod: (param) => CanLogin()
+                executeMethod: async _ => await LoginAsync(),
+                CanExecuteMethod: _ => CanLogin()
             );
 
             BackToMainCommand = new RelayCommand(
-                executeMethod: (param) => GoBackToMain(),
-                CanExecuteMethod: (param) => true
+                executeMethod: _ => GoBackToMain(),
+                CanExecuteMethod: _ => true
             );
         }
 
-        private async void Login()
+        private async Task LoginAsync()
         {
             try
             {
                 IsLoading = true;
                 ErrorMessage = string.Empty;
 
-                // Validate input
                 if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
                 {
                     ErrorMessage = "Please enter both username and password.";
                     return;
                 }
 
-                // Use your SampleDataService for authentication
-                var admin = SampleDataService.ValidateAdminLogin(Username, Password);
+                // Use repository pattern instead of SampleDataService
+                var admin = await _databaseService.Admins.ValidateLoginAsync(Username, Password);
 
                 if (admin != null)
                 {
@@ -112,15 +103,13 @@ namespace OBHP_Management_System.ViewModels
                         Width = 1200,
                         Height = 800,
                         WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                        Content = new AdminDashView()
+                        Content = new AdminDashView(admin)
                     };
+
 
                     dashboardWindow.Show();
 
-                    // Close login window
-                    Application.Current.Windows
-                        .OfType<Window>()
-                        .FirstOrDefault(w => w.DataContext == this)?.Close();
+                    CloseCurrentWindow();
                 }
                 else
                 {
@@ -130,6 +119,7 @@ namespace OBHP_Management_System.ViewModels
             catch (Exception ex)
             {
                 ErrorMessage = $"Login failed: {ex.Message}";
+                System.Diagnostics.Debug.WriteLine($"Login error: {ex}");
             }
             finally
             {
@@ -143,10 +133,7 @@ namespace OBHP_Management_System.ViewModels
             var mainWindow = new MainWindow();
             mainWindow.Show();
 
-            // Close current admin login window
-            Application.Current.Windows
-                .OfType<Window>()
-                .FirstOrDefault(w => w.DataContext == this)?.Close();
+            CloseCurrentWindow();
         }
 
         private bool CanLogin()
@@ -154,6 +141,14 @@ namespace OBHP_Management_System.ViewModels
             return !IsLoading &&
                    !string.IsNullOrWhiteSpace(Username) &&
                    !string.IsNullOrWhiteSpace(Password);
+        }
+
+        private void CloseCurrentWindow()
+        {
+            Application.Current.Windows
+                .OfType<Window>()
+                .FirstOrDefault(w => w.DataContext == this)
+                ?.Close();
         }
     }
 }

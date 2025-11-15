@@ -1,416 +1,381 @@
 ﻿using OBHP_Management_System.Commands;
 using OBHP_Management_System.Models;
 using OBHP_Management_System.Services;
+using OBHP_Management_System.ViewModels.Base;
 using OBHP_Management_System.Views.VisitorDash.Content;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using System.Windows;
 using System.Windows.Input;
 
 namespace OBHP_Management_System.ViewModels
 {
-    public class VisitorDashViewModel : INotifyPropertyChanged
+    public class VisitorDashViewModel : ViewModelBase
     {
-        // ==================== INOTIFYPROPERTYCHANGED IMPLEMENTATION ====================
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        private readonly DatabaseService _databaseService;
+        private Visitor? _currentVisitor;
+        private object? _currentContent;
+        private bool _isLoading = false;
+        private string _searchText = string.Empty;  // ✅ Add this
+
+        // ==================== CONSTRUCTOR ====================
+        public VisitorDashViewModel(Visitor? loggedInVisitor = null)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            _databaseService = ServiceLocator.Instance.GetService<DatabaseService>();
+            _currentVisitor = loggedInVisitor;
+
+            InitializeCollections();
+            InitializeCommands();
+
+            _ = LoadDataAsync();
+
+            NavigateToHome();
         }
 
-        // ==================== PRIVATE FIELDS (BACKING FIELDS FOR PROPERTIES) ====================
-        private Visitor? _currentVisitor; // Holds the logged in visitor data
-        private object? _currentContent; // Current content area (Home/Events/Info)
-
-        // ==================== PUBLIC PROPERTIES (FOR DATA BINDING) ====================
-        // Current logged in visitor
+        // ==================== PROPERTIES ====================
         public Visitor? CurrentVisitor
         {
             get => _currentVisitor;
             set
             {
-                _currentVisitor = value;
-                OnPropertyChanged();
+                SetProperty(ref _currentVisitor, value);
+                OnPropertyChanged(nameof(WelcomeMessage));
             }
         }
 
         public object? CurrentContent
         {
             get => _currentContent;
+            set => SetProperty(ref _currentContent, value);
+        }
+
+        public bool IsLoading
+        {
+            get => _isLoading;
+            set => SetProperty(ref _isLoading, value);
+        }
+
+        // ✅ Add SearchText property
+        public string SearchText
+        {
+            get => _searchText;
             set
             {
-                _currentContent = value;
-                OnPropertyChanged();
+                SetProperty(ref _searchText, value);
+                FilterEvents();  // Auto-filter when text changes
             }
         }
 
-        // ==================== OBSERVABLE COLLECTIONS (FOR LIST BINDING) ====================
-        // List of events shown in the featured events section
-        public ObservableCollection<Event> FeaturedEvents { get; set; }
+        // Computed Properties
+        public string WelcomeMessage => CurrentVisitor != null
+            ? $"Welcome back, {CurrentVisitor.FirstName}!"
+            : "Welcome!";
 
-        // List of All Events
-        public ObservableCollection<Event> AllEvents { get; set; }
+        public int TotalEvents => AllEvents?.Count ?? 0;
+        public int AvailableEvents => AllEvents?.Count(e => e.AvailableSpots > 0) ?? 0;
+        public bool HasNoBookings => MyBookings?.Count == 0;
 
-        // List of visitor's bookings (for "My Bookings" functionality)
-        public ObservableCollection<Booking> MyBookings { get; set; }
+        // ==================== OBSERVABLE COLLECTIONS ====================
+        public ObservableCollection<Event> FeaturedEvents { get; set; } = new();
+        public ObservableCollection<Event> AllEvents { get; set; } = new();
+        public ObservableCollection<Event> FilteredEvents { get; set; } = new();  // ✅ Add this for search results
+        public ObservableCollection<Booking> MyBookings { get; set; } = new();
+        public ObservableCollection<Attraction> PopularAttractions { get; set; } = new();
 
-        // List of popular attractions (hardcoded)
-        public ObservableCollection<Attraction> PopularAttractions { get; set; }
+        // ==================== COMMANDS ====================
+        public ICommand RegisterForVisitCommand { get; private set; } = null!;
+        public ICommand ViewEventsCommand { get; private set; } = null!;
+        public ICommand ViewParkInfoCommand { get; private set; } = null!;
+        public ICommand HomeCommand { get; private set; } = null!;
+        public ICommand EventsCommand { get; private set; } = null!;
+        public ICommand InfoCommand { get; private set; } = null!;
+        public ICommand MyBookingsCommand { get; private set; } = null!;
+        public ICommand BookEventCommand { get; private set; } = null!;
+        public ICommand ViewMyBookingsCommand { get; private set; } = null!;
+        public ICommand FilterEventsCommand { get; private set; } = null!;  // ✅ Add this
 
-        // ==================== COMMANDS (FOR BUTTON BINDING) ====================
-        // Quick action commands
-        public ICommand RegisterForVisitCommand { get; set; }   // "Register Now" button
-        public ICommand ViewEventsCommand { get; set; }         // "View Events" button
-        public ICommand ViewParkInfoCommand { get; set; }       // "Learn More" button
-
-        // Navigation Commands - bound to nav bar buttons
-        public ICommand HomeCommand { get; set; }               // "Home" nav button
-        public ICommand EventsCommand { get; set; }             // "Events" nav button
-        public ICommand InfoCommand { get; set; }               // "Info" nav button
-
-        // Event Booking Commands - Bound to event cards
-        public ICommand BookEventCommand { get; set; }          // "Book Now" buttons on events
-        public ICommand ViewMyBookingsCommand { get; set; }     // View Booking History
-
-        // ==================== CONSTRUCTOR ====================
-        public VisitorDashViewModel(Visitor? loggedInVisitor = null)
-        {
-            InitializeCollections();            // Create empty collections
-            InitializeCommands();               // Set up all command bindings
-            LoadSampleData(loggedInVisitor);    // Load Demo data for UI Testing
-            NavigateToHome();                   // Start at home
-        }
-
-        // ==================== INITIALIZATION METHODS ====================
-
-        // Creates all the ObservableCollection instances
+        // ==================== INITIALIZATION ====================
         private void InitializeCollections()
         {
-            // Initialize collections as empty - will be populated later
             AllEvents = new ObservableCollection<Event>();
             FeaturedEvents = new ObservableCollection<Event>();
+            FilteredEvents = new ObservableCollection<Event>();
             MyBookings = new ObservableCollection<Booking>();
             PopularAttractions = new ObservableCollection<Attraction>();
         }
 
-        // Sets up all ICommand instances with RelayCommand
         private void InitializeCommands()
         {
-            // Create RelayCommand instances for each button/action
             // Quick Action Commands
             RegisterForVisitCommand = new RelayCommand(
-                executeMethod: (param) => RegisterForVisit(),
-                CanExecuteMethod: (param) => CanRegisterForVisit(param)
+                executeMethod: param => RegisterForVisit(),
+                CanExecuteMethod: param => !IsLoading
             );
+
             ViewEventsCommand = new RelayCommand(
-                executeMethod: (param) => ViewAllEvents(),
-                CanExecuteMethod: (param) => true
+                executeMethod: param => NavigateToEvents(),
+                CanExecuteMethod: param => true
             );
+
             ViewParkInfoCommand = new RelayCommand(
-                executeMethod: (param) => ViewParkInfo(),
-                CanExecuteMethod: (param) => true
+                executeMethod: param => NavigateToInfo(),
+                CanExecuteMethod: param => true
             );
 
             // Navigation Commands
             HomeCommand = new RelayCommand(
-                executeMethod: (param) => NavigateToHome(),
-                CanExecuteMethod: (param) => true
+                executeMethod: param => NavigateToHome(),
+                CanExecuteMethod: param => true
             );
+
             EventsCommand = new RelayCommand(
-                executeMethod: (param) => NavigateToEvents(),
-                CanExecuteMethod: (param) => true
+                executeMethod: param => NavigateToEvents(),
+                CanExecuteMethod: param => true
             );
+
             InfoCommand = new RelayCommand(
-                executeMethod: (param) => NavigateToInfo(),
-                CanExecuteMethod: (param) => true
+                executeMethod: param => NavigateToInfo(),
+                CanExecuteMethod: param => true
             );
 
-            // Bookings Commands
+            MyBookingsCommand = new RelayCommand(
+                executeMethod: param => NavigateToMyBookings(),
+                CanExecuteMethod: param => CurrentVisitor != null
+            );
+
+            // Booking Commands
             BookEventCommand = new RelayCommand(
-                executeMethod: (param) => BookEvent(param),
-                CanExecuteMethod: (param) => CanBookEvent(param)
+                executeMethod: async param => await BookEventAsync(param),
+                CanExecuteMethod: param => CanBookEvent(param)
             );
+
             ViewMyBookingsCommand = new RelayCommand(
-                executeMethod: (param) => ViewMyBookings(),
-                CanExecuteMethod: (param) => CanViewMyBookings(param)
+                executeMethod: param => NavigateToMyBookings(),
+                CanExecuteMethod: param => CurrentVisitor != null
+            );
+
+            // ✅ Add FilterEventsCommand
+            FilterEventsCommand = new RelayCommand(
+                executeMethod: param => FilterEvents(),
+                CanExecuteMethod: param => true
             );
         }
 
-        // Loads demo/sample data for development and testing
-        private void LoadSampleData(Visitor? loggedInVisitor = null)
+        // ==================== DATA LOADING ====================
+        private async Task LoadDataAsync()
         {
-            // Add sample events, attractions, etc. for UI development
-            // Pass visitor from the login window
-            if (loggedInVisitor != null)
+            try
             {
-                CurrentVisitor = loggedInVisitor;
-            }
-            else
-            {
-                // Fallback for development
-                CurrentVisitor = SampleDataService.GetSampleVisitors().First();
-            }
+                IsLoading = true;
 
-            // Sample featured events
-            LoadFeaturedEvents();
-
-            // Load all events for event page
-            LoadAllEvents();
-
-            // Popular attractions
-            LoadPopularAttractions();
-
-        }
-
-        // ==================== NAVIGATION METHODS ====================
-        private void NavigateToHome()
-        {
-            // Handle Home navigation
-            // Clear current content to show dashboard
-            CurrentContent = new HomeContentView() { DataContext = this };
-        }
-        private void NavigateToEvents()
-        {
-            // Handle Events navigation
-            CurrentContent = new EventsContentView() { DataContext = this };
-        }
-        private void NavigateToInfo()
-        {
-            // Handle Info navigation
-            CurrentContent = new InfoContentView() { DataContext = this };
-
-        }
-
-        // ==================== ACTION METHODS (COMMAND IMPLEMENTATIONS) ====================
-        private void RegisterForVisit()
-        {
-            // Navigate to registration/booking form
-            System.Windows.MessageBox.Show("Register for Visit clicked!");
-        }
-        private void ViewAllEvents()
-        {
-            // Navigate to full events list
-            System.Windows.MessageBox.Show("View Events clicked!");
-        }
-        private void ViewParkInfo()
-        {
-            // Navigate to park information
-            System.Windows.MessageBox.Show("Park Info clicked!");
-        }
-
-        // Event Booking Actions
-        private void BookEvent(object parameter)
-        {
-            // Handle event booking (parameter will be Event object)
-            if (parameter is Event evt)
-            {
-                System.Windows.MessageBox.Show($"Booking event: {evt.Title}");
-            }
-        }
-        private void ViewMyBookings()
-        {
-            // Show currentVisitors event booking history
-        }
-
-        // ==================== DATA LOADING METHODS ====================
-        private void LoadVisitorBookings()
-        {
-            // Load current visitors bookings
-        }
-
-        private void LoadAllEvents()
-        {
-            AllEvents.Clear();
-            foreach (var evt in GetAllEvents())
-            {
-                AllEvents.Add(evt);
-            }
-        }
-        private List<Event> GetAllEvents()
-        {
-            return new List<Event>
-            {
-                new Event
+                var events = await _databaseService.Events.GetAllAsync();
+                AllEvents.Clear();
+                foreach (var evt in events)
                 {
-                    Id = 1,
-                    Title = "Kiwi House Night Tour",
-                    Description = "See our nocturnal kiwis in action during this exclusive evening experience",
-                    EventDate = DateTime.Now.AddDays(7).Date.AddHours(19),
-                    Duration = TimeSpan.FromHours(2),
-                    MaxCapacity = 20,
-                    CurrentBookings = 12,
-                    Price = 25.00m,
-                    IsActive = true
-                },
-                new Event
-                {
-                    Id = 2,
-                    Title = "Reptile Encounter",
-                    Description = "Get up close with native reptiles and learn about conservation",
-                    EventDate = DateTime.Now.AddDays(8).Date.AddHours(18),
-                    Duration = TimeSpan.FromHours(1.5),
-                    MaxCapacity = 15,
-                    CurrentBookings = 8,
-                    Price = 20.00m,
-                    IsActive = true
-                },
-                // Additional Events for the Events page
-                new Event
-                {
-                    Id = 3,
-                    Title = "Heritage Museum Tour",
-                    Description = "Discover the rich Māori and colonial history of the region",
-                    EventDate = DateTime.Now.AddDays(5).Date.AddHours(10),
-                    Duration = TimeSpan.FromHours(1),
-                    MaxCapacity = 30,
-                    CurrentBookings = 18,
-                    Price = 15.00m,
-                    IsActive = true
-                },
-                new Event
-                {
-                    Id = 4,
-                    Title = "Bird Feeding Experience",
-                    Description = "Help feed our native birds and learn about conservation efforts",
-                    EventDate = DateTime.Now.AddDays(6).Date.AddHours(14),
-                    Duration = TimeSpan.FromMinutes(45),
-                    MaxCapacity = 25,
-                    CurrentBookings = 5,
-                    Price = 12.00m,
-                    IsActive = true
-                },
-                new Event
-                {
-                    Id = 5,
-                    Title = "Photography Workshop",
-                    Description = "Learn wildlife photography techniques with our expert guides",
-                    EventDate = DateTime.Now.AddDays(10).Date.AddHours(9),
-                    Duration = TimeSpan.FromHours(3),
-                    MaxCapacity = 12,
-                    CurrentBookings = 8,
-                    Price = 45.00m,
-                    IsActive = true
-                },
-                new Event
-                {
-                    Id = 6,
-                    Title = "Children's Nature Walk",
-                    Description = "Family-friendly guided walk perfect for young explorers",
-                    EventDate = DateTime.Now.AddDays(9).Date.AddHours(11),
-                    Duration = TimeSpan.FromHours(1),
-                    MaxCapacity = 20,
-                    CurrentBookings = 15,
-                    Price = 8.00m,
-                    IsActive = true
+                    AllEvents.Add(evt);
                 }
-            };
-        }
-        // Popular Attractions Samples
-        private void LoadPopularAttractions()
-        {
-            var attractions = new List<Attraction>
-            {
-                new Attraction
+
+                LoadFeaturedEvents();
+                FilterEvents();  // Initialize filtered events
+
+                var attractions = await _databaseService.Attractions.GetAllAsync();
+                PopularAttractions.Clear();
+                foreach (var attraction in attractions)
                 {
-                    Id = 1,
-                    Name = "Museum",
-                    Description = "Maori & colonial history"
-                },
-                new Attraction
-                {
-                    Id = 2,
-                    Name = "Kiwi House",
-                    Description = "Nocturnal bird sanctuary"
-                },
-                new Attraction
-                {
-                    Id = 3,
-                    Name = "Bird Exhibits",
-                    Description = "Native bird aviaries"
-                },
-                new Attraction
-                {
-                    Id = 4,
-                    Name = "Reptile House",
-                    Description = "Native reptile encounters"
+                    PopularAttractions.Add(attraction);
                 }
-            };
-            PopularAttractions.Clear();
-            foreach (var attraction in attractions)
+
+                if (CurrentVisitor != null)
+                {
+                    await LoadMyBookingsAsync();
+                }
+
+                OnPropertyChanged(nameof(TotalEvents));
+                OnPropertyChanged(nameof(AvailableEvents));
+
+                System.Diagnostics.Debug.WriteLine($"✅ Data loaded - Events: {AllEvents.Count}, Bookings: {MyBookings.Count}");
+            }
+            catch (Exception ex)
             {
-                PopularAttractions.Add(attraction);
+                System.Diagnostics.Debug.WriteLine($"💥 Failed to load data: {ex.Message}");
+                MessageBox.Show($"Error loading data: {ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
+
         private void LoadFeaturedEvents()
         {
-            // Load events for the featured section
-            var sampleEvents = new List<Event>
-            {
-                new Event
-                {
-                    Id = 1,
-                    Title = "Kiwi House Night Tour",
-                    Description = "See our nocturnal kiwis in action during this exclusive evening experience",
-                    EventDate = DateTime.Now.AddDays(7).Date.AddHours(19), // 7PM next week
-                    Duration = TimeSpan.FromHours(2),
-                    MaxCapacity = 20,
-                    CurrentBookings = 12,
-                    Price = 25.00m,
-                    IsActive = true,
-                    Image = "pack://application:,,,/Images/FeaturedEvent/KiwiHouseNightTour.png"
-                },
-                new Event
-                {
-                    Id = 2,
-                    Title = "Reptile Encounter",
-                    Description = "Get up close with native reptiles and learn about conservation",
-                    EventDate = DateTime.Now.AddDays(8).Date.AddHours(18), // 6PM day after
-                    Duration = TimeSpan.FromHours(1.5),
-                    MaxCapacity = 15,
-                    CurrentBookings = 8,
-                    Price = 20.00m,
-                    IsActive = true,
-                    Image = "pack://application:,,,/Images/FeaturedEvent/HeritageMuseum.png"
-
-                },
-                new Event
-                {
-                    Id = 3,
-                    Title = "Heritage Museum Tour",
-                    Description = "Discover the rich Māori and colonial history of the region",
-                    EventDate = DateTime.Now.AddDays(5).Date.AddHours(10),
-                    Duration = TimeSpan.FromHours(1),
-                    MaxCapacity = 30,
-                    CurrentBookings = 18,
-                    Price = 15.00m,
-                    IsActive = true,
-                    Image = "pack://application:,,,/Images/FeaturedEvent/ReptileEncounter.png"
-                },
-            };
+            var featuredEvents = AllEvents
+                .Where(e => !string.IsNullOrEmpty(e.Image))
+                .OrderBy(e => e.EventDate)
+                .Take(3)
+                .ToList();
 
             FeaturedEvents.Clear();
-            foreach (var eventItem in sampleEvents)
+            foreach (var evt in featuredEvents)
             {
-                FeaturedEvents.Add(eventItem);
+                FeaturedEvents.Add(evt);
             }
         }
 
-        // ==================== CANEXECUTE METHODS (COMMAND VALIDATION) ====================
-        private bool CanRegisterForVisit(object parameter)
+        // ✅ Add FilterEvents method
+        private void FilterEvents()
         {
-            // Return true if visitor can register
-            return true; // Until properly implemented
-        }
-        private bool CanBookEvent(object parameter)
-        {
-            // Check if event can be booked (not full, active, etc.)
-            return true; // Until properly implemented
-        }
-        private bool CanViewMyBookings(object parameter)
-        {
-            // Check if visitor has bookings to view
-            return true; // Until properly implemented
+            FilteredEvents.Clear();
 
+            var filtered = string.IsNullOrWhiteSpace(SearchText)
+                ? AllEvents
+                : AllEvents.Where(e =>
+                    e.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                    (e.Description?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ?? false));
+
+            foreach (var evt in filtered)
+            {
+                FilteredEvents.Add(evt);
+            }
+        }
+
+        private async Task LoadMyBookingsAsync()
+        {
+            if (CurrentVisitor == null) return;
+
+            try
+            {
+                System.Diagnostics.Debug.WriteLine($"📥 Loading bookings for visitor {CurrentVisitor.Id}...");
+
+                var bookings = await _databaseService.Bookings.GetBookingsByVisitorIdAsync(CurrentVisitor.Id);
+
+                MyBookings.Clear();
+                foreach (var booking in bookings)
+                {
+                    MyBookings.Add(booking);
+                }
+
+                OnPropertyChanged(nameof(HasNoBookings));
+                System.Diagnostics.Debug.WriteLine($"✅ Loaded {MyBookings.Count} bookings");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"💥 Failed to load bookings: {ex.Message}");
+            }
+        }
+
+        public async Task RefreshDataAsync()
+        {
+            await LoadDataAsync();
+        }
+
+        // ==================== NAVIGATION ====================
+        private void NavigateToHome()
+        {
+            CurrentContent = new HomeContentView { DataContext = this };
+        }
+
+        private void NavigateToEvents()
+        {
+            CurrentContent = new EventsContentView { DataContext = this };
+        }
+
+        private void NavigateToInfo()
+        {
+            CurrentContent = new InfoContentView { DataContext = this };
+        }
+
+        private void NavigateToMyBookings()
+        {
+            CurrentContent = new MyBookingsContentView { DataContext = this };
+            _ = LoadMyBookingsAsync();
+        }
+
+        // ==================== ACTIONS ====================
+        private void RegisterForVisit()
+        {
+            MessageBox.Show("Registration functionality coming soon!", "Info",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private async Task BookEventAsync(object? parameter)
+        {
+            if (parameter is not Event evt) return;
+
+            if (CurrentVisitor == null)
+            {
+                MessageBox.Show("Please log in to book an event.", "Login Required",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (evt.IsFull)
+            {
+                MessageBox.Show($"Sorry, {evt.Title} is fully booked.", "Event Full",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var result = MessageBox.Show(
+                $"Book '{evt.Title}' for ${evt.Price}?\n\n" +
+                $"Date: {evt.FormattedDate}\n" +
+                $"Available spots: {evt.AvailableSpots}",
+                "Confirm Booking",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    IsLoading = true;
+
+                    var booking = new Booking
+                    {
+                        VisitorId = CurrentVisitor.Id,
+                        EventId = evt.Id,
+                        BookingDate = DateTime.Now,
+                        NumberOfTickets = 1,
+                        TotalPrice = evt.Price,
+                        Status = "Confirmed"
+                    };
+
+                    await _databaseService.Bookings.AddAsync(booking);
+                    System.Diagnostics.Debug.WriteLine($"✅ Booking created for {evt.Title}");
+
+                    evt.CurrentBookings++;
+                    await _databaseService.Events.UpdateBookingCountAsync(evt.Id, evt.CurrentBookings);
+                    System.Diagnostics.Debug.WriteLine($"✅ Event booking count updated to {evt.CurrentBookings}");
+
+                    MessageBox.Show("Booking successful!", "Success",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    await RefreshDataAsync();
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"💥 Booking failed: {ex.Message}");
+                    MessageBox.Show($"Booking failed: {ex.Message}", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally
+                {
+                    IsLoading = false;
+                }
+            }
+        }
+
+        // ==================== VALIDATION ====================
+        private bool CanBookEvent(object? parameter)
+        {
+            if (parameter is Event evt)
+            {
+                return !IsLoading &&
+                       CurrentVisitor != null &&
+                       evt.IsActive &&
+                       !evt.IsFull &&
+                       evt.EventDate > DateTime.Now;
+            }
+            return false;
         }
     }
 }

@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using OBHP_Management_System.Models;
 
 namespace OBHP_Management_System.Repositories.Interfaces
 {
-    internal class IEventRepository
+    public interface IEventRepository : IRepository<Event>
     {
+        Task<List<Event>> GetActiveEventsAsync();
+        Task<List<Event>> GetUpcomingEventsAsync();
+        Task<bool> UpdateBookingCountAsync(int eventId, int newCount);
     }
 }

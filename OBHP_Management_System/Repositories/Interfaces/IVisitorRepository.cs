@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using OBHP_Management_System.Models;
 
 namespace OBHP_Management_System.Repositories.Interfaces
 {
-    internal class IVisitorRepository
+    public interface IVisitorRepository : IRepository<Visitor>
     {
+        Task<Visitor?> ValidateLoginAsync(string email, string password);
     }
 }

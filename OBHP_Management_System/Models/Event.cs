@@ -17,10 +17,7 @@
         public int AvailableSpots => MaxCapacity - CurrentBookings;
         public bool IsFull => CurrentBookings >= MaxCapacity;
         public string FormattedDate => EventDate.ToString("MMM dd, yyyy - h:mm tt");
-        public string SafeImage =>
-            string.IsNullOrEmpty(Image)
-            ? "pack://application:,,,/Images/placeholder.png"
-            : Image;
+        public string? SafeImage => string.IsNullOrEmpty(Image) ? null : Image;
 
         public Event()
         {

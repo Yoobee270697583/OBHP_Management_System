@@ -1,26 +1,15 @@
-﻿using OBHP_Management_System.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using OBHP_Management_System.Models;
+using OBHP_Management_System.ViewModels;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace OBHP_Management_System.Views
 {
     public partial class AdminDashView : UserControl
     {
-        public AdminDashView()
+        public AdminDashView(Admin? admin = null)
         {
             InitializeComponent();
-            DataContext = new AdminDashViewModel();
+            DataContext = new AdminDashViewModel(admin);
         }
     }
 }

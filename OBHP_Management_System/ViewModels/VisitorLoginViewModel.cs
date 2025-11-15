@@ -1,153 +1,167 @@
 ﻿using OBHP_Management_System.Commands;
 using OBHP_Management_System.Services;
+using OBHP_Management_System.ViewModels.Base;
 using OBHP_Management_System.Views.VisitorDash;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
 
 namespace OBHP_Management_System.ViewModels
 {
-    public class VisitorLoginViewModel : INotifyPropertyChanged
+    public class VisitorLoginViewModel : ViewModelBase
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
-
-        // ==================== PRIVATE FIELDS ====================
+        private readonly DatabaseService _databaseService;
         private string _email = string.Empty;
         private string _password = string.Empty;
-        private string _loginMessage = string.Empty;
-        private bool _isLoginEnabled = true;
+        private string _errorMessage = string.Empty;
+        private bool _isLoading = false;
 
-        // ==================== PUBLIC PROPERTIES ====================
+        // ==================== CONSTRUCTOR ====================
+        public VisitorLoginViewModel()
+        {
+            _databaseService = ServiceLocator.Instance.GetService<DatabaseService>();
+            InitializeCommands();
+        }
+
+        // ==================== PROPERTIES ====================
         public string Email
         {
             get => _email;
             set
             {
-                _email = value;
-                OnPropertyChanged();
+                SetProperty(ref _email, value);
+                (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
+
         public string Password
         {
             get => _password;
             set
             {
-                _password = value;
-                OnPropertyChanged();
+                SetProperty(ref _password, value);
+                (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
-        public string LoginMessage
-        {
-            get => _loginMessage;
-            set
-            {
-                _loginMessage = value;
-                OnPropertyChanged();
-            }
-        }
-        public bool IsLoginEnabled
-        {
-            get => _isLoginEnabled;
-            set
-            {
-                _isLoginEnabled = value;
-                OnPropertyChanged();
-            }
-        }
-        // ==================== COMMANDS ====================
-        public ICommand LoginCommand { get; set; }
-        public ICommand CreateAccountCommand { get; set; }
-        public ICommand BackToMainCommand { get; set; }
 
-        // ==================== CONSTRUCTOR ====================
-        public VisitorLoginViewModel()
+        public string ErrorMessage
         {
-            InitializeCommands();
+            get => _errorMessage;
+            set => SetProperty(ref _errorMessage, value);
         }
+
+        public bool IsLoading
+        {
+            get => _isLoading;
+            set
+            {
+                SetProperty(ref _isLoading, value);
+                (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
+            }
+        }
+
+        // ==================== COMMANDS ====================
+        public ICommand LoginCommand { get; private set; } = null!;
+        public ICommand CreateAccountCommand { get; private set; } = null!;
+        public ICommand BackToMainCommand { get; private set; } = null!;
+
         // ==================== METHODS ====================
         private void InitializeCommands()
         {
             LoginCommand = new RelayCommand(
-                executeMethod: (param) => Login(),
-                CanExecuteMethod: (param) => CanLogin()
+                executeMethod: async _ => await LoginAsync(),
+                CanExecuteMethod: _ => CanLogin()
             );
+
             CreateAccountCommand = new RelayCommand(
-                executeMethod: (param) => CreateAccount(),
-                CanExecuteMethod: (param) => true
+                executeMethod: _ => CreateAccount(),
+                CanExecuteMethod: _ => true
             );
+
             BackToMainCommand = new RelayCommand(
-              executeMethod: (param) => GoBackToMain(),
-              CanExecuteMethod: (param) => true
+                executeMethod: _ => GoBackToMain(),
+                CanExecuteMethod: _ => true
             );
         }
-        private void Login()
-        {
-            IsLoginEnabled = false;
-            LoginMessage = "Logging In...";
 
+        private async Task LoginAsync()
+        {
             try
             {
-                // Use Sample data for auth
-                var visitor = SampleDataService.ValidateVisitorLogin(Email, Password);
+                IsLoading = true;
+                ErrorMessage = string.Empty;
+
+                System.Diagnostics.Debug.WriteLine($"🔐 Visitor login attempt - Email: '{Email}'");
+
+                if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
+                {
+                    ErrorMessage = "Please enter both email and password.";
+                    System.Diagnostics.Debug.WriteLine("❌ Login failed: Empty credentials");
+                    return;
+                }
+
+                var visitor = await _databaseService.Visitors.ValidateLoginAsync(Email, Password);
+
+                System.Diagnostics.Debug.WriteLine($"📊 Visitor result: {(visitor != null ? $"✅ Found - {visitor.FullName}" : "❌ NULL")}");
 
                 if (visitor != null)
                 {
-                    LoginMessage = "Login Successful";
-                    // Navigate to visitor dashboard
-                    var dashboardWindow = new VisitorDashView();
+                    System.Diagnostics.Debug.WriteLine($"✅ Login successful for: {visitor.Email}");
 
-                    // Set datacontext with the logged-in visitor
-                    dashboardWindow.DataContext = new VisitorDashViewModel(visitor);
+                    // ✅ FIX: Open VisitorDashView directly (it's already a Window!)
+                    var dashboardWindow = new VisitorDashView(visitor)
+                    {
+                        WindowStartupLocation = WindowStartupLocation.CenterScreen
+                    };
 
                     dashboardWindow.Show();
-
-                    // Close login window
-                    Application.Current.Windows
-                        .OfType<Window>()
-                        .FirstOrDefault(w => w is Views.VisitorLoginView)
-                        ?.Close();
+                    CloseCurrentWindow();
                 }
                 else
                 {
-                    LoginMessage = "Invalid Email or password. Please try again.";
+                    ErrorMessage = "Invalid email or password. Please try again.";
+                    System.Diagnostics.Debug.WriteLine("❌ Login failed: Invalid credentials");
                 }
             }
             catch (Exception ex)
             {
-                LoginMessage = $"Login error: {ex.Message}";
+                ErrorMessage = $"Login failed: {ex.Message}";
+                System.Diagnostics.Debug.WriteLine($"💥 Login error: {ex}");
+                MessageBox.Show($"Login error:\n{ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
-                IsLoginEnabled = true;
+                IsLoading = false;
             }
         }
+
+        private void CreateAccount()
+        {
+            var newVisitorWindow = new Views.NewVisitorView();
+            newVisitorWindow.ShowDialog();
+        }
+
         private void GoBackToMain()
         {
-            // Navigate back to main login selection window
             var mainWindow = new MainWindow();
             mainWindow.Show();
 
-            // Close current admin login window
+            CloseCurrentWindow();
+        }
+
+        private void CloseCurrentWindow()
+        {
             Application.Current.Windows
                 .OfType<Window>()
-                .FirstOrDefault(w => w.DataContext == this)?.Close();
+                .FirstOrDefault(w => w.DataContext == this)
+                ?.Close();
         }
-        private void CreateAccount()
-        {
-            // Navigate to new visitor registration
-            var newVisitorWindow = new Views.NewVisitorView();
-            newVisitorWindow.Show();
-        }
+
         private bool CanLogin()
         {
-            return !string.IsNullOrWhiteSpace(Email) &&
-                   !string.IsNullOrWhiteSpace(Password) &&
-                   IsLoginEnabled;
+            return !IsLoading &&
+                   !string.IsNullOrWhiteSpace(Email) &&
+                   !string.IsNullOrWhiteSpace(Password);
         }
     }
 }
