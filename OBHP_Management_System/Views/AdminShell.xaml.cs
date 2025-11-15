@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace OBHP_Management_System.Views
 {
-    public partial class AdminDashView : Window
+    public partial class AdminShell : Window
     {
-        public AdminDashView()
+        public AdminShell()
         {
             InitializeComponent();
             DataContext = new AdminDashViewModel();

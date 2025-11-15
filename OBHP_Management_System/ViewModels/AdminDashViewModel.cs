@@ -52,8 +52,8 @@ namespace OBHP_Management_System.ViewModels
             NavigateToSettingsCommand = new RelayCommand(NavigateToSettings, CanNavigate);
             LogoutCommand = new RelayCommand(Logout, CanNavigate);
 
-            // Set default view to Visitors (since Dashboard doesn't exist yet)
-            NavigateToEvents(null);
+            // Set default view to Dashboard
+            NavigateToDashboard(null);
 
             // Load current admin
             LoadCurrentAdmin();
@@ -62,8 +62,7 @@ namespace OBHP_Management_System.ViewModels
         // All navigation methods now accept object parameter
         private void NavigateToDashboard(object parameter)
         {
-            // TODO: Create DashboardContentView
-            // CurrentView = new DashboardContentView();
+            CurrentView = new AdminDashboardView();
         }
 
         private void NavigateToVisitors(object parameter)

@@ -112,7 +112,7 @@ namespace OBHP_Management_System.ViewModels
                         Width = 1200,
                         Height = 800,
                         WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                        Content = new AdminDashView()
+                        Content = new AdminShell()
                     };
 
                     dashboardWindow.Show();
