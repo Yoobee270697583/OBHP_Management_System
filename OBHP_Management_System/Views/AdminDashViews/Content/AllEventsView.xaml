@@ -76,25 +76,37 @@
                     <ListView.View>
                         <GridView>
                             <GridViewColumn
-                                Width="180"
-                                DisplayMemberBinding="{Binding EventName}"
+                                Width="200"
+                                DisplayMemberBinding="{Binding Title}"
                                 Header="Event Name" />
                             <GridViewColumn
-                                Width="200"
-                                DisplayMemberBinding="{Binding EventDate}"
-                                Header="Event Date: DD/MM/YYYY" />
+                                Width="180"
+                                DisplayMemberBinding="{Binding EventDate, StringFormat='dd/MM/yyyy'}"
+                                Header="Event Date" />
                             <GridViewColumn
-                                Width="150"
-                                DisplayMemberBinding="{Binding EventTime}"
-                                Header="Event Time of Day" />
+                                Width="120"
+                                DisplayMemberBinding="{Binding EventDate, StringFormat='hh:mm tt'}"
+                                Header="Event Time" />
                             <GridViewColumn
-                                Width="150"
-                                DisplayMemberBinding="{Binding AttractionType}"
-                                Header="Attraction Type" />
+                                Width="120"
+                                DisplayMemberBinding="{Binding Duration}"
+                                Header="Duration" />
                             <GridViewColumn
-                                Width="200"
-                                DisplayMemberBinding="{Binding BookedVisitorNum}"
-                                Header="Number Of Visitors Booked" />
+                                Width="120"
+                                DisplayMemberBinding="{Binding CurrentBookings}"
+                                Header="Current Bookings" />
+                            <GridViewColumn
+                                Width="120"
+                                DisplayMemberBinding="{Binding MaxCapacity}"
+                                Header="Max Capacity" />
+                            <GridViewColumn
+                                Width="100"
+                                DisplayMemberBinding="{Binding Price, StringFormat=C}"
+                                Header="Price" />
+                            <GridViewColumn
+                                Width="80"
+                                DisplayMemberBinding="{Binding IsActive}"
+                                Header="Active" />
                         </GridView>
                     </ListView.View>
                 </ListView>

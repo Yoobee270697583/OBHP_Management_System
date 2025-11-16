@@ -18,6 +18,7 @@
                 <ResourceDictionary Source="/Styles/AdminDashCard.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <converters:BooleanToStatusConverter x:Key="BooleanToStatusConverter"/>
             <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
         </ResourceDictionary>
     </Application.Resources>

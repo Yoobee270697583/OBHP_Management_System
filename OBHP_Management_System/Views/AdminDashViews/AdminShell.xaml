@@ -127,32 +127,110 @@
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToDashboardCommand}"
                                 Content="Dashboard"
-                                Style="{StaticResource PrimaryButton}" />
+                                Tag="Dashboard">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Dashboard">
+                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <Button
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToVisitorsCommand}"
                                 Content="Visitors"
-                                Style="{StaticResource SecondaryButton}" />
+                                Tag="Visitors">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Visitors">
+                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <Button
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToEventsCommand}"
                                 Content="Events"
-                                Style="{StaticResource SecondaryButton}" />
+                                Tag="Events">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Events">
+                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <Button
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToAnalyticsCommand}"
                                 Content="Analytics"
-                                Style="{StaticResource SecondaryButton}" />
+                                Tag="Analytics">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Analytics">
+                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <Button
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToMarketingCommand}"
                                 Content="Marketing"
-                                Style="{StaticResource SecondaryButton}" />
+                                Tag="Marketing">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Marketing">
+                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                             <Button
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToSettingsCommand}"
                                 Content="Settings"
-                                Style="{StaticResource SecondaryButton}" />
+                                Tag="Settings">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Settings">
+                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                         </StackPanel>
 
                         <Button
