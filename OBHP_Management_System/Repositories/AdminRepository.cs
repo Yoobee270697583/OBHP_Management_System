@@ -67,22 +67,9 @@ namespace OBHP_Management_System.Repositories
             if (await reader.ReadAsync())
             {
                 var admin = MapFromReader(reader);
-                await UpdateLastLoginAsync(admin.Id);
                 return admin;
             }
             return null;
-        }
-
-        public async Task UpdateLastLoginAsync(int adminId)
-        {
-            using var connection = new SqliteConnection(_connectionString);
-            await connection.OpenAsync();
-
-            var query = "UPDATE Admins SET LastLoginDate = @now WHERE Id = @id";
-            using var command = new SqliteCommand(query, connection);
-            command.Parameters.AddWithValue("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-            command.Parameters.AddWithValue("@id", adminId);
-            await command.ExecuteNonQueryAsync();
         }
     }
 }

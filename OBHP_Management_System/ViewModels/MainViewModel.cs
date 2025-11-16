@@ -1,7 +1,7 @@
 ﻿using OBHP_Management_System.Helpers;
 using OBHP_Management_System.Services;
 using OBHP_Management_System.ViewModels.Base;
-using OBHP_Management_System.Views;
+using OBHP_Management_System.Views.AdminDashViews;
 using System.Windows.Controls;
 
 namespace OBHP_Management_System.ViewModels
@@ -27,15 +27,15 @@ namespace OBHP_Management_System.ViewModels
 
         private void OnNavigationRequested(NavigationMessage message)
         {
-            if (message.ViewType == typeof(AdminDashView))
+            if (message.ViewType == typeof(AdminShell))
             {
-                var adminDashView = new AdminDashView();
+                var adminShell = new AdminShell();
                 if (message.Data is Models.Admin admin &&
-                    adminDashView.DataContext is AdminDashViewModel vm)
+                    adminShell.DataContext is AdminDashViewModel vm)
                 {
                     vm.CurrentAdmin = admin;
                 }
-                CurrentView = adminDashView;
+                adminShell.Show();
             }
         }
     }

@@ -2,7 +2,6 @@
 using OBHP_Management_System.Models;
 using OBHP_Management_System.Services;
 using OBHP_Management_System.ViewModels.Base;
-using OBHP_Management_System.Views;
 using OBHP_Management_System.Views.AdminDashViews;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -22,16 +21,17 @@ namespace OBHP_Management_System.ViewModels
         // ==================== CONSTRUCTOR ==================== 
         public AdminDashViewModel(Admin? admin = null)
         {
+            System.Diagnostics.Debug.WriteLine("🏗️ AdminDashViewModel constructor started");
             _databaseService = ServiceLocator.Instance.GetService<DatabaseService>();
             _currentAdmin = admin;
 
+            System.Diagnostics.Debug.WriteLine($"   Admin: {(_currentAdmin != null ? $"{_currentAdmin.FirstName} {_currentAdmin.LastName}" : "NULL")}");
+
             InitializeCommands();
+            System.Diagnostics.Debug.WriteLine("   Commands initialized");
 
-            // Set default view to Visitors (since Dashboard doesn't exist yet)
-            NavigateToVisitors(null);
-
-            // Load current admin
-            _ = LoadDataAsync();
+            // ✅ Don't navigate or load data in constructor - let the view handle that
+            System.Diagnostics.Debug.WriteLine("✅ AdminDashViewModel constructor finished");
         }
         // ==================== PROPERTIES ==================== 
         public Admin? CurrentAdmin
@@ -100,10 +100,16 @@ namespace OBHP_Management_System.ViewModels
         {
             try
             {
+                System.Diagnostics.Debug.WriteLine("📥 LoadDataAsync started");
                 IsLoading = true;
 
+                System.Diagnostics.Debug.WriteLine("   Loading visitors...");
                 var visitors = await _databaseService.Visitors.GetAllAsync();
+                System.Diagnostics.Debug.WriteLine($"   Loaded {visitors.Count} visitors");
+
+                System.Diagnostics.Debug.WriteLine("   Loading events...");
                 var events = await _databaseService.Events.GetAllAsync();
+                System.Diagnostics.Debug.WriteLine($"   Loaded {events.Count} events");
 
                 Visitors = new ObservableCollection<Visitor>(visitors);
                 Events = new ObservableCollection<Event>(events);
@@ -112,10 +118,12 @@ namespace OBHP_Management_System.ViewModels
                 OnPropertyChanged(nameof(TotalVisitors));
                 OnPropertyChanged(nameof(TotalEvents));
                 OnPropertyChanged(nameof(ActiveEvents));
+
+                System.Diagnostics.Debug.WriteLine("✅ LoadDataAsync complete");
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Failed to load data: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"💥 LoadDataAsync error: {ex.Message}");
                 MessageBox.Show($"Error loading data: {ex.Message}", "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
@@ -140,7 +148,9 @@ namespace OBHP_Management_System.ViewModels
 
         private void NavigateToVisitors(object? parameter)
         {
+            System.Diagnostics.Debug.WriteLine("📄 Creating AllVisitorsView...");
             CurrentView = new AllVisitorsView();
+            System.Diagnostics.Debug.WriteLine("✅ AllVisitorsView created");
         }
 
         private void NavigateToEvents(object? parameter)
@@ -185,8 +195,8 @@ namespace OBHP_Management_System.ViewModels
 
                 // Close the admin dashboard window
                 Application.Current.Windows
-                    .OfType<Window>()
-                    .FirstOrDefault(w => w.Content is AdminDashView)
+                    .OfType<AdminShell>()
+                    .FirstOrDefault()
                     ?.Close();
             }
         }

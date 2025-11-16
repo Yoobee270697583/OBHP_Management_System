@@ -1,7 +1,7 @@
 ﻿using OBHP_Management_System.Commands;
 using OBHP_Management_System.Services;
 using OBHP_Management_System.ViewModels.Base;
-using OBHP_Management_System.Views;
+using OBHP_Management_System.Views.AdminDashViews;
 using System.Windows;
 using System.Windows.Input;
 
@@ -68,7 +68,7 @@ namespace OBHP_Management_System.ViewModels
         private void InitializeCommands()
         {
             LoginCommand = new RelayCommand(
-                executeMethod: async _ => await LoginAsync(),
+                executeMethod: _ => { _ = LoginAsync(); },
                 CanExecuteMethod: _ => CanLogin()
             );
 
@@ -88,42 +88,74 @@ namespace OBHP_Management_System.ViewModels
                 if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
                 {
                     ErrorMessage = "Please enter both username and password.";
+                    System.Diagnostics.Debug.WriteLine("❌ Empty credentials");
                     return;
                 }
 
-                // Use repository pattern instead of SampleDataService
-                var admin = await _databaseService.Admins.ValidateLoginAsync(Username, Password);
+                System.Diagnostics.Debug.WriteLine("📡 Calling ValidateLoginAsync...");
+
+                // ✅ Add ConfigureAwait(false) to avoid deadlock
+                var admin = await _databaseService.Admins
+                    .ValidateLoginAsync(Username, Password)
+                    .ConfigureAwait(false);
+
+                System.Diagnostics.Debug.WriteLine($"📊 Admin result: {(admin != null ? $"✅ Found - {admin.FirstName} {admin.LastName}" : "❌ NULL")}");
 
                 if (admin != null)
                 {
-                    // Login successful - open admin dashboard
-                    var dashboardWindow = new Window
+                    System.Diagnostics.Debug.WriteLine("🪟 Creating AdminShell window...");
+
+                    // ✅ Use Dispatcher to get back to UI thread for window operations
+                    await Application.Current.Dispatcher.InvokeAsync(() =>
                     {
-                        Title = "Admin Dashboard - OBHP Management System",
-                        Width = 1200,
-                        Height = 800,
-                        WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                        Content = new AdminDashView(admin)
-                    };
+                        var dashboardWindow = new AdminShell(admin)
+                        {
+                            WindowStartupLocation = WindowStartupLocation.CenterScreen
+                        };
 
+                        System.Diagnostics.Debug.WriteLine("🎬 Showing AdminShell window...");
+                        dashboardWindow.Show();
 
-                    dashboardWindow.Show();
+                        System.Diagnostics.Debug.WriteLine("🚪 Closing login window...");
+                        CloseCurrentWindow();
+                    });
 
-                    CloseCurrentWindow();
+                    System.Diagnostics.Debug.WriteLine("✅ Login complete!");
                 }
                 else
                 {
-                    ErrorMessage = "Invalid username or password.";
+                    // ✅ Use Dispatcher for UI updates
+                    await Application.Current.Dispatcher.InvokeAsync(() =>
+                    {
+                        ErrorMessage = "Invalid username or password.";
+                    });
+                    System.Diagnostics.Debug.WriteLine("❌ Invalid credentials");
                 }
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Login failed: {ex.Message}";
-                System.Diagnostics.Debug.WriteLine($"Login error: {ex}");
+                // ✅ Use Dispatcher for UI updates
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    ErrorMessage = $"Login failed: {ex.Message}";
+                });
+                System.Diagnostics.Debug.WriteLine($"💥 Login error: {ex}");
+                System.Diagnostics.Debug.WriteLine($"   Stack trace: {ex.StackTrace}");
+
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    MessageBox.Show($"Login error:\n{ex.Message}\n\n{ex.StackTrace}", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                });
             }
             finally
             {
-                IsLoading = false;
+                System.Diagnostics.Debug.WriteLine("🏁 LoginAsync finally block");
+                // ✅ Use Dispatcher for UI property updates
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    IsLoading = false;
+                });
             }
         }
 

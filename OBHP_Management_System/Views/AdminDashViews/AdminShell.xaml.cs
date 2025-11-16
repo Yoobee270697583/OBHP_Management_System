@@ -1,12 +1,12 @@
 ﻿using OBHP_Management_System.Models;
 using OBHP_Management_System.ViewModels;
-using System.Windows.Controls;
+using System.Windows;
 
-namespace OBHP_Management_System.Views
+namespace OBHP_Management_System.Views.AdminDashViews
 {
-    public partial class AdminDashView : UserControl
+    public partial class AdminShell : Window
     {
-        public AdminDashView(Admin? admin = null)
+        public AdminShell(Admin? admin = null)
         {
             InitializeComponent();
             DataContext = new AdminDashViewModel(admin);

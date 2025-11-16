@@ -29,6 +29,7 @@ namespace OBHP_Management_System.Services
                     LastName TEXT NOT NULL,
                     Email TEXT NOT NULL UNIQUE,
                     PhoneNum TEXT,
+                    PasswordHash TEXT NOT NULL,
                     RegistrationDate TEXT NOT NULL,
                     IsActive INTEGER NOT NULL DEFAULT 1
                 );
@@ -108,11 +109,11 @@ namespace OBHP_Management_System.Services
                 System.Diagnostics.Debug.WriteLine("🌱 Seeding Visitors...");
 
                 var insertVisitors = @"
-                    INSERT INTO Visitors (FirstName, LastName, Email, PhoneNum, RegistrationDate, IsActive) VALUES
-                    ('John', 'Doe', 'john@example.com', '021-123-4567', datetime('now'), 1),
-                    ('Jane', 'Smith', 'jane@example.com', '021-987-6543', datetime('now'), 1),
-                    ('Mike', 'Johnson', 'mike@example.com', '021-555-0123', datetime('now'), 1),
-                    ('Sarah', 'Williams', 'sarah@example.com', '021-777-8899', datetime('now'), 1);
+                    INSERT INTO Visitors (FirstName, LastName, Email, PhoneNum, PasswordHash ,RegistrationDate, IsActive) VALUES
+                    ('John', 'Doe', 'john@example.com', '021-123-4567', 'password123', datetime('now'), 1),
+                    ('Jane', 'Smith', 'jane@example.com', '021-987-6543', 'password123', datetime('now'), 1),
+                    ('Mike', 'Johnson', 'mike@example.com', '021-555-0123', 'password123', datetime('now'), 1),
+                    ('Sarah', 'Williams', 'sarah@example.com', '021-777-8899', 'password123', datetime('now'), 1);
                 ";
 
                 using var command = new SqliteCommand(insertVisitors, connection);

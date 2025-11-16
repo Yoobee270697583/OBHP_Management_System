@@ -62,7 +62,12 @@ namespace OBHP_Management_System.ViewModels
         }
         private void NavigateToNewVisitor()
         {
-            // TO DO
+            var newVisitorView = new NewVisitorView
+            {
+                WindowStartupLocation = WindowStartupLocation.CenterScreen
+            };
+            newVisitorView.Show();
+            CloseCurrentWindow();
         }
         private void CloseCurrentWindow()
         {
