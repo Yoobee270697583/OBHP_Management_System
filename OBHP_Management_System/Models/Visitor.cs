@@ -7,6 +7,7 @@
         public string LastName { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string PhoneNum { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
         public DateTime RegistrationDate { get; set; }
         public bool IsActive { get; set; }
         public string FullName => $"{FirstName} {LastName}";

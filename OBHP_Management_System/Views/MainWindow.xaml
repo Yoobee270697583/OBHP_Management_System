@@ -100,7 +100,7 @@
                 Text="Create an account"
                 TextDecorations="Underline">
                 <TextBlock.InputBindings>
-                    <MouseBinding Command="{Binding CreateAccountCommand}" MouseAction="LeftClick" />
+                    <MouseBinding Command="{Binding RegisterNewVisitorCommand}" MouseAction="LeftClick" />
                 </TextBlock.InputBindings>
             </TextBlock>
 

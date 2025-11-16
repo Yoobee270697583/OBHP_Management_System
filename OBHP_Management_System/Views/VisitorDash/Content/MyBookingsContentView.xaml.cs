@@ -1,5 +1,4 @@
-﻿using OBHP_Management_System.ViewModels;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,16 +10,19 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace OBHP_Management_System.Views
+namespace OBHP_Management_System.Views.VisitorDash.Content
 {
-    public partial class AdminShell : Window
+    /// <summary>
+    /// Interaction logic for MyBookingsContentView.xaml
+    /// </summary>
+    public partial class MyBookingsContentView : UserControl
     {
-        public AdminShell()
+        public MyBookingsContentView()
         {
             InitializeComponent();
-            DataContext = new AdminDashViewModel();
         }
     }
 }

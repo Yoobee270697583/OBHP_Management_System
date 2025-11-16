@@ -1,26 +1,26 @@
 ﻿using OBHP_Management_System.Commands;
 using OBHP_Management_System.Services;
-using OBHP_Management_System.Views;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using OBHP_Management_System.ViewModels.Base;
+using OBHP_Management_System.Views.AdminDashViews;
 using System.Windows;
 using System.Windows.Input;
 
 namespace OBHP_Management_System.ViewModels
 {
-    public class AdminLoginViewModel : INotifyPropertyChanged
+    public class AdminLoginViewModel : ViewModelBase
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
-
-        // ==================== FIELDS ====================
+        private readonly DatabaseService _databaseService;
         private string _username = string.Empty;
         private string _password = string.Empty;
         private string _errorMessage = string.Empty;
         private bool _isLoading = false;
+
+        // ==================== CONSTRUCTOR ====================
+        public AdminLoginViewModel()
+        {
+            _databaseService = ServiceLocator.Instance.GetService<DatabaseService>();
+            InitializeCommands();
+        }
 
         // ==================== PROPERTIES ====================
         public string Username
@@ -28,8 +28,7 @@ namespace OBHP_Management_System.ViewModels
             get => _username;
             set
             {
-                _username = value;
-                OnPropertyChanged();
+                SetProperty(ref _username, value);
                 (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
@@ -39,8 +38,7 @@ namespace OBHP_Management_System.ViewModels
             get => _password;
             set
             {
-                _password = value;
-                OnPropertyChanged();
+                SetProperty(ref _password, value);
                 (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
@@ -48,7 +46,7 @@ namespace OBHP_Management_System.ViewModels
         public string ErrorMessage
         {
             get => _errorMessage;
-            set { _errorMessage = value; OnPropertyChanged(); }
+            set => SetProperty(ref _errorMessage, value);
         }
 
         public bool IsLoading
@@ -56,84 +54,108 @@ namespace OBHP_Management_System.ViewModels
             get => _isLoading;
             set
             {
-                _isLoading = value;
-                OnPropertyChanged();
+                SetProperty(ref _isLoading, value);
                 (LoginCommand as RelayCommand)?.RaiseCanExecuteChanged();
             }
         }
 
         // ==================== COMMANDS ====================
-        public ICommand LoginCommand { get; set; }
-        public ICommand BackToMainCommand { get; set; }
+        public ICommand LoginCommand { get; private set; }
+        public ICommand BackToMainCommand { get; private set; }
 
-        // ==================== CONSTRUCTOR ====================
-        public AdminLoginViewModel()
-        {
-            InitializeCommands();
-        }
 
         // ==================== METHODS ====================
         private void InitializeCommands()
         {
             LoginCommand = new RelayCommand(
-                executeMethod: (param) => Login(),
-                CanExecuteMethod: (param) => CanLogin()
+                executeMethod: _ => { _ = LoginAsync(); },
+                CanExecuteMethod: _ => CanLogin()
             );
 
             BackToMainCommand = new RelayCommand(
-                executeMethod: (param) => GoBackToMain(),
-                CanExecuteMethod: (param) => true
+                executeMethod: _ => GoBackToMain(),
+                CanExecuteMethod: _ => true
             );
         }
 
-        private async void Login()
+        private async Task LoginAsync()
         {
             try
             {
                 IsLoading = true;
                 ErrorMessage = string.Empty;
 
-                // Validate input
                 if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
                 {
                     ErrorMessage = "Please enter both username and password.";
+                    System.Diagnostics.Debug.WriteLine("❌ Empty credentials");
                     return;
                 }
 
-                // Use your SampleDataService for authentication
-                var admin = SampleDataService.ValidateAdminLogin(Username, Password);
+                System.Diagnostics.Debug.WriteLine("📡 Calling ValidateLoginAsync...");
+
+                // ✅ Add ConfigureAwait(false) to avoid deadlock
+                var admin = await _databaseService.Admins
+                    .ValidateLoginAsync(Username, Password)
+                    .ConfigureAwait(false);
+
+                System.Diagnostics.Debug.WriteLine($"📊 Admin result: {(admin != null ? $"✅ Found - {admin.FirstName} {admin.LastName}" : "❌ NULL")}");
 
                 if (admin != null)
                 {
-                    // Login successful - open admin dashboard
-                    var dashboardWindow = new Window
+                    System.Diagnostics.Debug.WriteLine("🪟 Creating AdminShell window...");
+
+                    // ✅ Use Dispatcher to get back to UI thread for window operations
+                    await Application.Current.Dispatcher.InvokeAsync(() =>
                     {
-                        Title = "Admin Dashboard - OBHP Management System",
-                        Width = 1200,
-                        Height = 800,
-                        WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                        Content = new AdminShell()
-                    };
+                        var dashboardWindow = new AdminShell(admin)
+                        {
+                            WindowStartupLocation = WindowStartupLocation.CenterScreen
+                        };
 
-                    dashboardWindow.Show();
+                        System.Diagnostics.Debug.WriteLine("🎬 Showing AdminShell window...");
+                        dashboardWindow.Show();
 
-                    // Close login window
-                    Application.Current.Windows
-                        .OfType<Window>()
-                        .FirstOrDefault(w => w.DataContext == this)?.Close();
+                        System.Diagnostics.Debug.WriteLine("🚪 Closing login window...");
+                        CloseCurrentWindow();
+                    });
+
+                    System.Diagnostics.Debug.WriteLine("✅ Login complete!");
                 }
                 else
                 {
-                    ErrorMessage = "Invalid username or password.";
+                    // ✅ Use Dispatcher for UI updates
+                    await Application.Current.Dispatcher.InvokeAsync(() =>
+                    {
+                        ErrorMessage = "Invalid username or password.";
+                    });
+                    System.Diagnostics.Debug.WriteLine("❌ Invalid credentials");
                 }
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Login failed: {ex.Message}";
+                // ✅ Use Dispatcher for UI updates
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    ErrorMessage = $"Login failed: {ex.Message}";
+                });
+                System.Diagnostics.Debug.WriteLine($"💥 Login error: {ex}");
+                System.Diagnostics.Debug.WriteLine($"   Stack trace: {ex.StackTrace}");
+
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    MessageBox.Show($"Login error:\n{ex.Message}\n\n{ex.StackTrace}", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                });
             }
             finally
             {
-                IsLoading = false;
+                System.Diagnostics.Debug.WriteLine("🏁 LoginAsync finally block");
+                // ✅ Use Dispatcher for UI property updates
+                await Application.Current.Dispatcher.InvokeAsync(() =>
+                {
+                    IsLoading = false;
+                });
             }
         }
 
@@ -143,10 +165,7 @@ namespace OBHP_Management_System.ViewModels
             var mainWindow = new MainWindow();
             mainWindow.Show();
 
-            // Close current admin login window
-            Application.Current.Windows
-                .OfType<Window>()
-                .FirstOrDefault(w => w.DataContext == this)?.Close();
+            CloseCurrentWindow();
         }
 
         private bool CanLogin()
@@ -154,6 +173,14 @@ namespace OBHP_Management_System.ViewModels
             return !IsLoading &&
                    !string.IsNullOrWhiteSpace(Username) &&
                    !string.IsNullOrWhiteSpace(Password);
+        }
+
+        private void CloseCurrentWindow()
+        {
+            Application.Current.Windows
+                .OfType<Window>()
+                .FirstOrDefault(w => w.DataContext == this)
+                ?.Close();
         }
     }
 }
