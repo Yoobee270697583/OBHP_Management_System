@@ -30,7 +30,6 @@ namespace OBHP_Management_System.ViewModels
             InitializeCommands();
             System.Diagnostics.Debug.WriteLine("   Commands initialized");
 
-            // ✅ Don't navigate or load data in constructor - let the view handle that
             System.Diagnostics.Debug.WriteLine("✅ AdminDashViewModel constructor finished");
         }
         // ==================== PROPERTIES ==================== 
@@ -192,6 +191,9 @@ namespace OBHP_Management_System.ViewModels
                 // Close current window and open main window
                 var mainWindow = new MainWindow();
                 mainWindow.Show();
+
+                // Set current admin to null
+                CurrentAdmin = null;
 
                 // Close the admin dashboard window
                 Application.Current.Windows

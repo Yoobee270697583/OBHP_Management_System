@@ -1,6 +1,13 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
+// This ViewModelBase class is the foundation for all ViewModels in the application.
+// It handles property change notifications so the UI automatically updates whenever a
+// value changes. 
+//
+// By inheriting from this class, other ViewModels avoid repeating the same boilerplate
+// code and stay clean, simple, and easy to maintain.
+
 namespace OBHP_Management_System.ViewModels.Base
 {
     public abstract class ViewModelBase : INotifyPropertyChanged

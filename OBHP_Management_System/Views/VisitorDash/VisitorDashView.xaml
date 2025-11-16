@@ -23,78 +23,214 @@
         <!--  Navigation Bar  -->
         <Grid Grid.Row="0" Margin="40,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition Height="3*" />
-                <RowDefinition Height="2*" />
+                <RowDefinition Height="70" />
+                <RowDefinition Height="50" />
             </Grid.RowDefinitions>
-            <Rectangle
-                Grid.Row="0"
-                Grid.ColumnSpan="2"
-                Margin="-40,0,-40,0"
-                Fill="{StaticResource PrimaryBrush}" />
 
-            <TextBlock
+            <!--  Primary Header Background with Shadow Effect  -->
+            <Border
+                Grid.Row="0"
+                Grid.ColumnSpan="3"
+                Margin="-40,0,-40,0"
+                Background="{StaticResource PrimaryBrush}">
+                <Border.Effect>
+                    <DropShadowEffect
+                        BlurRadius="8"
+                        Direction="270"
+                        Opacity="0.3"
+                        ShadowDepth="2"
+                        Color="#000000" />
+                </Border.Effect>
+            </Border>
+
+            <!--  Logo/Brand Section  -->
+            <StackPanel
                 Grid.Column="0"
                 VerticalAlignment="Center"
-                Foreground="White"
-                Style="{StaticResource NavHeading}"
-                Text="Onewhero Bay Heritage Park" />
-            <UniformGrid
-                Grid.Column="1"
-                Margin="0"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Columns="4">
-                <Button
-                    Command="{Binding HomeCommand}"
-                    Content="Home"
-                    Style="{StaticResource NavButton}" />
-                <Button
-                    Command="{Binding EventsCommand}"
-                    Content="Events"
-                    Style="{StaticResource NavButton}" />
-                <Button
-                    Command="{Binding InfoCommand}"
-                    Content="Info"
-                    Style="{StaticResource NavButton}" />
-                <Button
-                    Command="{Binding MyBookingsCommand}"
-                    Content="Bookings"
-                    Style="{StaticResource NavButton}" />
-            </UniformGrid>
+                Orientation="Horizontal">
+                <Image
+                    Width="30"
+                    Margin="0,0,10,0"
+                    Source="pack://application:,,,/Images/OBHP_WHITE.png" />
+                <TextBlock
+                    Margin="5,0,20,0"
+                    VerticalAlignment="Center"
+                    FontSize="22"
+                    FontWeight="SemiBold"
+                    Foreground="White"
+                    Text="Onewhero Bay Heritage Park" />
+            </StackPanel>
 
-            <Rectangle
+            <!--  Navigation Buttons  -->
+            <StackPanel
+                Grid.Column="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <Button
+                    Margin="8,0"
+                    Padding="20,8"
+                    Command="{Binding HomeCommand}"
+                    Style="{StaticResource NavButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontFamily="Segoe Fluent Icons"
+                            FontSize="16"
+                            Text="&#xE80F;" />
+                        <TextBlock Text="Home" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Margin="8,0"
+                    Padding="20,8"
+                    Command="{Binding EventsCommand}"
+                    Style="{StaticResource NavButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontFamily="Segoe Fluent Icons"
+                            FontSize="16"
+                            Text="&#xE787;" />
+                        <TextBlock Text="Events" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Margin="8,0"
+                    Padding="20,8"
+                    Command="{Binding InfoCommand}"
+                    Style="{StaticResource NavButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontFamily="Segoe Fluent Icons"
+                            FontSize="16"
+                            Text="&#xE946;" />
+                        <TextBlock Text="Info" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Margin="8,0"
+                    Padding="20,8"
+                    Command="{Binding MyBookingsCommand}"
+                    Style="{StaticResource NavButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontFamily="Segoe Fluent Icons"
+                            FontSize="16"
+                            Text="&#xE8F4;" />
+                        <TextBlock Text="Bookings" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!--  User Profile Section  -->
+            <Border
+                Grid.Column="2"
+                Margin="20,0"
+                VerticalAlignment="Center"
+                Background="White"
+                CornerRadius="20"
+                Opacity="0.1" />
+            <StackPanel
+                Grid.Column="2"
+                Margin="0,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Cursor="Hand"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,10,0"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    FontWeight="Medium"
+                    Foreground="White"
+                    Text="{Binding CurrentVisitor.FullName, FallbackValue='Guest'}" />
+                <Border
+                    Width="35"
+                    Height="35"
+                    Background="{StaticResource SecondaryBrush}"
+                    CornerRadius="17.5">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontFamily="Segoe Fluent Icons"
+                        FontSize="20"
+                        Foreground="White"
+                        Text="&#xE77B;" />
+                </Border>
+
+
+            </StackPanel>
+
+            <!--  Secondary Bar with Gradient  -->
+            <Border
                 Grid.Row="1"
-                Grid.ColumnSpan="2"
-                Margin="-40,0,-40,0"
-                Fill="{StaticResource SecondaryBrush}" />
+                Grid.ColumnSpan="3"
+                Margin="-40,0,-40,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="{StaticResource SecondaryColour}" />
+                        <GradientStop Offset="1" Color="#1F4A1F" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!--  Breadcrumb or Status Info  -->
             <StackPanel
                 Grid.Row="1"
-                Grid.Column="1"
+                Grid.Column="0"
+                Margin="40,0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <TextBlock
+                    FontSize="14"
+                    Foreground="White"
+                    Opacity="0.8"
+                    Text="🕓 Open 8am–8pm" />
+            </StackPanel>
+
+            <!--  Date Display  -->
+            <StackPanel
+                Grid.Row="1"
+                Grid.Column="2"
+                Margin="40,0"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Center"
                 Orientation="Horizontal">
 
-                <TextBlock
-                    Foreground="White"
-                    Style="{StaticResource NavHeading}"
-                    Text="{Binding CurrentVisitor.FullName, FallbackValue='Guest'}" />
-                <TextBlock
+               
+                <Button
                     Margin="10,0,0,0"
-                    FontFamily="Segoe Fluent Icons"
-                    FontSize="25"
-                    FontWeight="Medium"
-                    Foreground="White"
-                    Text="&#xE77B;" />
+                    Padding="20,8"
+                    Command="{Binding LogoutCommand}"
+                    Style="{StaticResource NavButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Logout" />
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            FontFamily="Segoe Fluent Icons"
+                            FontSize="16"
+                            Text="&#xEA52;" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Grid>
 
         <ContentPresenter
             Grid.Row="1"
-            Margin="20"
+            Margin="40"
             Content="{Binding CurrentContent}" />
     </Grid>
 
