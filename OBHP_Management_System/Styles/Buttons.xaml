@@ -111,4 +111,13 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!--  Navigation Button for Sidebar (switches between Primary/Secondary based on selection)  -->
+    <Style
+        x:Key="SidebarNavButton"
+        BasedOn="{StaticResource SecondaryButton}"
+        TargetType="Button">
+        <!--  Default is SecondaryButton appearance  -->
+        <!--  Override in XAML with DataTrigger for selected state  -->
+    </Style>
 </ResourceDictionary>

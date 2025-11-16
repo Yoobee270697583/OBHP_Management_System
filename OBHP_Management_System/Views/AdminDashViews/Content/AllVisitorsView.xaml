@@ -75,29 +75,28 @@
                     <ListView.View>
                         <GridView>
                             <GridViewColumn
-                                Width="180"
+                                Width="200"
                                 DisplayMemberBinding="{Binding FullName}"
                                 Header="Name" />
                             <GridViewColumn
-                                Width="100"
-                                DisplayMemberBinding="{Binding Phone}"
-                                Header="Phone:" />
-                            <GridViewColumn
-                                Width="100"
+                                Width="250"
                                 DisplayMemberBinding="{Binding Email}"
                                 Header="Email" />
                             <GridViewColumn
-                                Width="100"
-                                DisplayMemberBinding="{Binding Interests}"
-                                Header="Interests" />
+                                Width="150"
+                                DisplayMemberBinding="{Binding PhoneNum}"
+                                Header="Phone Number" />
                             <GridViewColumn
-                                Width="120"
-                                DisplayMemberBinding="{Binding VisitedDate, StringFormat='yyyy-MM-dd'}"
-                                Header="Dates Visited" />
-                            <GridViewColumn
-                                Width="280"
-                                DisplayMemberBinding="{Binding EventsBooked}"
-                                Header="Events Booked by Event Name" />
+                                Width="150"
+                                DisplayMemberBinding="{Binding RegistrationDate, StringFormat='dd/MM/yyyy'}"
+                                Header="Registration Date" />
+                            <GridViewColumn Width="100" Header="Status">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding IsActive, Converter={StaticResource BooleanToStatusConverter}}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                         </GridView>
                     </ListView.View>
                 </ListView>

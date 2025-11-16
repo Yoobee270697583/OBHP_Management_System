@@ -17,6 +17,10 @@ namespace OBHP_Management_System.ViewModels
         private ObservableCollection<Visitor> _visitors = new();
         private ObservableCollection<Event> _events = new();
         private bool _isLoading = false;
+        private string _selectedMenuItem = "Dashboard";
+        private Visitor? _selectedVisitor;
+        private Event? _selectedEvent;
+        private string _searchTerm = string.Empty;
 
         // ==================== CONSTRUCTOR ==================== 
         public AdminDashViewModel(Admin? admin = null)
@@ -29,6 +33,11 @@ namespace OBHP_Management_System.ViewModels
 
             InitializeCommands();
             System.Diagnostics.Debug.WriteLine("   Commands initialized");
+
+            // Load Events and visitors
+            _ = LoadDataAsync();
+
+            NavigateToDashboard();
 
             System.Diagnostics.Debug.WriteLine("✅ AdminDashViewModel constructor finished");
         }
@@ -67,6 +76,40 @@ namespace OBHP_Management_System.ViewModels
             set => SetProperty(ref _isLoading, value);
         }
 
+        public string SelectedMenuItem
+        {
+            get => _selectedMenuItem;
+            set => SetProperty(ref _selectedMenuItem, value);
+        }
+
+        public Visitor? SelectedVisitor
+        {
+            get => _selectedVisitor;
+            set => SetProperty(ref _selectedVisitor, value);
+        }
+
+        public Event? SelectedEvent
+        {
+            get => _selectedEvent;
+            set => SetProperty(ref _selectedEvent, value);
+        }
+
+        public string SearchTerm
+        {
+            get => _searchTerm;
+            set
+            {
+                if (SetProperty(ref _searchTerm, value))
+                {
+                    // Auto-reload all data when search term is cleared
+                    if (string.IsNullOrWhiteSpace(_searchTerm))
+                    {
+                        _ = LoadDataAsync();
+                    }
+                }
+            }
+        }
+
         // Computed Properties
         public string WelcomeMessage => CurrentAdmin != null
             ? $"Welcome, {CurrentAdmin.FirstName} {CurrentAdmin.LastName}"
@@ -83,17 +126,43 @@ namespace OBHP_Management_System.ViewModels
         public ICommand NavigateToMarketingCommand { get; private set; } = null!;
         public ICommand NavigateToSettingsCommand { get; private set; } = null!;
         public ICommand LogoutCommand { get; private set; } = null!;
+        public ICommand SearchCommand { get; private set; } = null!;
 
         // ==================== METHODS ====================
         private void InitializeCommands()
         {
-            NavigateToDashboardCommand = new RelayCommand(NavigateToDashboard, CanNavigate);
-            NavigateToVisitorsCommand = new RelayCommand(NavigateToVisitors, CanNavigate);
-            NavigateToEventsCommand = new RelayCommand(NavigateToEvents, CanNavigate);
-            NavigateToAnalyticsCommand = new RelayCommand(NavigateToAnalytics, CanNavigate);
-            NavigateToMarketingCommand = new RelayCommand(NavigateToMarketing, CanNavigate);
-            NavigateToSettingsCommand = new RelayCommand(NavigateToSettings, CanNavigate);
-            LogoutCommand = new RelayCommand(Logout, CanNavigate);
+            NavigateToDashboardCommand = new RelayCommand(
+                executeMethod: param => NavigateToDashboard(),
+                CanExecuteMethod: param => CanNavigate()
+            );
+            NavigateToVisitorsCommand = new RelayCommand(
+                executeMethod: param => NavigateToVisitors(),
+                CanExecuteMethod: param => CanNavigate()
+            );
+            NavigateToEventsCommand = new RelayCommand(
+                executeMethod: param => NavigateToEvents(),
+                CanExecuteMethod: param => CanNavigate()
+            );
+            NavigateToAnalyticsCommand = new RelayCommand(
+                executeMethod: param => NavigateToAnalytics(),
+                CanExecuteMethod: param => CanNavigate()
+            );
+            NavigateToMarketingCommand = new RelayCommand(
+                executeMethod: param => NavigateToMarketing(),
+                CanExecuteMethod: param => CanNavigate()
+            );
+            NavigateToSettingsCommand = new RelayCommand(
+                executeMethod: param => NavigateToSettings(),
+                CanExecuteMethod: param => CanNavigate()
+            );
+            LogoutCommand = new RelayCommand(
+                executeMethod: param => Logout(),
+                CanExecuteMethod: param => CanNavigate()
+            );
+            SearchCommand = new RelayCommand(
+                executeMethod: param => PerformSearch(),
+                CanExecuteMethod: param => !string.IsNullOrWhiteSpace(SearchTerm)
+            );
         }
         private async Task LoadDataAsync()
         {
@@ -136,52 +205,134 @@ namespace OBHP_Management_System.ViewModels
             await LoadDataAsync();
         }
 
-        // Navigation methods
-        private void NavigateToDashboard(object? parameter)
+        // Search Methods
+        private void PerformSearch()
         {
-            // TODO: Create DashboardContentView
-            // CurrentView = new DashboardContentView();
-            MessageBox.Show("Dashboard view coming soon!", "Info",
-                MessageBoxButton.OK, MessageBoxImage.Information);
+            if (string.IsNullOrWhiteSpace(SearchTerm))
+                return;
+
+            System.Diagnostics.Debug.WriteLine($"🔍 Searching for: {SearchTerm}");
+
+            // Determine which view is currently active and search accordingly
+            if (SelectedMenuItem == "Visitors")
+            {
+                SearchVisitors();
+            }
+            else if (SelectedMenuItem == "Events")
+            {
+                SearchEvents();
+            }
+        }
+        private async void SearchVisitors()
+        {
+            try
+            {
+                IsLoading = true;
+                var allVisitors = await _databaseService.Visitors.GetAllAsync();
+
+                var filteredVisitors = allVisitors.Where(v =>
+                    v.FullName.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    v.Email.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    v.PhoneNum.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)
+                ).ToList();
+
+                Visitors = new ObservableCollection<Visitor>(filteredVisitors);
+                OnPropertyChanged(nameof(TotalVisitors));
+
+                System.Diagnostics.Debug.WriteLine($"   Found {filteredVisitors.Count} visitors");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"💥 SearchVisitors error: {ex.Message}");
+                MessageBox.Show($"Error searching visitors: {ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsLoading = false;
+            }
         }
 
-        private void NavigateToVisitors(object? parameter)
+        private async void SearchEvents()
         {
+            try
+            {
+                IsLoading = true;
+                var allEvents = await _databaseService.Events.GetAllAsync();
+
+                var filteredEvents = allEvents.Where(e =>
+                    e.Title.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    e.Description.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)
+                ).ToList();
+
+                Events = new ObservableCollection<Event>(filteredEvents);
+                OnPropertyChanged(nameof(TotalEvents));
+                OnPropertyChanged(nameof(ActiveEvents));
+
+                System.Diagnostics.Debug.WriteLine($"   Found {filteredEvents.Count} events");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"💥 SearchEvents error: {ex.Message}");
+                MessageBox.Show($"Error searching events: {ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+        }
+
+        // Navigation methods
+        private void NavigateToDashboard()
+        {
+            System.Diagnostics.Debug.WriteLine("📄 Setting Selected Menu item to Dashboard");
+            SelectedMenuItem = "Dashboard";
+            System.Diagnostics.Debug.WriteLine("📄 Creating AdminDashboardView...");
+            CurrentView = new AdminDashboardView();
+            System.Diagnostics.Debug.WriteLine("✅ AdminDashboard created");
+        }
+
+        private void NavigateToVisitors()
+        {
+            System.Diagnostics.Debug.WriteLine("📄 Setting Selected Menu item to Visitors");
+            SelectedMenuItem = "Visitors";
             System.Diagnostics.Debug.WriteLine("📄 Creating AllVisitorsView...");
             CurrentView = new AllVisitorsView();
-            System.Diagnostics.Debug.WriteLine("✅ AllVisitorsView created");
+            System.Diagnostics.Debug.WriteLine("✅ AllVisitors created");
         }
 
-        private void NavigateToEvents(object? parameter)
+        private void NavigateToEvents()
         {
-            // TODO: Create AllEventsView
-            // CurrentView = new AllEventsView();
-            MessageBox.Show("Events view coming soon!", "Info",
-                MessageBoxButton.OK, MessageBoxImage.Information);
+            System.Diagnostics.Debug.WriteLine("📄 Setting Selected Menu item to Events");
+            SelectedMenuItem = "Events";
+            System.Diagnostics.Debug.WriteLine("📄 Creating AllEventsView...");
+            CurrentView = new AllEventsView();
+            System.Diagnostics.Debug.WriteLine("✅ AllEvents created");
         }
 
-        private void NavigateToAnalytics(object? parameter)
+        private void NavigateToAnalytics()
         {
             // TODO: Create AnalyticsView
             MessageBox.Show("Analytics view coming soon!", "Info",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void NavigateToMarketing(object? parameter)
+        private void NavigateToMarketing()
         {
             // TODO: Create MarketingView
             MessageBox.Show("Marketing view coming soon!", "Info",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void NavigateToSettings(object? parameter)
+        private void NavigateToSettings()
         {
             // TODO: Create SettingsView
             MessageBox.Show("Settings view coming soon!", "Info",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void Logout(object? parameter)
+        private void Logout()
         {
             var result = MessageBox.Show("Are you sure you want to logout?", "Confirm Logout",
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -203,7 +354,7 @@ namespace OBHP_Management_System.ViewModels
             }
         }
 
-        private bool CanNavigate(object? parameter)
+        private bool CanNavigate()
         {
             return !IsLoading; // Can navigate only when not loading
         }
