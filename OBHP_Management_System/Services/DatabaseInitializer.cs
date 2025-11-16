@@ -1,5 +1,11 @@
 ﻿using Microsoft.Data.Sqlite;
 
+// DatabaseInitializer handles all startup database preparation, including creating
+// required tables (Visitors, Admins, Events, Bookings, Attractions) and inserting
+// default seed data when the tables are empty. This ensures the application has a
+// fully initialized SQLite database with example records on first run.
+
+
 namespace OBHP_Management_System.Services
 {
     public class DatabaseInitializer

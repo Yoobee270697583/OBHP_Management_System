@@ -2,6 +2,11 @@
 using OBHP_Management_System.Repositories.Interfaces;
 using System.IO;
 
+// DatabaseService sets up the SQLite database file, runs the initialization/seed steps,
+// and constructs all repository classes. It acts as the central access point for all
+// database operations in the application.
+
+
 namespace OBHP_Management_System.Services
 {
     public class DatabaseService
@@ -16,13 +21,13 @@ namespace OBHP_Management_System.Services
 
         public DatabaseService()
         {
+            // Set path for DB file
             var dataFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");
             Directory.CreateDirectory(dataFolder);
 
             var dbPath = Path.Combine(dataFolder, "OBHP.db");
             _connectionString = $"Data Source={dbPath}";
 
-            // ✅ CRITICAL FIX: Initialize database SYNCHRONOUSLY before creating repositories
             InitializeDatabaseSync();
 
             // Initialize repositories AFTER database is ready
@@ -38,7 +43,6 @@ namespace OBHP_Management_System.Services
             try
             {
                 var initializer = new DatabaseInitializer(_connectionString);
-                // Use .GetAwaiter().GetResult() to wait for async operation synchronously
                 initializer.InitializeAsync().GetAwaiter().GetResult();
                 System.Diagnostics.Debug.WriteLine("✅ Database initialized successfully");
             }

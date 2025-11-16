@@ -66,6 +66,7 @@ namespace OBHP_Management_System.ViewModels
         }
 
         // Computed Properties
+        public string CurrentDate => DateTime.Now.ToString("dddd, MMMM dd, yyyy");
         public string WelcomeMessage => CurrentVisitor != null
             ? $"Welcome back, {CurrentVisitor.FirstName}!"
             : "Welcome!";
@@ -77,7 +78,7 @@ namespace OBHP_Management_System.ViewModels
         // ==================== OBSERVABLE COLLECTIONS ====================
         public ObservableCollection<Event> FeaturedEvents { get; set; } = new();
         public ObservableCollection<Event> AllEvents { get; set; } = new();
-        public ObservableCollection<Event> FilteredEvents { get; set; } = new();  // ✅ Add this for search results
+        public ObservableCollection<Event> FilteredEvents { get; set; } = new();
         public ObservableCollection<Booking> MyBookings { get; set; } = new();
         public ObservableCollection<Attraction> PopularAttractions { get; set; } = new();
 
@@ -91,7 +92,9 @@ namespace OBHP_Management_System.ViewModels
         public ICommand MyBookingsCommand { get; private set; } = null!;
         public ICommand BookEventCommand { get; private set; } = null!;
         public ICommand ViewMyBookingsCommand { get; private set; } = null!;
-        public ICommand FilterEventsCommand { get; private set; } = null!;  // ✅ Add this
+        public ICommand FilterEventsCommand { get; private set; } = null!;
+        public ICommand LogoutCommand { get; private set; } = null!;
+
 
         // ==================== INITIALIZATION ====================
         private void InitializeCollections()
@@ -139,6 +142,11 @@ namespace OBHP_Management_System.ViewModels
 
             MyBookingsCommand = new RelayCommand(
                 executeMethod: param => NavigateToMyBookings(),
+                CanExecuteMethod: param => CurrentVisitor != null
+            );
+
+            LogoutCommand = new RelayCommand(
+                executeMethod: param => Logout(),
                 CanExecuteMethod: param => CurrentVisitor != null
             );
 
@@ -290,6 +298,15 @@ namespace OBHP_Management_System.ViewModels
             _ = LoadMyBookingsAsync();
         }
 
+        private void Logout()
+        {
+            var mainWindow = new MainWindow();
+            mainWindow.Show();
+            CurrentVisitor = null;
+
+            CloseCurrentWindow();
+        }
+
         // ==================== ACTIONS ====================
         private void RegisterForVisit()
         {
@@ -362,6 +379,14 @@ namespace OBHP_Management_System.ViewModels
                     IsLoading = false;
                 }
             }
+        }
+
+        private void CloseCurrentWindow()
+        {
+            Application.Current.Windows
+                .OfType<Window>()
+                .FirstOrDefault(w => w.DataContext == this)
+                ?.Close();
         }
 
         // ==================== VALIDATION ====================

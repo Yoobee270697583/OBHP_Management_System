@@ -1,6 +1,19 @@
 ﻿using Microsoft.Data.Sqlite;
 using OBHP_Management_System.Repositories.Interfaces;
 
+// This BaseRepository class provides the common database operations for all data types
+// in the system (such as getting records, adding new ones, updating them, or marking
+// them as deleted). 
+//
+// It uses a SQLite database and handles all the repeat work such as opening connections,
+// running SQL queries, and converting database rows into C# objects.
+//
+// Other repositories (like VisitorRepository or EventRepository) inherit from this class
+// and simply specify their table name, the insert/update SQL, and how to map database
+// data into their model. This avoids repeating the same database code everywhere and
+// keeps the project cleaner, easier to maintain, and less error-prone.
+
+
 namespace OBHP_Management_System.Repositories
 {
     public abstract class BaseRepository<T> : IRepository<T> where T : class
