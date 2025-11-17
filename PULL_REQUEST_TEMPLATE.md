@@ -2,19 +2,6 @@
 
 - What changed and why?
 
-## Linked Issue / Ticket
-
-- Closes # (or link)
-
-## How to Test
-
-- Steps to verify the change
-- Screenshots / videos if UI
-
-## Notes for Reviewers
-
-- Edge cases, trade-offs, or follow-ups
-
 ## Checklist
 
 - [ ] Tests pass locally
