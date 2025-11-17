@@ -16,6 +16,7 @@
 
         // Computed Properties
         public string VisitorFullName => Visitor?.FullName ?? "Unknown Visitor";
+        public string EventTitle => Event?.Title ?? "Unknown Event";
 
         public Booking()
         {

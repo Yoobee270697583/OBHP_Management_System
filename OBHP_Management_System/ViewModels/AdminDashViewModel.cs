@@ -18,11 +18,13 @@ namespace OBHP_Management_System.ViewModels
         private ObservableCollection<Visitor> _visitors = new();
         private ObservableCollection<Event> _events = new();
         private ObservableCollection<Visit> _visits = new();
+        private ObservableCollection<Booking> _bookings = new();
         private bool _isLoading = false;
         private string _selectedMenuItem = "Dashboard";
         private Visitor? _selectedVisitor;
         private Event? _selectedEvent;
         private Visit? _selectedVisit;
+        private Booking? _selectedBooking;
         private string _searchTerm = string.Empty;
 
         // ==================== CONSTRUCTOR ==================== 
@@ -79,6 +81,12 @@ namespace OBHP_Management_System.ViewModels
             set => SetProperty(ref _visits, value);
         }
 
+        public ObservableCollection<Booking> Bookings
+        {
+            get => _bookings;
+            set => SetProperty(ref _bookings, value);
+        }
+
         public bool IsLoading
         {
             get => _isLoading;
@@ -109,6 +117,12 @@ namespace OBHP_Management_System.ViewModels
             set => SetProperty(ref _selectedVisit, value);
         }
 
+        public Booking? SelectedBooking
+        {
+            get => _selectedBooking;
+            set => SetProperty(ref _selectedBooking, value);
+        }
+
         public string SearchTerm
         {
             get => _searchTerm;
@@ -133,11 +147,14 @@ namespace OBHP_Management_System.ViewModels
         public int TotalEvents => Events?.Count ?? 0;
         public int ActiveEvents => Events?.Count(e => e.IsActive) ?? 0;
         public int TotalVisits => Visits?.Count ?? 0;
+        public int TotalBookings => Bookings?.Count ?? 0;
 
         // ==================== COMMANDS ====================
         public ICommand NavigateToDashboardCommand { get; private set; } = null!;
         public ICommand NavigateToVisitorsCommand { get; private set; } = null!;
         public ICommand NavigateToEventsCommand { get; private set; } = null!;
+        public ICommand NavigateToBookingsCommand { get; private set; } = null!;
+
         public ICommand NavigateToAnalyticsCommand { get; private set; } = null!;
         public ICommand NavigateToMarketingCommand { get; private set; } = null!;
         public ICommand NavigateToVisitsCommand { get; private set; } = null!;
@@ -171,6 +188,10 @@ namespace OBHP_Management_System.ViewModels
                 executeMethod: param => NavigateToVisits(),
                 CanExecuteMethod: param => CanNavigate()
             );
+            NavigateToBookingsCommand = new RelayCommand(
+                executeMethod: param => NavigateToBookings(),
+                CanExecuteMethod: param => CanNavigate()
+            );
             LogoutCommand = new RelayCommand(
                 executeMethod: param => Logout(),
                 CanExecuteMethod: param => CanNavigate()
@@ -199,9 +220,14 @@ namespace OBHP_Management_System.ViewModels
                 var visits = await _databaseService.Visits.GetAllAsync();
                 System.Diagnostics.Debug.WriteLine($"   Loaded {visits.Count} visits");
 
+                System.Diagnostics.Debug.WriteLine("   Loading bookings...");
+                var bookings = await _databaseService.Bookings.GetAllAsync();
+                System.Diagnostics.Debug.WriteLine($"   Loaded {visits.Count} visits");
+
                 Visits = new ObservableCollection<Visit>(visits);
                 Visitors = new ObservableCollection<Visitor>(visitors);
                 Events = new ObservableCollection<Event>(events);
+                Bookings = new ObservableCollection<Booking>(bookings);
 
                 // Notify computed properties
                 OnPropertyChanged(nameof(TotalVisitors));
@@ -246,6 +272,40 @@ namespace OBHP_Management_System.ViewModels
             else if (SelectedMenuItem == "Visits")
             {
                 SearchVisits();
+            }
+            else if (SelectedMenuItem == "Bookings")
+            {
+                SearchBookings();
+            }
+        }
+        private async void SearchBookings()
+        {
+            try
+            {
+                IsLoading = true;
+                var allBookings = await _databaseService.Bookings.GetAllAsync();
+
+                var filteredBookings = allBookings.Where(b =>
+                    b.VisitorFullName.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    b.EventTitle.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    b.Status.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    b.BookingDate.ToString("dd/MM/yyyy").Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)
+                ).ToList();
+
+                Bookings = new ObservableCollection<Booking>(filteredBookings);
+                OnPropertyChanged(nameof(TotalBookings));
+
+                System.Diagnostics.Debug.WriteLine($"   Found {filteredBookings.Count} bookings");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"💥 SearchBookings error: {ex.Message}");
+                MessageBox.Show($"Error searching Bookings: {ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
         private async void SearchVisitors()
@@ -373,6 +433,14 @@ namespace OBHP_Management_System.ViewModels
             System.Diagnostics.Debug.WriteLine("📄 Creating AllVisitsView...");
             CurrentView = new AllVisitsView();
             System.Diagnostics.Debug.WriteLine("✅ AllVisits created");
+        }
+        private void NavigateToBookings()
+        {
+            System.Diagnostics.Debug.WriteLine("📄 Setting Selected Menu item to Bookings");
+            SelectedMenuItem = "Bookings";
+            System.Diagnostics.Debug.WriteLine("📄 Creating AllBookingsView...");
+            CurrentView = new AllBookingsView();
+            System.Diagnostics.Debug.WriteLine("✅ AllBookings created");
         }
 
         private void NavigateToAnalytics()

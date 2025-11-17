@@ -58,7 +58,7 @@
                 <Border
                     Grid.Row="0"
                     Padding="20,15"
-                    Background="{StaticResource PrimaryBrush}"
+                    Background="{StaticResource SecondaryBrush}"
                     CornerRadius="12,12,0,0">
                     <TextBlock
                         FontSize="18"
@@ -67,49 +67,49 @@
                         Text="Event Details" />
                 </Border>
 
-                <!--  Visitors List  -->
-                <ListView
+                <!--  All Park Events List  -->
+                <DataGrid
                     Grid.Row="1"
-                    Background="{StaticResource BackgroundBrush}"
                     ItemsSource="{Binding Events}"
-                    SelectedItem="{Binding SelectedEvent}">
-                    <ListView.View>
-                        <GridView>
-                            <GridViewColumn
-                                Width="200"
-                                DisplayMemberBinding="{Binding Title}"
-                                Header="Event Name" />
-                            <GridViewColumn
-                                Width="180"
-                                DisplayMemberBinding="{Binding EventDate, StringFormat='dd/MM/yyyy'}"
-                                Header="Event Date" />
-                            <GridViewColumn
-                                Width="120"
-                                DisplayMemberBinding="{Binding EventDate, StringFormat='hh:mm tt'}"
-                                Header="Event Time" />
-                            <GridViewColumn
-                                Width="120"
-                                DisplayMemberBinding="{Binding Duration}"
-                                Header="Duration" />
-                            <GridViewColumn
-                                Width="120"
-                                DisplayMemberBinding="{Binding CurrentBookings}"
-                                Header="Current Bookings" />
-                            <GridViewColumn
-                                Width="120"
-                                DisplayMemberBinding="{Binding MaxCapacity}"
-                                Header="Max Capacity" />
-                            <GridViewColumn
-                                Width="100"
-                                DisplayMemberBinding="{Binding Price, StringFormat=C}"
-                                Header="Price" />
-                            <GridViewColumn
-                                Width="80"
-                                DisplayMemberBinding="{Binding IsActive}"
-                                Header="Active" />
-                        </GridView>
-                    </ListView.View>
-                </ListView>
+                    SelectedItem="{Binding SelectedEvent}"
+                    Style="{StaticResource AdminDataGrid}">
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn
+                            Width="200"
+                            Binding="{Binding Title}"
+                            Header="Event Name" />
+                        <DataGridTextColumn
+                            Width="180"
+                            Binding="{Binding EventDate, StringFormat='dd/MM/yyyy'}"
+                            Header="Event Date" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding EventDate, StringFormat='hh:mm tt'}"
+                            Header="Event Time" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding Duration}"
+                            Header="Duration" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding CurrentBookings}"
+                            Header="Current Bookings" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding MaxCapacity}"
+                            Header="Max Capacity" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding Price, StringFormat=C}"
+                            Header="Price" />
+                        <DataGridTextColumn
+                            Width="80"
+                            Binding="{Binding IsActive}"
+                            Header="Active" />
+
+                    </DataGrid.Columns>
+                </DataGrid>
 
             </Grid>
             <!--  End of Visitors List Grid  -->

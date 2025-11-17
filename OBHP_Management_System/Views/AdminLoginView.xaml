@@ -85,7 +85,7 @@
                 Command="{Binding BackToMainCommand}"
                 Content="Back"
                 Style="{StaticResource SecondaryButton}" />
-            
+
         </StackPanel>
 
         <!--  Footer  -->
