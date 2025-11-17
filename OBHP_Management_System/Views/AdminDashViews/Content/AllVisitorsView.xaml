@@ -57,7 +57,7 @@
                 <Border
                     Grid.Row="0"
                     Padding="20,15"
-                    Background="{StaticResource PrimaryBrush}"
+                    Background="{StaticResource SecondaryBrush}"
                     CornerRadius="12,12,0,0">
                     <TextBlock
                         FontSize="18"
@@ -67,39 +67,37 @@
                 </Border>
 
                 <!--  Visitors List  -->
-                <ListView
+                <DataGrid
                     Grid.Row="1"
-                    Background="{StaticResource BackgroundBrush}"
                     ItemsSource="{Binding Visitors}"
-                    SelectedItem="{Binding SelectedVisitor}">
-                    <ListView.View>
-                        <GridView>
-                            <GridViewColumn
-                                Width="200"
-                                DisplayMemberBinding="{Binding FullName}"
-                                Header="Name" />
-                            <GridViewColumn
-                                Width="250"
-                                DisplayMemberBinding="{Binding Email}"
-                                Header="Email" />
-                            <GridViewColumn
-                                Width="150"
-                                DisplayMemberBinding="{Binding PhoneNum}"
-                                Header="Phone Number" />
-                            <GridViewColumn
-                                Width="150"
-                                DisplayMemberBinding="{Binding RegistrationDate, StringFormat='dd/MM/yyyy'}"
-                                Header="Registration Date" />
-                            <GridViewColumn Width="100" Header="Status">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding IsActive, Converter={StaticResource BooleanToStatusConverter}}" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                        </GridView>
-                    </ListView.View>
-                </ListView>
+                    SelectedItem="{Binding SelectedVisitor}"
+                    Style="{StaticResource AdminDataGrid}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="200"
+                            Binding="{Binding FullName}"
+                            Header="Name" />
+                        <DataGridTextColumn
+                            Width="250"
+                            Binding="{Binding Email}"
+                            Header="Email" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding PhoneNum}"
+                            Header="Phone Number" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding RegistrationDate, StringFormat='dd/MM/yyyy'}"
+                            Header="Registration Date" />
+                        <DataGridTemplateColumn Width="100" Header="Status">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock HorizontalAlignment="Center" Text="{Binding IsActive, Converter={StaticResource BooleanToStatusConverter}}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
 
             </Grid>
             <!--  End of Visitors List Grid  -->

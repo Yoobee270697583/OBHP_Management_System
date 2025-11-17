@@ -2,8 +2,8 @@
     x:Class="OBHP_Management_System.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="clr-namespace:OBHP_Management_System"
     xmlns:converters="clr-namespace:OBHP_Management_System.Converters"
+    xmlns:local="clr-namespace:OBHP_Management_System"
     StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
@@ -16,10 +16,11 @@
                 <ResourceDictionary Source="/Styles/FeaturedEventCard.xaml" />
                 <ResourceDictionary Source="/Styles/PopularAttractions.xaml" />
                 <ResourceDictionary Source="/Styles/AdminDashCard.xaml" />
+                <ResourceDictionary Source="/Styles/DataGrid.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
-            <converters:BooleanToStatusConverter x:Key="BooleanToStatusConverter"/>
-            <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+            <converters:BooleanToStatusConverter x:Key="BooleanToStatusConverter" />
+            <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
