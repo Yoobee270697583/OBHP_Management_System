@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:OBHP_Management_System"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:OBHP_Management_System.ViewModels"
     Title="Onewhero Bay Heritage Park"
     Width="400"
     Height="550"
@@ -56,13 +57,15 @@
             <!--  Buttons  -->
             <Button
                 Margin="0,0,0,10"
-                Command="{Binding LoginVisitorCommand}"
+                Command="{Binding LoginAsVisitorCommand}"
+                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                 Content="Login as Visitor"
                 Foreground="White"
                 Style="{StaticResource PrimaryButton}" />
 
             <Button
-                Command="{Binding LoginAdminCommand}"
+                Command="{Binding LoginAsAdminCommand}"
+                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                 Content="Login as Admin"
                 Foreground="#1B4D3E"
                 Style="{StaticResource SecondaryButton}" />
@@ -97,7 +100,7 @@
                 Text="Create an account"
                 TextDecorations="Underline">
                 <TextBlock.InputBindings>
-                    <MouseBinding Command="{Binding CreateAccountCommand}" MouseAction="LeftClick" />
+                    <MouseBinding Command="{Binding RegisterNewVisitorCommand}" MouseAction="LeftClick" />
                 </TextBlock.InputBindings>
             </TextBlock>
 

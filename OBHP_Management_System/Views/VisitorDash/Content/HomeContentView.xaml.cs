@@ -10,16 +10,17 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace OBHP_Management_System.Views
+namespace OBHP_Management_System.Views.VisitorDash.Content
 {
     /// <summary>
-    /// Interaction logic for VisitorDash.xaml
+    /// Interaction logic for HomeContentView.xaml
     /// </summary>
-    public partial class VisitorDash : Window
+    public partial class HomeContentView : UserControl
     {
-        public VisitorDash()
+        public HomeContentView()
         {
             InitializeComponent();
         }

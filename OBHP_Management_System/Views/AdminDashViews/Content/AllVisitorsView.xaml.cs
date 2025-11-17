@@ -10,16 +10,14 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace OBHP_Management_System.Views
+namespace OBHP_Management_System.Views.AdminDashViews
 {
-    /// <summary>
-    /// Interaction logic for AdminDashView.xaml
-    /// </summary>
-    public partial class AdminDashView : UserControl
+    public partial class AllVisitorsView : UserControl
     {
-        public AdminDashView()
+        public AllVisitorsView()
         {
             InitializeComponent();
         }
