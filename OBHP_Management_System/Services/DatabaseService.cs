@@ -18,6 +18,7 @@ namespace OBHP_Management_System.Services
         public IEventRepository Events { get; }
         public IAttractionRepository Attractions { get; }
         public IBookingRepository Bookings { get; }
+        public IVisitRepository Visits { get; }
 
         public DatabaseService()
         {
@@ -36,6 +37,7 @@ namespace OBHP_Management_System.Services
             Events = new EventRepository(_connectionString);
             Attractions = new AttractionRepository(_connectionString);
             Bookings = new BookingRepository(_connectionString);
+            Visits = new VisitRepository(_connectionString);
         }
 
         private void InitializeDatabaseSync()

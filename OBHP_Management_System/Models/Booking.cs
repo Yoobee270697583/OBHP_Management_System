@@ -14,6 +14,9 @@
         public Visitor? Visitor { get; set; }
         public Event? Event { get; set; }
 
+        // Computed Properties
+        public string VisitorFullName => Visitor?.FullName ?? "Unknown Visitor";
+
         public Booking()
         {
             BookingDate = DateTime.Now;

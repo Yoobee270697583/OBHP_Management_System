@@ -84,6 +84,16 @@ namespace OBHP_Management_System.Services
                     Name TEXT NOT NULL,
                     Description TEXT
                 );
+
+                CREATE TABLE IF NOT EXISTS Visits (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    VisitorId INTEGER NOT NULL,
+                    VisitDate TEXT NOT NULL,
+                    VisitType TEXT NOT NULL DEFAULT 'General',
+                    NumberOfGuests INTEGER NOT NULL DEFAULT 1,
+                    IsCompleted INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (VisitorId) REFERENCES Visitors(Id) ON DELETE CASCADE
+                );
             ";
 
             using var command = new SqliteCommand(createTables, connection);
@@ -101,6 +111,7 @@ namespace OBHP_Management_System.Services
             await SeedAdminsAsync(connection);
             await SeedEventsAsync(connection);
             await SeedAttractionsAsync(connection);
+            await SeedVisitsAsync(connection);
 
             System.Diagnostics.Debug.WriteLine("✅ Database initialization complete!");
         }
@@ -211,6 +222,39 @@ namespace OBHP_Management_System.Services
             else
             {
                 System.Diagnostics.Debug.WriteLine($"   ℹ️ Attractions table already has {count} records, skipping seed");
+            }
+        }
+        private async Task SeedVisitsAsync(SqliteConnection connection)
+        {
+            using var checkCommand = new SqliteCommand("SELECT COUNT(*) FROM Visits", connection);
+            var count = Convert.ToInt32(await checkCommand.ExecuteScalarAsync());
+
+            if (count == 0)
+            {
+                System.Diagnostics.Debug.WriteLine("🌱 Seeding Visits...");
+
+                var insertVisits = @"
+            INSERT INTO Visits (VisitorId, VisitDate, VisitType, NumberOfGuests, IsCompleted) VALUES
+            (1, datetime('now', '-30 days'), 'General', 2, 1),
+            (1, datetime('now', '-15 days'), 'General', 1, 1),
+            (2, datetime('now', '-25 days'), 'Educational', 1, 1),
+            (2, datetime('now', '-10 days'), 'General', 3, 1),
+            (3, datetime('now', '-20 days'), 'Group Tour', 5, 1),
+            (3, datetime('now', '-5 days'), 'General', 2, 1),
+            (4, datetime('now', '-18 days'), 'General', 1, 1),
+            (4, datetime('now', '-3 days'), 'Educational', 2, 0),
+            (1, datetime('now', '+2 days'), 'General', 2, 0),
+            (2, datetime('now', '+5 days'), 'Group Tour', 4, 0);
+        ";
+
+                using var command = new SqliteCommand(insertVisits, connection);
+                await command.ExecuteNonQueryAsync();
+
+                System.Diagnostics.Debug.WriteLine("   ✅ 10 Visits seeded");
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine($"   ℹ️ Visits table already has {count} records, skipping seed");
             }
         }
     }
