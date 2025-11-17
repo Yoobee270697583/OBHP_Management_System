@@ -144,7 +144,7 @@
                             <Button
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToVisitorsCommand}"
-                                Content="Visitors"
+                                Content="All Visitors"
                                 Tag="Visitors">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
@@ -162,12 +162,30 @@
                             <Button
                                 Margin="0,0,0,10"
                                 Command="{Binding NavigateToEventsCommand}"
-                                Content="Events"
+                                Content="All Events"
                                 Tag="Events">
                                 <Button.Style>
                                     <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Events">
+                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="Foreground" Value="White" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button
+                                Margin="0,0,0,10"
+                                Command="{Binding NavigateToVisitsCommand}"
+                                Content="Park Visits"
+                                Tag="Visits">
+                                <Button.Style>
+                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Visits">
                                                 <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
                                                 <Setter Property="BorderBrush" Value="Transparent" />
                                                 <Setter Property="BorderThickness" Value="0" />
@@ -213,24 +231,7 @@
                                     </Style>
                                 </Button.Style>
                             </Button>
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToSettingsCommand}"
-                                Content="Settings"
-                                Tag="Settings">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Settings">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
+
                         </StackPanel>
 
                         <Button

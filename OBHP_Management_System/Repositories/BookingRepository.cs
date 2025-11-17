@@ -57,33 +57,41 @@ namespace OBHP_Management_System.Repositories
             command.Parameters.AddWithValue("@Status", booking.Status);
         }
 
-        // Get all bookings for a specific visitor, including basic event details
-        public async Task<List<Booking>> GetBookingsByVisitorIdAsync(int visitorId)
+        // Override GetAllAsync to include visitor and event details
+        public override async Task<List<Booking>> GetAllAsync()
         {
             var bookings = new List<Booking>();
 
             using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync();
 
-            // Join Bookings with Events so we can also populate the Event property
             var query = @"
-                SELECT b.Id, b.VisitorId, b.EventId, b.BookingDate, b.NumberOfTickets, b.TotalPrice, b.Status,
-                       e.Title, e.EventDate, e.Duration 
-                FROM Bookings b 
-                INNER JOIN Events e ON b.EventId = e.Id 
-                WHERE b.VisitorId = @visitorId 
-                ORDER BY e.EventDate DESC";
+                SELECT 
+                    b.Id, b.VisitorId, b.EventId, b.BookingDate, b.NumberOfTickets, b.TotalPrice, b.Status,
+                    v.FirstName, v.LastName, v.Email,
+                    e.Title, e.EventDate, e.Duration
+                FROM Bookings b
+                INNER JOIN Visitors v ON b.VisitorId = v.Id
+                INNER JOIN Events e ON b.EventId = e.Id
+                ORDER BY b.BookingDate DESC";
 
             using var command = new SqliteCommand(query, connection);
-            command.Parameters.AddWithValue("@visitorId", visitorId);
             using var reader = await command.ExecuteReaderAsync();
 
             while (await reader.ReadAsync())
             {
-                // Use base mapping for the Booking fields
                 var booking = MapFromReader(reader);
 
-                // Populate the related Event navigation property
+                // Populate Visitor navigation property
+                booking.Visitor = new Visitor
+                {
+                    Id = booking.VisitorId,
+                    FirstName = reader.GetString(reader.GetOrdinal("FirstName")),
+                    LastName = reader.GetString(reader.GetOrdinal("LastName")),
+                    Email = reader.GetString(reader.GetOrdinal("Email"))
+                };
+
+                // Populate Event navigation property
                 booking.Event = new Event
                 {
                     Id = booking.EventId,
@@ -98,7 +106,54 @@ namespace OBHP_Management_System.Repositories
             return bookings;
         }
 
-        // Get all bookings associated with a specific event
+        public async Task<List<Booking>> GetBookingsByVisitorIdAsync(int visitorId)
+        {
+            var bookings = new List<Booking>();
+
+            using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var query = @"
+                SELECT 
+                    b.Id, b.VisitorId, b.EventId, b.BookingDate, b.NumberOfTickets, b.TotalPrice, b.Status,
+                    v.FirstName, v.LastName, v.Email,
+                    e.Title, e.EventDate, e.Duration
+                FROM Bookings b
+                INNER JOIN Visitors v ON b.VisitorId = v.Id
+                INNER JOIN Events e ON b.EventId = e.Id
+                WHERE b.VisitorId = @visitorId
+                ORDER BY e.EventDate DESC";
+
+            using var command = new SqliteCommand(query, connection);
+            command.Parameters.AddWithValue("@visitorId", visitorId);
+            using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                var booking = MapFromReader(reader);
+
+                booking.Visitor = new Visitor
+                {
+                    Id = booking.VisitorId,
+                    FirstName = reader.GetString(reader.GetOrdinal("FirstName")),
+                    LastName = reader.GetString(reader.GetOrdinal("LastName")),
+                    Email = reader.GetString(reader.GetOrdinal("Email"))
+                };
+
+                booking.Event = new Event
+                {
+                    Id = booking.EventId,
+                    Title = reader.GetString(reader.GetOrdinal("Title")),
+                    EventDate = DateTime.Parse(reader.GetString(reader.GetOrdinal("EventDate"))),
+                    Duration = TimeSpan.Parse(reader.GetString(reader.GetOrdinal("Duration")))
+                };
+
+                bookings.Add(booking);
+            }
+
+            return bookings;
+        }
+
         public async Task<List<Booking>> GetBookingsByEventIdAsync(int eventId)
         {
             var bookings = new List<Booking>();
@@ -106,30 +161,50 @@ namespace OBHP_Management_System.Repositories
             using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync();
 
-            var query = "SELECT * FROM Bookings WHERE EventId = @eventId";
+            var query = @"
+                SELECT 
+                    b.Id, b.VisitorId, b.EventId, b.BookingDate, b.NumberOfTickets, b.TotalPrice, b.Status,
+                    v.FirstName, v.LastName, v.Email
+                FROM Bookings b
+                INNER JOIN Visitors v ON b.VisitorId = v.Id
+                WHERE b.EventId = @eventId";
+
             using var command = new SqliteCommand(query, connection);
             command.Parameters.AddWithValue("@eventId", eventId);
 
             using var reader = await command.ExecuteReaderAsync();
+
             while (await reader.ReadAsync())
             {
-                bookings.Add(MapFromReader(reader));
+                var booking = MapFromReader(reader);
+
+                booking.Visitor = new Visitor
+                {
+                    Id = booking.VisitorId,
+                    FirstName = reader.GetString(reader.GetOrdinal("FirstName")),
+                    LastName = reader.GetString(reader.GetOrdinal("LastName")),
+                    Email = reader.GetString(reader.GetOrdinal("Email"))
+                };
+
+                bookings.Add(booking);
             }
 
             return bookings;
         }
 
-        // Get a single booking by Id, including full event details (like image)
         public async Task<Booking?> GetBookingWithDetailsAsync(int bookingId)
         {
             using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync();
 
             var query = @"
-                SELECT b.Id, b.VisitorId, b.EventId, b.BookingDate, b.NumberOfTickets, b.TotalPrice, b.Status,
-                       e.Title, e.EventDate, e.Duration, e.Image 
-                FROM Bookings b 
-                INNER JOIN Events e ON b.EventId = e.Id 
+                SELECT 
+                    b.Id, b.VisitorId, b.EventId, b.BookingDate, b.NumberOfTickets, b.TotalPrice, b.Status,
+                    v.FirstName, v.LastName, v.Email,
+                    e.Title, e.EventDate, e.Duration, e.Image
+                FROM Bookings b
+                INNER JOIN Visitors v ON b.VisitorId = v.Id
+                INNER JOIN Events e ON b.EventId = e.Id
                 WHERE b.Id = @bookingId";
 
             using var command = new SqliteCommand(query, connection);
@@ -138,10 +213,16 @@ namespace OBHP_Management_System.Repositories
 
             if (await reader.ReadAsync())
             {
-                // Base mapping for booking fields
                 var booking = MapFromReader(reader);
 
-                // Fill in the related event details, including optional Image
+                booking.Visitor = new Visitor
+                {
+                    Id = booking.VisitorId,
+                    FirstName = reader.GetString(reader.GetOrdinal("FirstName")),
+                    LastName = reader.GetString(reader.GetOrdinal("LastName")),
+                    Email = reader.GetString(reader.GetOrdinal("Email"))
+                };
+
                 booking.Event = new Event
                 {
                     Id = booking.EventId,
@@ -156,7 +237,6 @@ namespace OBHP_Management_System.Repositories
                 return booking;
             }
 
-            // No booking found with that Id
             return null;
         }
     }

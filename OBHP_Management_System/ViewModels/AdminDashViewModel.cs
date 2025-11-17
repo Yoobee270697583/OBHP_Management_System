@@ -3,6 +3,7 @@ using OBHP_Management_System.Models;
 using OBHP_Management_System.Services;
 using OBHP_Management_System.ViewModels.Base;
 using OBHP_Management_System.Views.AdminDashViews;
+using OBHP_Management_System.Views.AdminDashViews.Content;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
@@ -16,10 +17,12 @@ namespace OBHP_Management_System.ViewModels
         private Admin? _currentAdmin;
         private ObservableCollection<Visitor> _visitors = new();
         private ObservableCollection<Event> _events = new();
+        private ObservableCollection<Visit> _visits = new();
         private bool _isLoading = false;
         private string _selectedMenuItem = "Dashboard";
         private Visitor? _selectedVisitor;
         private Event? _selectedEvent;
+        private Visit? _selectedVisit;
         private string _searchTerm = string.Empty;
 
         // ==================== CONSTRUCTOR ==================== 
@@ -70,6 +73,12 @@ namespace OBHP_Management_System.ViewModels
             set => SetProperty(ref _events, value);
         }
 
+        public ObservableCollection<Visit> Visits
+        {
+            get => _visits;
+            set => SetProperty(ref _visits, value);
+        }
+
         public bool IsLoading
         {
             get => _isLoading;
@@ -92,6 +101,12 @@ namespace OBHP_Management_System.ViewModels
         {
             get => _selectedEvent;
             set => SetProperty(ref _selectedEvent, value);
+        }
+
+        public Visit? SelectedVisit
+        {
+            get => _selectedVisit;
+            set => SetProperty(ref _selectedVisit, value);
         }
 
         public string SearchTerm
@@ -117,6 +132,7 @@ namespace OBHP_Management_System.ViewModels
         public int TotalVisitors => Visitors?.Count ?? 0;
         public int TotalEvents => Events?.Count ?? 0;
         public int ActiveEvents => Events?.Count(e => e.IsActive) ?? 0;
+        public int TotalVisits => Visits?.Count ?? 0;
 
         // ==================== COMMANDS ====================
         public ICommand NavigateToDashboardCommand { get; private set; } = null!;
@@ -124,7 +140,7 @@ namespace OBHP_Management_System.ViewModels
         public ICommand NavigateToEventsCommand { get; private set; } = null!;
         public ICommand NavigateToAnalyticsCommand { get; private set; } = null!;
         public ICommand NavigateToMarketingCommand { get; private set; } = null!;
-        public ICommand NavigateToSettingsCommand { get; private set; } = null!;
+        public ICommand NavigateToVisitsCommand { get; private set; } = null!;
         public ICommand LogoutCommand { get; private set; } = null!;
         public ICommand SearchCommand { get; private set; } = null!;
 
@@ -151,8 +167,8 @@ namespace OBHP_Management_System.ViewModels
                 executeMethod: param => NavigateToMarketing(),
                 CanExecuteMethod: param => CanNavigate()
             );
-            NavigateToSettingsCommand = new RelayCommand(
-                executeMethod: param => NavigateToSettings(),
+            NavigateToVisitsCommand = new RelayCommand(
+                executeMethod: param => NavigateToVisits(),
                 CanExecuteMethod: param => CanNavigate()
             );
             LogoutCommand = new RelayCommand(
@@ -179,6 +195,11 @@ namespace OBHP_Management_System.ViewModels
                 var events = await _databaseService.Events.GetAllAsync();
                 System.Diagnostics.Debug.WriteLine($"   Loaded {events.Count} events");
 
+                System.Diagnostics.Debug.WriteLine("   Loading visits...");
+                var visits = await _databaseService.Visits.GetAllAsync();
+                System.Diagnostics.Debug.WriteLine($"   Loaded {visits.Count} visits");
+
+                Visits = new ObservableCollection<Visit>(visits);
                 Visitors = new ObservableCollection<Visitor>(visitors);
                 Events = new ObservableCollection<Event>(events);
 
@@ -221,6 +242,10 @@ namespace OBHP_Management_System.ViewModels
             else if (SelectedMenuItem == "Events")
             {
                 SearchEvents();
+            }
+            else if (SelectedMenuItem == "Visits")
+            {
+                SearchVisits();
             }
         }
         private async void SearchVisitors()
@@ -283,6 +308,36 @@ namespace OBHP_Management_System.ViewModels
             }
         }
 
+        private async void SearchVisits()
+        {
+            try
+            {
+                IsLoading = true;
+                var allVisits = await _databaseService.Visits.GetAllAsync();
+
+                var filteredVisits = allVisits.Where(v =>
+                    v.VisitorFullName.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    v.VisitType.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    v.VisitDate.ToString("dd/MM/yyyy").Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)
+                ).ToList();
+
+                Visits = new ObservableCollection<Visit>(filteredVisits);
+                OnPropertyChanged(nameof(TotalVisits));
+
+                System.Diagnostics.Debug.WriteLine($"   Found {filteredVisits.Count} visits");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"💥 SearchVisits error: {ex.Message}");
+                MessageBox.Show($"Error searching visits: {ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+        }
+
         // Navigation methods
         private void NavigateToDashboard()
         {
@@ -311,6 +366,15 @@ namespace OBHP_Management_System.ViewModels
             System.Diagnostics.Debug.WriteLine("✅ AllEvents created");
         }
 
+        private void NavigateToVisits()
+        {
+            System.Diagnostics.Debug.WriteLine("📄 Setting Selected Menu item to Visits");
+            SelectedMenuItem = "Visits";
+            System.Diagnostics.Debug.WriteLine("📄 Creating AllVisitsView...");
+            CurrentView = new AllVisitsView();
+            System.Diagnostics.Debug.WriteLine("✅ AllVisits created");
+        }
+
         private void NavigateToAnalytics()
         {
             // TODO: Create AnalyticsView
@@ -322,13 +386,6 @@ namespace OBHP_Management_System.ViewModels
         {
             // TODO: Create MarketingView
             MessageBox.Show("Marketing view coming soon!", "Info",
-                MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-
-        private void NavigateToSettings()
-        {
-            // TODO: Create SettingsView
-            MessageBox.Show("Settings view coming soon!", "Info",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
