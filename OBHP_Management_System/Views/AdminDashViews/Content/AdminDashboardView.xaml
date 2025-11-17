@@ -54,7 +54,7 @@
             <Border Grid.Column="0" Style="{StaticResource StatCard}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource StatCardTitle}" Text="Todays Visitors" />
-                    <TextBlock Style="{StaticResource StatCardValue}" Text="{Binding TodaysVisitors}" />
+                    <TextBlock Style="{StaticResource StatCardValue}" Text="{Binding TotalVisitors}" />
                 </StackPanel>
             </Border>
 
