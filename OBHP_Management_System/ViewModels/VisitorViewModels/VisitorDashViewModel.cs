@@ -15,7 +15,8 @@ namespace OBHP_Management_System.ViewModels
         private Visitor? _currentVisitor;
         private object? _currentContent;
         private bool _isLoading = false;
-        private string _searchText = string.Empty;  // ✅ Add this
+        private string _searchText = string.Empty;
+
 
         // ==================== CONSTRUCTOR ====================
         public VisitorDashViewModel(Visitor? loggedInVisitor = null)
@@ -73,7 +74,7 @@ namespace OBHP_Management_System.ViewModels
 
         public int TotalEvents => AllEvents?.Count ?? 0;
         public int AvailableEvents => AllEvents?.Count(e => e.AvailableSpots > 0) ?? 0;
-        public bool HasNoBookings => MyBookings?.Count == 0;
+        public bool HasNoBookings => AllBookingItems?.Count == 0;
 
         // ==================== OBSERVABLE COLLECTIONS ====================
         public ObservableCollection<Event> FeaturedEvents { get; set; } = new();
@@ -81,6 +82,7 @@ namespace OBHP_Management_System.ViewModels
         public ObservableCollection<Event> FilteredEvents { get; set; } = new();
         public ObservableCollection<Booking> MyBookings { get; set; } = new();
         public ObservableCollection<Attraction> PopularAttractions { get; set; } = new();
+        public ObservableCollection<BookingItem> AllBookingItems { get; set; } = new();
 
         // ==================== COMMANDS ====================
         public ICommand RegisterForVisitCommand { get; private set; } = null!;
@@ -91,9 +93,11 @@ namespace OBHP_Management_System.ViewModels
         public ICommand InfoCommand { get; private set; } = null!;
         public ICommand MyBookingsCommand { get; private set; } = null!;
         public ICommand BookEventCommand { get; private set; } = null!;
+        public ICommand BookVisitCommand { get; private set; } = null!;
         public ICommand ViewMyBookingsCommand { get; private set; } = null!;
         public ICommand FilterEventsCommand { get; private set; } = null!;
         public ICommand LogoutCommand { get; private set; } = null!;
+        public ICommand CancelBookingItemCommand { get; private set; } = null!;
 
 
         // ==================== INITIALIZATION ====================
@@ -103,6 +107,7 @@ namespace OBHP_Management_System.ViewModels
             FeaturedEvents = new ObservableCollection<Event>();
             FilteredEvents = new ObservableCollection<Event>();
             MyBookings = new ObservableCollection<Booking>();
+            AllBookingItems = new ObservableCollection<BookingItem>();
             PopularAttractions = new ObservableCollection<Attraction>();
         }
 
@@ -153,12 +158,22 @@ namespace OBHP_Management_System.ViewModels
             // Booking Commands
             BookEventCommand = new RelayCommand(
                 executeMethod: async param => await BookEventAsync(param),
-                CanExecuteMethod: param => CanBookEvent(param)
+                CanExecuteMethod: param => true
+            );
+
+            BookVisitCommand = new RelayCommand(
+                executeMethod: async param => await BookVisitAsync(),
+                CanExecuteMethod: param => CurrentVisitor != null && !IsLoading
             );
 
             ViewMyBookingsCommand = new RelayCommand(
                 executeMethod: param => NavigateToMyBookings(),
                 CanExecuteMethod: param => CurrentVisitor != null
+            );
+
+            CancelBookingItemCommand = new RelayCommand(
+                executeMethod: async param => await CancelBookingItemAsync(param),
+                CanExecuteMethod: param => param is BookingItem && !IsLoading
             );
 
             // ✅ Add FilterEventsCommand
@@ -252,22 +267,43 @@ namespace OBHP_Management_System.ViewModels
 
             try
             {
-                System.Diagnostics.Debug.WriteLine($"📥 Loading bookings for visitor {CurrentVisitor.Id}...");
+                System.Diagnostics.Debug.WriteLine($"📥 Loading bookings and visits for visitor {CurrentVisitor.Id}...");
 
+                // Load event bookings
                 var bookings = await _databaseService.Bookings.GetBookingsByVisitorIdAsync(CurrentVisitor.Id);
 
-                MyBookings.Clear();
+                // Load park visits
+                var visits = await _databaseService.Visits.GetVisitsByVisitorIdAsync(CurrentVisitor.Id);
+
+                // Clear and populate the unified collection
+                AllBookingItems.Clear();
+
+                // Add event bookings
                 foreach (var booking in bookings)
                 {
-                    MyBookings.Add(booking);
+                    AllBookingItems.Add(BookingItem.FromBooking(booking));
+                }
+
+                // Add park visits
+                foreach (var visit in visits)
+                {
+                    AllBookingItems.Add(BookingItem.FromVisit(visit));
+                }
+
+                // Sort by date (most recent first)
+                var sortedItems = AllBookingItems.OrderByDescending(item => item.Date).ToList();
+                AllBookingItems.Clear();
+                foreach (var item in sortedItems)
+                {
+                    AllBookingItems.Add(item);
                 }
 
                 OnPropertyChanged(nameof(HasNoBookings));
-                System.Diagnostics.Debug.WriteLine($"✅ Loaded {MyBookings.Count} bookings");
+                System.Diagnostics.Debug.WriteLine($"✅ Loaded {bookings.Count} bookings and {visits.Count} visits");
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"💥 Failed to load bookings: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"💥 Failed to load bookings/visits: {ex.Message}");
             }
         }
 
@@ -316,8 +352,6 @@ namespace OBHP_Management_System.ViewModels
 
         private async Task BookEventAsync(object? parameter)
         {
-            if (parameter is not Event evt) return;
-
             if (CurrentVisitor == null)
             {
                 MessageBox.Show("Please log in to book an event.", "Login Required",
@@ -325,20 +359,64 @@ namespace OBHP_Management_System.ViewModels
                 return;
             }
 
-            if (evt.IsFull)
+            Event? preSelectedEvent = parameter as Event;
+
+            var bookingWindow = new OBHP_Management_System.Views.VisitorDash.BookingWindowView(CurrentVisitor, preSelectedEvent);
+
+            bookingWindow.Owner = Application.Current.Windows
+               .OfType<Window>()
+               .FirstOrDefault(w => w.IsActive);
+
+            var result = bookingWindow.ShowDialog();
+
+
+
+            if (result == true)
             {
-                MessageBox.Show($"Sorry, {evt.Title} is fully booked.", "Event Full",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
+                // Refresh data after successful booking
+                await RefreshDataAsync();
+            }
+        }
+
+        private async Task BookVisitAsync()
+        {
+            if (CurrentVisitor == null)
+            {
+                MessageBox.Show("Please log in to book a visit.", "Login Required",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
+            var visitBookingWindow = new Views.VisitorDash.VisitBookingWindowView(CurrentVisitor);
+
+            visitBookingWindow.Owner = Application.Current.Windows
+                .OfType<Window>()
+                .FirstOrDefault(w => w.IsActive);
+
+            var result = visitBookingWindow.ShowDialog();
+
+            if (result == true)
+            {
+                // Refresh data after successful booking
+                await RefreshDataAsync();
+            }
+        }
+
+        private async Task CancelBookingItemAsync(object? parameter)
+        {
+            if (parameter is not BookingItem bookingItem) return;
+
+            var itemType = bookingItem.Type == BookingItemType.EventBooking ? "event booking" : "park visit";
+
             var result = MessageBox.Show(
-                $"Book '{evt.Title}' for ${evt.Price}?\n\n" +
-                $"Date: {evt.FormattedDate}\n" +
-                $"Available spots: {evt.AvailableSpots}",
-                "Confirm Booking",
+                $"Are you sure you want to cancel this {itemType}?\n\n" +
+                $"{bookingItem.Title}\n" +
+                $"Date: {bookingItem.FormattedDate}\n" +
+                $"Total: ${bookingItem.TotalPrice:F2}\n\n" +
+                $"This action cannot be undone.",
+                "Confirm Cancellation",
                 MessageBoxButton.YesNo,
-                MessageBoxImage.Question);
+                MessageBoxImage.Warning);
 
             if (result == MessageBoxResult.Yes)
             {
@@ -346,33 +424,52 @@ namespace OBHP_Management_System.ViewModels
                 {
                     IsLoading = true;
 
-                    var booking = new Booking
+                    if (bookingItem.Type == BookingItemType.EventBooking && bookingItem.OriginalBooking != null)
                     {
-                        VisitorId = CurrentVisitor.Id,
-                        EventId = evt.Id,
-                        BookingDate = DateTime.Now,
-                        NumberOfTickets = 1,
-                        TotalPrice = evt.Price,
-                        Status = "Confirmed"
-                    };
+                        // Cancel event booking
+                        var booking = bookingItem.OriginalBooking;
 
-                    await _databaseService.Bookings.AddAsync(booking);
-                    System.Diagnostics.Debug.WriteLine($"✅ Booking created for {evt.Title}");
+                        // Delete the booking
+                        await _databaseService.Bookings.DeleteAsync(booking.Id);
 
-                    evt.CurrentBookings++;
-                    await _databaseService.Events.UpdateBookingCountAsync(evt.Id, evt.CurrentBookings);
-                    System.Diagnostics.Debug.WriteLine($"✅ Event booking count updated to {evt.CurrentBookings}");
+                        // Update event booking count (decrease)
+                        if (booking.Event != null)
+                        {
+                            booking.Event.CurrentBookings -= booking.NumberOfTickets;
+                            await _databaseService.Events.UpdateBookingCountAsync(
+                                booking.EventId,
+                                booking.Event.CurrentBookings);
+                        }
 
-                    MessageBox.Show("Booking successful!", "Success",
-                        MessageBoxButton.OK, MessageBoxImage.Information);
+                        System.Diagnostics.Debug.WriteLine($"✅ Cancelled event booking {booking.Id}");
+                    }
+                    else if (bookingItem.Type == BookingItemType.ParkVisit && bookingItem.OriginalVisit != null)
+                    {
+                        // Cancel park visit
+                        var visit = bookingItem.OriginalVisit;
 
+                        await _databaseService.Visits.DeleteAsync(visit.Id);
+
+                        System.Diagnostics.Debug.WriteLine($"✅ Cancelled park visit {visit.Id}");
+                    }
+
+                    MessageBox.Show(
+                        $"Your {itemType} has been successfully cancelled.",
+                        "Cancellation Successful",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    // Refresh the bookings list
                     await RefreshDataAsync();
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"💥 Booking failed: {ex.Message}");
-                    MessageBox.Show($"Booking failed: {ex.Message}", "Error",
-                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    System.Diagnostics.Debug.WriteLine($"💥 Cancellation failed: {ex.Message}");
+                    MessageBox.Show(
+                        $"Failed to cancel {itemType}: {ex.Message}",
+                        "Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
                 }
                 finally
                 {
