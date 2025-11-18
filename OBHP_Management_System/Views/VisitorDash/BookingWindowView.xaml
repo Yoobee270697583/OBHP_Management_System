@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Book Event"
     Width="600"
-    Height="700"
+    Height="800"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterOwner">
     <Grid Margin="30">
@@ -13,9 +13,14 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <!--  ✅ Warning Banner  -->
             <RowDefinition Height="Auto" />
+            <!--  ✅ Number of Tickets  -->
+            <RowDefinition Height="Auto" />
+            <!--  ✅ Total Price  -->
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
+            <!--  ✅ Buttons  -->
         </Grid.RowDefinitions>
 
         <!--  Title  -->
@@ -73,9 +78,7 @@
                 </TextBlock>
                 <TextBlock Margin="0,8,0,0">
                     <Run FontWeight="SemiBold" Text="👥 Available Spots: " />
-                    <Run
-                        Foreground="{Binding AvailabilityColor}"
-                        Text="{Binding SelectedEvent.AvailableSpots, Mode=OneWay}" />
+                    <Run Foreground="{Binding AvailabilityColor}" Text="{Binding SelectedEvent.AvailableSpots, Mode=OneWay}" />
                     <Run Text=" / " />
                     <Run Text="{Binding SelectedEvent.MaxCapacity, Mode=OneWay}" />
                 </TextBlock>
@@ -86,9 +89,38 @@
             </StackPanel>
         </Border>
 
-        <!--  Number of Tickets  -->
-        <StackPanel
+        <!--  ✅ Warning Banner - Grid.Row="3"  -->
+        <Border
             Grid.Row="3"
+            Margin="0,20,0,0"
+            Padding="15"
+            Background="#FFF3CD"
+            BorderBrush="#FFC107"
+            BorderThickness="2"
+            CornerRadius="8"
+            Visibility="{Binding HasExistingBooking, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="#856404"
+                    Text="⚠️" />
+                <TextBlock
+                    Margin="10,0,0,0"
+                    VerticalAlignment="Center"
+                    FontSize="14"
+                    Foreground="#856404"
+                    TextWrapping="Wrap">
+                    <Run FontWeight="SemiBold" Text="You already have a booking for this event." />
+                    <LineBreak />
+                    <Run Text="Please cancel your existing booking before creating a new one." />
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!--  ✅ Number of Tickets - Grid.Row="4"  -->
+        <StackPanel
+            Grid.Row="4"
             Margin="0,20,0,0"
             Visibility="{Binding HasSelectedEvent, Converter={StaticResource BooleanToVisibilityConverter}}">
             <TextBlock
@@ -133,9 +165,9 @@
             </Grid>
         </StackPanel>
 
-        <!--  Total Price  -->
+        <!--  ✅ Total Price - Grid.Row="5"  -->
         <Border
-            Grid.Row="4"
+            Grid.Row="5"
             Margin="0,20,0,0"
             Padding="15"
             Background="{StaticResource PrimaryBrush}"
@@ -156,8 +188,8 @@
             </Grid>
         </Border>
 
-        <!--  Buttons  -->
-        <Grid Grid.Row="6" Margin="0,30,0,0">
+        <!--  ✅ Buttons - Grid.Row="7"  -->
+        <Grid Grid.Row="7" Margin="0,30,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
@@ -173,6 +205,7 @@
                 Margin="10,0,0,0"
                 Command="{Binding ConfirmBookingCommand}"
                 Content="Confirm Booking"
+                IsEnabled="{Binding CanConfirmBooking}"
                 Style="{StaticResource PrimaryButton}" />
         </Grid>
     </Grid>

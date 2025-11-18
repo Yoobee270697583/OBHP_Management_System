@@ -17,6 +17,8 @@ namespace OBHP_Management_System.ViewModels
         private Event? _selectedEvent;
         private int _numberOfTickets = 1;
         private bool _canChangeEvent = true;
+        private bool _isLoading = false;
+        private bool _hasExistingBooking = false;
 
         public BookingWindowViewModel(Window window, Visitor currentVisitor, Event? preSelectedEvent = null)
         {
@@ -45,6 +47,9 @@ namespace OBHP_Management_System.ViewModels
                     OnPropertyChanged(nameof(TotalPrice));
                     OnPropertyChanged(nameof(AvailabilityColor));
                     NumberOfTickets = 1; // Reset tickets when event changes
+
+                    // Check for existing booking when event changes
+                    _ = CheckExistingBookingAsync();
                 }
             }
         }
@@ -65,6 +70,19 @@ namespace OBHP_Management_System.ViewModels
         {
             get => _canChangeEvent;
             set => SetProperty(ref _canChangeEvent, value);
+        }
+
+        public bool IsLoading
+        {
+            get => _isLoading;
+            set => SetProperty(ref _isLoading, value);
+        }
+
+
+        public bool HasExistingBooking
+        {
+            get => _hasExistingBooking;
+            private set => SetProperty(ref _hasExistingBooking, value);
         }
 
         public bool HasSelectedEvent => SelectedEvent != null;
@@ -127,7 +145,7 @@ namespace OBHP_Management_System.ViewModels
                     // Find the event in the loaded list to ensure it's up-to-date
                     var matchingEvent = AvailableEvents.FirstOrDefault(e => e.Id == preSelectedEvent.Id);
                     SelectedEvent = matchingEvent ?? preSelectedEvent;
-                    CanChangeEvent = false; // Optionally lock the selection
+                    CanChangeEvent = false;
                 }
                 else if (AvailableEvents.Any())
                 {
@@ -139,6 +157,28 @@ namespace OBHP_Management_System.ViewModels
                 System.Diagnostics.Debug.WriteLine($"💥 Error loading events: {ex.Message}");
                 MessageBox.Show($"Error loading events: {ex.Message}", "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+
+        private async Task CheckExistingBookingAsync()
+        {
+            if (SelectedEvent == null)
+            {
+                HasExistingBooking = false;
+                return;
+            }
+
+            try
+            {
+                HasExistingBooking = await _databaseService.Bookings.HasActiveBookingAsync(
+                    _currentVisitor.Id,
+                    SelectedEvent.Id);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"💥 Error checking existing booking: {ex.Message}");
+                HasExistingBooking = false;
             }
         }
 
@@ -167,7 +207,9 @@ namespace OBHP_Management_System.ViewModels
         {
             return SelectedEvent != null &&
                    NumberOfTickets > 0 &&
-                   NumberOfTickets <= SelectedEvent.AvailableSpots;
+                   NumberOfTickets <= SelectedEvent.AvailableSpots &&
+                   !IsLoading &&
+                   !HasExistingBooking;
         }
 
         private async Task ConfirmBookingAsync()
@@ -176,6 +218,36 @@ namespace OBHP_Management_System.ViewModels
 
             try
             {
+                IsLoading = true;
+
+                // Does the visitor already have an active booking for this event?
+                var hasExistingBooking = await _databaseService.Bookings.HasActiveBookingAsync(
+                    _currentVisitor.Id,
+                    SelectedEvent.Id);
+
+                if (hasExistingBooking)
+                {
+                    MessageBox.Show(
+                        $"You already have an active booking for '{SelectedEvent.Title}'.\n\n" +
+                        $"Please cancel your existing booking before creating a new one.",
+                        "Duplicate Booking",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Check if there are enough available spots
+                if (NumberOfTickets > SelectedEvent.AvailableSpots)
+                {
+                    MessageBox.Show(
+                        $"Sorry, only {SelectedEvent.AvailableSpots} spots remaining.\n\n" +
+                        $"Please reduce the number of tickets.",
+                        "Insufficient Availability",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
                 var booking = new Booking
                 {
                     VisitorId = _currentVisitor.Id,
@@ -206,6 +278,10 @@ namespace OBHP_Management_System.ViewModels
                 System.Diagnostics.Debug.WriteLine($"💥 Booking failed: {ex.Message}");
                 MessageBox.Show($"Booking failed: {ex.Message}", "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
     }

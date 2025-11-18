@@ -7,6 +7,7 @@ namespace OBHP_Management_System.Repositories.Interfaces
         Task<List<Booking>> GetBookingsByVisitorIdAsync(int visitorId);
         Task<List<Booking>> GetBookingsByEventIdAsync(int eventId);
         Task<Booking?> GetBookingWithDetailsAsync(int bookingId);
+        Task<bool> HasActiveBookingAsync(int visitorId, int eventId);
 
     }
 }
