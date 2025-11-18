@@ -106,7 +106,7 @@
         <!--  End of Visitors List Card  -->
 
         <!--  Row 2: Search Box & Buttons  -->
-        <Grid Grid.Row="2" Margin="0,20,20,0">
+        <Grid Grid.Row="2" Margin="0,20,00,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -115,31 +115,38 @@
             <!--  Search Box (Left)  -->
             <StackPanel
                 Grid.Column="0"
-                Margin="10,0,0,0"
                 HorizontalAlignment="Left"
                 Orientation="Horizontal">
 
                 <!--  TextBox with Placeholder Overlay  -->
                 <Grid Width="280" Height="35">
-                    <TextBox
-                        x:Name="SearchTextBox"
-                        Padding="12,0,10,0"
-                        VerticalContentAlignment="Center"
-                        FontSize="14"
-                        Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox.InputBindings>
-                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Border
+                        Background="White"
+                        BorderBrush="{StaticResource PrimaryBrush}"
+                        BorderThickness="2"
+                        CornerRadius="8">
+                        <TextBox
+                            x:Name="SearchTextBox"
+                            Padding="12,0,10,0"
+                            VerticalContentAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Border>
 
                     <!--  Placeholder Text  -->
                     <TextBlock
-                        Margin="12,0,0,0"
+                        Margin="14,0,0,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#999999"
                         IsHitTestVisible="False"
-                        Text="Search visitors by name, email, or phone...">
+                        Text="Search Visitors...">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -170,17 +177,7 @@
                 Orientation="Horizontal">
                 <Button
                     Width="120"
-                    Margin="0,0,10,0"
-                    Content="Add Visitor"
-                    Style="{StaticResource PrimaryButton}" />
-                <Button
-                    Width="120"
-                    Margin="0,0,10,0"
-                    Content="Edit Visitor"
-                    Style="{StaticResource SecondaryButton}" />
-                <Button
-                    Width="120"
-                    Margin="0,0,10,0"
+                    Command="{Binding DeleteVisitorCommand}"
                     Content="Delete Visitor"
                     Style="{StaticResource DeleteButton}" />
             </StackPanel>
