@@ -161,6 +161,15 @@ namespace OBHP_Management_System.ViewModels
         public ICommand LogoutCommand { get; private set; } = null!;
         public ICommand SearchCommand { get; private set; } = null!;
 
+        // CRUD OPERATIONS
+        public ICommand DeleteVisitorCommand { get; private set; } = null!;
+        public ICommand AddEventCommand { get; private set; } = null!;
+        public ICommand EditEventCommand { get; private set; } = null!;
+        public ICommand DeleteEventCommand { get; private set; } = null!;
+        public ICommand EditVisitCommand { get; private set; } = null!;
+        public ICommand DeleteVisitCommand { get; private set; } = null!;
+        public ICommand EditBookingCommand { get; private set; } = null!;
+
         // ==================== METHODS ====================
         private void InitializeCommands()
         {
@@ -200,6 +209,42 @@ namespace OBHP_Management_System.ViewModels
                 executeMethod: param => PerformSearch(),
                 CanExecuteMethod: param => !string.IsNullOrWhiteSpace(SearchTerm)
             );
+            // CRUD Commands - Visitors
+            DeleteVisitorCommand = new RelayCommand(
+                executeMethod: param => DeleteVisitor(),
+                CanExecuteMethod: param => SelectedVisitor != null && !IsLoading
+            );
+
+            // CRUD Commands - Events
+            AddEventCommand = new RelayCommand(
+                executeMethod: param => AddEvent(),
+                CanExecuteMethod: param => !IsLoading
+            );
+            EditEventCommand = new RelayCommand(
+                executeMethod: param => EditEvent(),
+                CanExecuteMethod: param => SelectedEvent != null && !IsLoading
+            );
+            DeleteEventCommand = new RelayCommand(
+                executeMethod: param => DeleteEvent(),
+                CanExecuteMethod: param => SelectedEvent != null && !IsLoading
+            );
+
+            // CRUD Commands - Visits
+            EditVisitCommand = new RelayCommand(
+                executeMethod: param => EditVisit(),
+                CanExecuteMethod: param => SelectedVisit != null && !IsLoading
+            );
+            DeleteVisitCommand = new RelayCommand(
+                executeMethod: param => DeleteVisit(),
+                CanExecuteMethod: param => SelectedVisit != null && !IsLoading
+            );
+
+            // CRUD Commands - Bookings
+            EditBookingCommand = new RelayCommand(
+                executeMethod: param => EditBooking(),
+                CanExecuteMethod: param => SelectedBooking != null && !IsLoading
+            );
+
         }
         private async Task LoadDataAsync()
         {
@@ -455,6 +500,144 @@ namespace OBHP_Management_System.ViewModels
             // TODO: Create MarketingView
             MessageBox.Show("Marketing view coming soon!", "Info",
                 MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // ==================== CRUD METHODS ====================
+
+        // -------- VISITOR CRUD --------
+
+        private async void DeleteVisitor()
+        {
+            if (SelectedVisitor == null) return;
+
+            var result = MessageBox.Show(
+                $"Are you sure you want to delete visitor '{SelectedVisitor.FullName}'?\n\n" +
+                $"This will also delete all their visits and bookings.",
+                "Confirm Delete",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    IsLoading = true;
+                    await _databaseService.Visitors.DeleteAsync(SelectedVisitor.Id);
+                    await LoadDataAsync();
+                    MessageBox.Show("Visitor deleted successfully!", "Success",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error deleting visitor: {ex.Message}", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally
+                {
+                    IsLoading = false;
+                }
+            }
+        }
+
+        // -------- EVENT CRUD --------
+        private void AddEvent()
+        {
+            MessageBox.Show("Add Event dialog coming soon!", "Info",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void EditEvent()
+        {
+            if (SelectedEvent == null) return;
+
+            MessageBox.Show($"Edit Event: {SelectedEvent.Title}\nDialog coming soon!",
+                "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private async void DeleteEvent()
+        {
+            if (SelectedEvent == null) return;
+
+            var result = MessageBox.Show(
+                $"Are you sure you want to delete event '{SelectedEvent.Title}'?\n\n" +
+                $"This will also delete all bookings for this event.",
+                "Confirm Delete",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    IsLoading = true;
+                    await _databaseService.Events.DeleteAsync(SelectedEvent.Id);
+                    await LoadDataAsync();
+                    MessageBox.Show("Event deleted successfully!", "Success",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error deleting event: {ex.Message}", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally
+                {
+                    IsLoading = false;
+                }
+            }
+        }
+
+        // -------- VISIT CRUD --------
+
+        private void EditVisit()
+        {
+            if (SelectedVisit == null) return;
+
+            MessageBox.Show($"Edit Visit for: {SelectedVisit.VisitorFullName}\nDialog coming soon!",
+                "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private async void DeleteVisit()
+        {
+            if (SelectedVisit == null) return;
+
+            var result = MessageBox.Show(
+                $"Are you sure you want to delete this visit by '{SelectedVisit.VisitorFullName}' on {SelectedVisit.VisitDate:dd/MM/yyyy}?",
+                "Confirm Delete",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    IsLoading = true;
+                    await _databaseService.Visits.DeleteAsync(SelectedVisit.Id);
+                    await LoadDataAsync();
+                    MessageBox.Show("Visit deleted successfully!", "Success",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error deleting visit: {ex.Message}", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally
+                {
+                    IsLoading = false;
+                }
+            }
+        }
+
+        // -------- BOOKING CRUD --------
+
+
+        private void EditBooking()
+        {
+            if (SelectedBooking == null) return;
+
+            MessageBox.Show($"Edit Booking for: {SelectedBooking.VisitorFullName}\nDialog coming soon!",
+                "Info", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void Logout()
