@@ -91,6 +91,7 @@ namespace OBHP_Management_System.Services
                     VisitDate TEXT NOT NULL,
                     VisitType TEXT NOT NULL DEFAULT 'General',
                     NumberOfGuests INTEGER NOT NULL DEFAULT 1,
+                    PricePerGuest REAL NOT NULL DEFAULT 15.00,
                     IsCompleted INTEGER NOT NULL DEFAULT 0,
                     FOREIGN KEY (VisitorId) REFERENCES Visitors(Id) ON DELETE CASCADE
                 );

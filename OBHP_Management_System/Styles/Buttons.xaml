@@ -114,7 +114,10 @@
 
     <!--  Navigation Button for Sidebar (switches between Primary/Secondary based on selection)  -->
     <!--  Enhanced Navigation Button for Sidebar  -->
-    <Style x:Key="SidebarNavButton" BasedOn="{StaticResource SecondaryButton}" TargetType="Button">
+    <Style
+        x:Key="SidebarNavButton"
+        BasedOn="{StaticResource SecondaryButton}"
+        TargetType="Button">
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="Padding" Value="16,12" />
@@ -125,15 +128,13 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border
-                    x:Name="border"
-                    Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="8"
-                    Padding="{TemplateBinding Padding}">
-                        <ContentPresenter
-                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                        VerticalAlignment="Center" />
+                        x:Name="border"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="8">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">

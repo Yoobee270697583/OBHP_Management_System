@@ -78,6 +78,10 @@
                             Width="100"
                             Binding="{Binding NumberOfGuests}"
                             Header="Guests" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding TotalPrice, StringFormat=C}"
+                            Header="Price" />
                         <DataGridTemplateColumn Width="100" Header="Status">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>

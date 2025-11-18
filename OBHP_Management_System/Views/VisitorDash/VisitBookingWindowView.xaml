@@ -1,0 +1,183 @@
+﻿<Window
+    x:Class="OBHP_Management_System.Views.VisitorDash.VisitBookingWindowView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Book Visit"
+    Width="600"
+    Height="800"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Title  -->
+        <TextBlock
+            Grid.Row="0"
+            FontSize="28"
+            FontWeight="Bold"
+            Foreground="{StaticResource PrimaryBrush}"
+            Text="Book Park Visit" />
+
+        <!--  Visit Date  -->
+        <StackPanel Grid.Row="1" Margin="0,20,0,0">
+            <TextBlock
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="#333"
+                Text="Visit Date" />
+            <DatePicker
+                Margin="0,8,0,0"
+                Padding="12"
+                FontSize="14"
+                SelectedDate="{Binding VisitDate, Mode=TwoWay}" />
+        </StackPanel>
+
+        <!--  Visit Details Card  -->
+        <Border
+            Grid.Row="2"
+            Margin="0,20,0,0"
+            Padding="20"
+            Background="#F8F9FA"
+            BorderBrush="{StaticResource SecondaryBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
+            <StackPanel>
+                <TextBlock
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource PrimaryBrush}"
+                    Text="Visit Information" />
+                <TextBlock Margin="0,8,0,0" TextWrapping="Wrap">
+                    <Run FontWeight="SemiBold" Text="Description: " />
+                    <Run Text="Enjoy a day at our beautiful heritage park with access to all attractions and facilities." />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="📅 Date: " />
+                    <Run Text="{Binding FormattedVisitDate, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="⏱️ Duration: " />
+                    <Run Text="Full Day (9:00 AM - 5:00 PM)" />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="🎯 Visit Type: " />
+                    <Run Text="{Binding SelectedVisitType, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="💰 Price per Guest: $" />
+                    <Run Text="{Binding PricePerGuest, StringFormat='F2', Mode=OneWay}" />
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!--  Visit Type Selection  -->
+        <StackPanel Grid.Row="3" Margin="0,20,0,0">
+            <TextBlock
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="#333"
+                Text="Visit Type" />
+            <ComboBox
+                Margin="0,8,0,0"
+                Padding="12"
+                FontSize="14"
+                ItemsSource="{Binding VisitTypes}"
+                SelectedItem="{Binding SelectedVisitType, Mode=TwoWay}" />
+        </StackPanel>
+
+        <!--  Number of Guests  -->
+        <StackPanel Grid.Row="4" Margin="0,20,0,0">
+            <TextBlock
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="#333"
+                Text="Number of Guests (including you)" />
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Grid.Column="0"
+                    Width="40"
+                    Height="40"
+                    Command="{Binding DecreaseGuestsCommand}"
+                    Content="-"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Style="{StaticResource SecondaryButton}" />
+                <TextBox
+                    Grid.Column="1"
+                    Margin="10,0"
+                    Padding="10"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    IsReadOnly="True"
+                    Text="{Binding NumberOfGuests, Mode=OneWay}" />
+                <Button
+                    Grid.Column="2"
+                    Width="40"
+                    Height="40"
+                    Command="{Binding IncreaseGuestsCommand}"
+                    Content="+"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Style="{StaticResource SecondaryButton}" />
+            </Grid>
+        </StackPanel>
+
+        <!--  Total Price  -->
+        <Border
+            Grid.Row="5"
+            Margin="0,20,0,0"
+            Height="Auto"
+            Padding="15"
+            Background="{StaticResource PrimaryBrush}"
+            CornerRadius="8">
+            <Grid>
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Foreground="White"
+                    Text="Total Price:" />
+                <TextBlock
+                    HorizontalAlignment="Right"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="{Binding TotalPrice, StringFormat='$0.00', Mode=OneWay}" />
+            </Grid>
+        </Border>
+
+        <!--  Buttons  -->
+        <Grid Grid.Row="6" Margin="0,30,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="0"
+                Margin="0,0,10,0"
+                Command="{Binding CancelCommand}"
+                Content="Cancel"
+                Style="{StaticResource SecondaryButton}" />
+            <Button
+                Grid.Column="1"
+                Margin="10,0,0,0"
+                Command="{Binding ConfirmVisitCommand}"
+                Content="Confirm Visit"
+                Style="{StaticResource PrimaryButton}" />
+        </Grid>
+    </Grid>
+</Window>
