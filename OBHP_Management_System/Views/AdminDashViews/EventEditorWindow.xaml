@@ -1,0 +1,253 @@
+﻿<Window
+    x:Class="OBHP_Management_System.Views.AdminDashViews.EventEditorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:OBHP_Management_System.Converters"
+    Title="{Binding WindowTitle}"
+    Width="650"
+    Height="800"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Title  -->
+        <TextBlock
+            Grid.Row="0"
+            FontSize="28"
+            FontWeight="Bold"
+            Foreground="{StaticResource PrimaryBrush}"
+            Text="{Binding WindowTitle}" />
+
+        <!--  Form Content  -->
+        <ScrollViewer Grid.Row="1" Margin="0,20,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!--  Event Title  -->
+                <TextBlock
+                    Margin="0,0,0,5"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Text="Event Title *" />
+                <TextBox
+                    Padding="12"
+                    FontSize="14"
+                    Text="{Binding EventTitle, UpdateSourceTrigger=PropertyChanged}" />
+
+                <!--  Description  -->
+                <TextBlock
+                    Margin="0,15,0,5"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Text="Description *" />
+                <TextBox
+                    Height="100"
+                    Padding="12"
+                    AcceptsReturn="True"
+                    FontSize="14"
+                    Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                    TextWrapping="Wrap"
+                    VerticalScrollBarVisibility="Auto" />
+
+                <!--  Event Date & Time  -->
+                <Grid Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="15" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock
+                            Margin="0,0,0,5"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="Event Date *" />
+                        <DatePicker
+                            Padding="12"
+                            FontSize="14"
+                            SelectedDate="{Binding EventDate, Mode=TwoWay}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock
+                            Margin="0,0,0,5"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="Event Time *" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox
+                                Grid.Column="0"
+                                Padding="12"
+                                FontSize="14"
+                                SelectedItem="{Binding EventHour}">
+                                <ComboBox.ItemsSource>
+                                    <x:Array Type="sys:Int32" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                        <sys:Int32>0</sys:Int32>
+                                        <sys:Int32>1</sys:Int32>
+                                        <sys:Int32>2</sys:Int32>
+                                        <sys:Int32>3</sys:Int32>
+                                        <sys:Int32>4</sys:Int32>
+                                        <sys:Int32>5</sys:Int32>
+                                        <sys:Int32>6</sys:Int32>
+                                        <sys:Int32>7</sys:Int32>
+                                        <sys:Int32>8</sys:Int32>
+                                        <sys:Int32>9</sys:Int32>
+                                        <sys:Int32>10</sys:Int32>
+                                        <sys:Int32>11</sys:Int32>
+                                        <sys:Int32>12</sys:Int32>
+                                        <sys:Int32>13</sys:Int32>
+                                        <sys:Int32>14</sys:Int32>
+                                        <sys:Int32>15</sys:Int32>
+                                        <sys:Int32>16</sys:Int32>
+                                        <sys:Int32>17</sys:Int32>
+                                        <sys:Int32>18</sys:Int32>
+                                        <sys:Int32>19</sys:Int32>
+                                        <sys:Int32>20</sys:Int32>
+                                        <sys:Int32>21</sys:Int32>
+                                        <sys:Int32>22</sys:Int32>
+                                        <sys:Int32>23</sys:Int32>
+                                    </x:Array>
+                                </ComboBox.ItemsSource>
+                            </ComboBox>
+                            <ComboBox
+                                Grid.Column="2"
+                                Padding="12"
+                                FontSize="14"
+                                SelectedItem="{Binding EventMinute}">
+                                <ComboBox.ItemsSource>
+                                    <x:Array Type="sys:Int32" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                        <sys:Int32>0</sys:Int32>
+                                        <sys:Int32>15</sys:Int32>
+                                        <sys:Int32>30</sys:Int32>
+                                        <sys:Int32>45</sys:Int32>
+                                    </x:Array>
+                                </ComboBox.ItemsSource>
+                            </ComboBox>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <!--  Duration  -->
+                <TextBlock
+                    Margin="0,15,0,5"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Text="Duration (hours) *" />
+                <ComboBox
+                    Padding="12"
+                    FontSize="14"
+                    SelectedItem="{Binding DurationHours}">
+                    <ComboBox.ItemsSource>
+                        <x:Array Type="sys:Double" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                            <sys:Double>0.5</sys:Double>
+                            <sys:Double>1</sys:Double>
+                            <sys:Double>1.5</sys:Double>
+                            <sys:Double>2</sys:Double>
+                            <sys:Double>2.5</sys:Double>
+                            <sys:Double>3</sys:Double>
+                            <sys:Double>3.5</sys:Double>
+                            <sys:Double>4</sys:Double>
+                            <sys:Double>5</sys:Double>
+                            <sys:Double>6</sys:Double>
+                            <sys:Double>8</sys:Double>
+                        </x:Array>
+                    </ComboBox.ItemsSource>
+                </ComboBox>
+
+                <!--  Capacity & Price  -->
+                <Grid Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="15" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock
+                            Margin="0,0,0,5"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="Max Capacity *" />
+                        <TextBox
+                            Padding="12"
+                            FontSize="14"
+                            Text="{Binding MaxCapacity, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock
+                            Margin="0,0,0,5"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="Price ($) *" />
+                        <TextBox
+                            Padding="12"
+                            FontSize="14"
+                            Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  Active Status  -->
+                <CheckBox
+                    Margin="0,20,0,0"
+                    Content="Event is Active"
+                    FontSize="14"
+                    IsChecked="{Binding IsActive}" />
+
+                <!--  Validation Messages  -->
+                <Border
+                    Margin="0,20,0,0"
+                    Padding="15"
+                    Background="#FFF3CD"
+                    BorderBrush="#FFC107"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    Visibility="{Binding HasValidationErrors, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="#856404"
+                            Text="⚠️ Please fix the following errors:" />
+                        <TextBlock
+                            Margin="0,5,0,0"
+                            FontSize="13"
+                            Foreground="#856404"
+                            Text="{Binding ValidationMessage}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!--  Buttons  -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="0"
+                Margin="0,0,10,0"
+                Command="{Binding CancelCommand}"
+                Content="Cancel"
+                Style="{StaticResource SecondaryButton}" />
+            <Button
+                Grid.Column="1"
+                Margin="10,0,0,0"
+                Command="{Binding SaveCommand}"
+                Content="{Binding SaveButtonText}"
+                Style="{StaticResource PrimaryButton}" />
+        </Grid>
+    </Grid>
+</Window>
