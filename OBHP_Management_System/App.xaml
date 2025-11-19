@@ -17,6 +17,7 @@
                 <ResourceDictionary Source="/Styles/PopularAttractions.xaml" />
                 <ResourceDictionary Source="/Styles/AdminDashCard.xaml" />
                 <ResourceDictionary Source="/Styles/DataGrid.xaml" />
+                <ResourceDictionary Source="/Styles/StatCard.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
             <converters:BooleanToStatusConverter x:Key="BooleanToStatusConverter" />

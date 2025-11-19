@@ -118,7 +118,7 @@
         <!--  End of Visitors List Card  -->
 
         <!--  Row 2: Search Box & Buttons  -->
-        <Grid Grid.Row="2" Margin="0,20,20,0">
+        <Grid Grid.Row="2" Margin="0,20,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -127,36 +127,43 @@
             <!--  Search Box (Left)  -->
             <StackPanel
                 Grid.Column="0"
-                Margin="10,0,0,0"
                 HorizontalAlignment="Left"
                 Orientation="Horizontal">
 
                 <!--  TextBox with Placeholder Overlay  -->
                 <Grid Width="280" Height="35">
-                    <TextBox
-                        x:Name="SearccEventsFor"
-                        Padding="12,0,10,0"
-                        VerticalContentAlignment="Center"
-                        FontSize="14"
-                        Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox.InputBindings>
-                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Border
+                        Background="White"
+                        BorderBrush="{StaticResource PrimaryBrush}"
+                        BorderThickness="2"
+                        CornerRadius="8">
+                        <TextBox
+                            x:Name="SearchTextBox"
+                            Padding="12,0,10,0"
+                            VerticalContentAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Border>
 
                     <!--  Placeholder Text  -->
                     <TextBlock
-                        Margin="12,0,0,0"
+                        Margin="14,0,0,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#999999"
                         IsHitTestVisible="False"
-                        Text="Search svents by name, date, type etc. ...">
+                        Text="Search Events...">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ElementName=SearccEventsFor, Path=Text}" Value="">
+                                    <DataTrigger Binding="{Binding ElementName=SearchTextBox, Path=Text}" Value="">
                                         <Setter Property="Visibility" Value="Visible" />
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -164,7 +171,6 @@
                         </TextBlock.Style>
                     </TextBlock>
                 </Grid>
-
                 <Button
                     Width="120"
                     Height="35"
@@ -183,16 +189,18 @@
                 <Button
                     Width="120"
                     Margin="0,0,10,0"
+                    Command="{Binding AddEventCommand}"
                     Content="Add Event"
                     Style="{StaticResource PrimaryButton}" />
                 <Button
                     Width="120"
                     Margin="0,0,10,0"
+                    Command="{Binding EditEventCommand}"
                     Content="Edit Event"
                     Style="{StaticResource SecondaryButton}" />
                 <Button
                     Width="120"
-                    Margin="0,0,10,0"
+                    Command="{Binding DeleteEventCommand}"
                     Content="Delete Event"
                     Style="{StaticResource DeleteButton}" />
             </StackPanel>

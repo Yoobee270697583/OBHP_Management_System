@@ -57,7 +57,21 @@ namespace OBHP_Management_System.Repositories
             command.Parameters.AddWithValue("@Status", booking.Status);
         }
 
-        // Override GetAllAsync to include visitor and event details
+        // ✅ OVERRIDE DeleteAsync to perform hard delete (Bookings don't have IsActive)
+        public override async Task<bool> DeleteAsync(int id)
+        {
+            using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var query = "DELETE FROM Bookings WHERE Id = @id";
+            using var command = new SqliteCommand(query, connection);
+            command.Parameters.AddWithValue("@id", id);
+
+            var rowsAffected = await command.ExecuteNonQueryAsync();
+            return rowsAffected > 0;
+        }
+
+        // ✅ OVERRIDE GetAllAsync to remove IsActive filter
         public override async Task<List<Booking>> GetAllAsync()
         {
             var bookings = new List<Booking>();
@@ -238,6 +252,26 @@ namespace OBHP_Management_System.Repositories
             }
 
             return null;
+        }
+        // Checks if a visitor already has an active booking for event
+        public async Task<bool> HasActiveBookingAsync(int visitorId, int eventId)
+        {
+            using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var query = @"
+        SELECT COUNT(*) 
+        FROM Bookings 
+        WHERE VisitorId = @visitorId 
+        AND EventId = @eventId 
+        AND Status != 'Cancelled'";
+
+            using var command = new SqliteCommand(query, connection);
+            command.Parameters.AddWithValue("@visitorId", visitorId);
+            command.Parameters.AddWithValue("@eventId", eventId);
+
+            var count = Convert.ToInt32(await command.ExecuteScalarAsync());
+            return count > 0;
         }
     }
 }

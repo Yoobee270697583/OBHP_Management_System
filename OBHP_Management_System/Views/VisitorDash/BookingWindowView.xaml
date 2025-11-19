@@ -1,0 +1,212 @@
+﻿<Window
+    x:Class="OBHP_Management_System.Views.VisitorDash.BookingWindowView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Book Event"
+    Width="600"
+    Height="800"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <!--  ✅ Warning Banner  -->
+            <RowDefinition Height="Auto" />
+            <!--  ✅ Number of Tickets  -->
+            <RowDefinition Height="Auto" />
+            <!--  ✅ Total Price  -->
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <!--  ✅ Buttons  -->
+        </Grid.RowDefinitions>
+
+        <!--  Title  -->
+        <TextBlock
+            Grid.Row="0"
+            FontSize="28"
+            FontWeight="Bold"
+            Foreground="{StaticResource PrimaryBrush}"
+            Text="Book Event" />
+
+        <!--  Event Selection  -->
+        <StackPanel Grid.Row="1" Margin="0,20,0,0">
+            <TextBlock
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="#333"
+                Text="Select Event" />
+            <ComboBox
+                Margin="0,8,0,0"
+                Padding="12"
+                DisplayMemberPath="Title"
+                FontSize="14"
+                IsEnabled="{Binding CanChangeEvent}"
+                ItemsSource="{Binding AvailableEvents}"
+                SelectedItem="{Binding SelectedEvent, Mode=TwoWay}" />
+        </StackPanel>
+
+        <!--  Event Details Card  -->
+        <Border
+            Grid.Row="2"
+            Margin="0,20,0,0"
+            Padding="20"
+            Background="#F8F9FA"
+            BorderBrush="{StaticResource SecondaryBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Visibility="{Binding HasSelectedEvent, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel>
+                <TextBlock
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource PrimaryBrush}"
+                    Text="{Binding SelectedEvent.Title}" />
+                <TextBlock Margin="0,8,0,0" TextWrapping="Wrap">
+                    <Run FontWeight="SemiBold" Text="Description: " />
+                    <Run Text="{Binding SelectedEvent.Description, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="📅 Date: " />
+                    <Run Text="{Binding SelectedEvent.FormattedDate, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="⏱️ Duration: " />
+                    <Run Text="{Binding SelectedEvent.Duration, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="👥 Available Spots: " />
+                    <Run Foreground="{Binding AvailabilityColor}" Text="{Binding SelectedEvent.AvailableSpots, Mode=OneWay}" />
+                    <Run Text=" / " />
+                    <Run Text="{Binding SelectedEvent.MaxCapacity, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Margin="0,8,0,0">
+                    <Run FontWeight="SemiBold" Text="💰 Price per Ticket: $" />
+                    <Run Text="{Binding SelectedEvent.Price, StringFormat='F2', Mode=OneWay}" />
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!--  ✅ Warning Banner - Grid.Row="3"  -->
+        <Border
+            Grid.Row="3"
+            Margin="0,20,0,0"
+            Padding="15"
+            Background="#FFF3CD"
+            BorderBrush="#FFC107"
+            BorderThickness="2"
+            CornerRadius="8"
+            Visibility="{Binding HasExistingBooking, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="#856404"
+                    Text="⚠️" />
+                <TextBlock
+                    Margin="10,0,0,0"
+                    VerticalAlignment="Center"
+                    FontSize="14"
+                    Foreground="#856404"
+                    TextWrapping="Wrap">
+                    <Run FontWeight="SemiBold" Text="You already have a booking for this event." />
+                    <LineBreak />
+                    <Run Text="Please cancel your existing booking before creating a new one." />
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!--  ✅ Number of Tickets - Grid.Row="4"  -->
+        <StackPanel
+            Grid.Row="4"
+            Margin="0,20,0,0"
+            Visibility="{Binding HasSelectedEvent, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <TextBlock
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="#333"
+                Text="Number of Tickets" />
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Grid.Column="0"
+                    Width="40"
+                    Height="40"
+                    Command="{Binding DecreaseTicketsCommand}"
+                    Content="-"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Style="{StaticResource SecondaryButton}" />
+                <TextBox
+                    Grid.Column="1"
+                    Margin="10,0"
+                    Padding="10"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    IsReadOnly="True"
+                    Text="{Binding NumberOfTickets, Mode=OneWay}" />
+                <Button
+                    Grid.Column="2"
+                    Width="40"
+                    Height="40"
+                    Command="{Binding IncreaseTicketsCommand}"
+                    Content="+"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Style="{StaticResource SecondaryButton}" />
+            </Grid>
+        </StackPanel>
+
+        <!--  ✅ Total Price - Grid.Row="5"  -->
+        <Border
+            Grid.Row="5"
+            Margin="0,20,0,0"
+            Padding="15"
+            Background="{StaticResource PrimaryBrush}"
+            CornerRadius="8"
+            Visibility="{Binding HasSelectedEvent, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid>
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Foreground="White"
+                    Text="Total Price:" />
+                <TextBlock
+                    HorizontalAlignment="Right"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="{Binding TotalPrice, StringFormat='$0.00', Mode=OneWay}" />
+            </Grid>
+        </Border>
+
+        <!--  ✅ Buttons - Grid.Row="7"  -->
+        <Grid Grid.Row="7" Margin="0,30,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="0"
+                Margin="0,0,10,0"
+                Command="{Binding CancelCommand}"
+                Content="Cancel"
+                Style="{StaticResource SecondaryButton}" />
+            <Button
+                Grid.Column="1"
+                Margin="10,0,0,0"
+                Command="{Binding ConfirmBookingCommand}"
+                Content="Confirm Booking"
+                IsEnabled="{Binding CanConfirmBooking}"
+                Style="{StaticResource PrimaryButton}" />
+        </Grid>
+    </Grid>
+</Window>

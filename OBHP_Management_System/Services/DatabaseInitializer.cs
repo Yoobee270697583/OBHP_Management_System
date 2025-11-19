@@ -37,7 +37,8 @@ namespace OBHP_Management_System.Services
                     PhoneNum TEXT,
                     PasswordHash TEXT NOT NULL,
                     RegistrationDate TEXT NOT NULL,
-                    IsActive INTEGER NOT NULL DEFAULT 1
+                    IsActive INTEGER NOT NULL DEFAULT 1,
+                    Interests TEXT DEFAULT ''
                 );
 
                 CREATE TABLE IF NOT EXISTS Admins (
@@ -91,6 +92,7 @@ namespace OBHP_Management_System.Services
                     VisitDate TEXT NOT NULL,
                     VisitType TEXT NOT NULL DEFAULT 'General',
                     NumberOfGuests INTEGER NOT NULL DEFAULT 1,
+                    PricePerGuest REAL NOT NULL DEFAULT 15.00,
                     IsCompleted INTEGER NOT NULL DEFAULT 0,
                     FOREIGN KEY (VisitorId) REFERENCES Visitors(Id) ON DELETE CASCADE
                 );
@@ -112,10 +114,43 @@ namespace OBHP_Management_System.Services
             await SeedEventsAsync(connection);
             await SeedAttractionsAsync(connection);
             await SeedVisitsAsync(connection);
+            await SeedBookingsAsync(connection);
 
             System.Diagnostics.Debug.WriteLine("✅ Database initialization complete!");
         }
+        private async Task SeedBookingsAsync(SqliteConnection connection)
+        {
+            using var checkCommand = new SqliteCommand("SELECT COUNT(*) FROM Bookings", connection);
+            var count = Convert.ToInt32(await checkCommand.ExecuteScalarAsync());
 
+            if (count == 0)
+            {
+                System.Diagnostics.Debug.WriteLine("🌱 Seeding Bookings...");
+
+                var insertBookings = @"
+                    INSERT INTO Bookings (VisitorId, EventId, BookingDate, NumberOfTickets, TotalPrice, Status) VALUES
+                    (1, 1, datetime('now', '-5 days'), 2, 50.00, 'Confirmed'),
+                    (1, 3, datetime('now', '-3 days'), 1, 15.00, 'Confirmed'),
+                    (2, 2, datetime('now', '-7 days'), 2, 40.00, 'Confirmed'),
+                    (2, 4, datetime('now', '-2 days'), 3, 36.00, 'Confirmed'),
+                    (3, 5, datetime('now', '-6 days'), 1, 45.00, 'Confirmed'),
+                    (3, 1, datetime('now', '-1 days'), 2, 50.00, 'Pending'),
+                    (4, 6, datetime('now', '-4 days'), 4, 32.00, 'Confirmed'),
+                    (4, 3, datetime('now', '-8 days'), 2, 30.00, 'Confirmed');
+                ";
+
+                using var command = new SqliteCommand(insertBookings, connection);
+                await command.ExecuteNonQueryAsync();
+
+                System.Diagnostics.Debug.WriteLine("   ✅ 8 Bookings seeded");
+
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine($"   ℹ️ Bookings table already has {count} records, skipping seed");
+
+            }
+        }
         private async Task SeedVisitorsAsync(SqliteConnection connection)
         {
             using var checkCommand = new SqliteCommand("SELECT COUNT(*) FROM Visitors", connection);
@@ -126,11 +161,11 @@ namespace OBHP_Management_System.Services
                 System.Diagnostics.Debug.WriteLine("🌱 Seeding Visitors...");
 
                 var insertVisitors = @"
-                    INSERT INTO Visitors (FirstName, LastName, Email, PhoneNum, PasswordHash ,RegistrationDate, IsActive) VALUES
-                    ('John', 'Doe', 'john@example.com', '021-123-4567', 'password123', datetime('now'), 1),
-                    ('Jane', 'Smith', 'jane@example.com', '021-987-6543', 'password123', datetime('now'), 1),
-                    ('Mike', 'Johnson', 'mike@example.com', '021-555-0123', 'password123', datetime('now'), 1),
-                    ('Sarah', 'Williams', 'sarah@example.com', '021-777-8899', 'password123', datetime('now'), 1);
+                    INSERT INTO Visitors (FirstName, LastName, Email, PhoneNum, PasswordHash, RegistrationDate, IsActive, Interests) VALUES
+                    ('John', 'Doe', 'john@example.com', '021-123-4567', 'password123', datetime('now'), 1, 'Kiwi Conservation, Native Bird Watching'),
+                    ('Jane', 'Smith', 'jane@example.com', '021-987-6543', 'password123', datetime('now'), 1, 'Māori Culture & History, Guided Educational Tours'),
+                    ('Mike', 'Johnson', 'mike@example.com', '021-555-0123', 'password123', datetime('now'), 1, 'Nature Photography, Hiking & Trails'),
+                    ('Sarah', 'Williams', 'sarah@example.com', '021-777-8899', 'password123', datetime('now'), 1, 'Family Activities, Conservation Programs');
                 ";
 
                 using var command = new SqliteCommand(insertVisitors, connection);
@@ -234,18 +269,18 @@ namespace OBHP_Management_System.Services
                 System.Diagnostics.Debug.WriteLine("🌱 Seeding Visits...");
 
                 var insertVisits = @"
-            INSERT INTO Visits (VisitorId, VisitDate, VisitType, NumberOfGuests, IsCompleted) VALUES
-            (1, datetime('now', '-30 days'), 'General', 2, 1),
-            (1, datetime('now', '-15 days'), 'General', 1, 1),
-            (2, datetime('now', '-25 days'), 'Educational', 1, 1),
-            (2, datetime('now', '-10 days'), 'General', 3, 1),
-            (3, datetime('now', '-20 days'), 'Group Tour', 5, 1),
-            (3, datetime('now', '-5 days'), 'General', 2, 1),
-            (4, datetime('now', '-18 days'), 'General', 1, 1),
-            (4, datetime('now', '-3 days'), 'Educational', 2, 0),
-            (1, datetime('now', '+2 days'), 'General', 2, 0),
-            (2, datetime('now', '+5 days'), 'Group Tour', 4, 0);
-        ";
+                    INSERT INTO Visits (VisitorId, VisitDate, VisitType, NumberOfGuests, IsCompleted) VALUES
+                    (1, datetime('now', '-30 days'), 'General', 2, 1),
+                    (1, datetime('now', '-15 days'), 'General', 1, 1),
+                    (2, datetime('now', '-25 days'), 'Educational', 1, 1),
+                    (2, datetime('now', '-10 days'), 'General', 3, 1),
+                    (3, datetime('now', '-20 days'), 'Group Tour', 5, 1),
+                    (3, datetime('now', '-5 days'), 'General', 2, 1),
+                    (4, datetime('now', '-18 days'), 'General', 1, 1),
+                    (4, datetime('now', '-3 days'), 'Educational', 2, 0),
+                    (1, datetime('now', '+2 days'), 'General', 2, 0),
+                    (2, datetime('now', '+5 days'), 'Group Tour', 4, 0);
+                ";
 
                 using var command = new SqliteCommand(insertVisits, connection);
                 await command.ExecuteNonQueryAsync();

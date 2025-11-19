@@ -78,6 +78,10 @@
                             Width="100"
                             Binding="{Binding NumberOfGuests}"
                             Header="Guests" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding TotalPrice, StringFormat=C}"
+                            Header="Price" />
                         <DataGridTemplateColumn Width="100" Header="Status">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -95,7 +99,7 @@
         <!--  End of Visitors List Card  -->
 
         <!--  Row 2: Search Box & Buttons  -->
-        <Grid Grid.Row="2" Margin="0,20,20,0">
+        <Grid Grid.Row="2" Margin="0,20,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -104,31 +108,38 @@
             <!--  Search Box (Left)  -->
             <StackPanel
                 Grid.Column="0"
-                Margin="10,0,0,0"
                 HorizontalAlignment="Left"
                 Orientation="Horizontal">
 
                 <!--  TextBox with Placeholder Overlay  -->
                 <Grid Width="280" Height="35">
-                    <TextBox
-                        x:Name="SearchTextBox"
-                        Padding="12,0,10,0"
-                        VerticalContentAlignment="Center"
-                        FontSize="14"
-                        Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox.InputBindings>
-                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Border
+                        Background="White"
+                        BorderBrush="{StaticResource PrimaryBrush}"
+                        BorderThickness="2"
+                        CornerRadius="8">
+                        <TextBox
+                            x:Name="SearchTextBox"
+                            Padding="12,0,10,0"
+                            VerticalContentAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontSize="14"
+                            Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Border>
 
                     <!--  Placeholder Text  -->
                     <TextBlock
-                        Margin="12,0,0,0"
+                        Margin="14,0,0,0"
                         VerticalAlignment="Center"
                         FontSize="14"
                         Foreground="#999999"
                         IsHitTestVisible="False"
-                        Text="Search visits by Visitor Name...">
+                        Text="Search Visits...">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed" />
@@ -157,19 +168,15 @@
                 Grid.Column="1"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal">
-                <Button
+                <!--<Button
                     Width="120"
                     Margin="0,0,10,0"
-                    Content="Add Visit"
-                    Style="{StaticResource PrimaryButton}" />
-                <Button
-                    Width="120"
-                    Margin="0,0,10,0"
+                    Command="{Binding EditVisitCommand}"
                     Content="Edit Visit"
-                    Style="{StaticResource SecondaryButton}" />
+                    Style="{StaticResource SecondaryButton}" />-->
                 <Button
                     Width="120"
-                    Margin="0,0,10,0"
+                    Command="{Binding DeleteVisitCommand}"
                     Content="Delete Visit"
                     Style="{StaticResource DeleteButton}" />
             </StackPanel>

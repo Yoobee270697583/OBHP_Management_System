@@ -8,20 +8,6 @@
     d:DesignWidth="1400"
     mc:Ignorable="d">
 
-
-    <Window.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Colours.xaml" />
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Typography.xaml" />
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/Buttons.xaml" />
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/MiniCard.xaml" />
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/QuickActionCard.xaml" />
-                <ResourceDictionary Source="/OBHP_Management_System;component/Styles/StatCard.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </Window.Resources>
-
     <!--  Page background colour  -->
     <Border Background="{StaticResource BackgroundBrush}">
 
@@ -40,66 +26,83 @@
             </Grid.RowDefinitions>
 
             <!--  ===================== ROW 0: TOP BAR =====================  -->
-            <Grid Grid.Row="0" Background="{StaticResource PrimaryBrush}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+            <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+                <Grid Margin="40,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                <!--  Title  -->
-                <TextBlock
-                    Margin="50,12,0,12"
-                    VerticalAlignment="Center"
-                    FontSize="30"
-                    FontWeight="SemiBold"
-                    Foreground="White"
-                    Text="Admin Dashboard" />
-
-                <!--  Avatar + Name/Role  -->
-                <StackPanel
-                    Grid.Column="1"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock
-                            FontSize="16"
-                            FontWeight="SemiBold"
-                            Foreground="White"
-                            Text="{Binding CurrentAdmin.FullName}" />
-                        <TextBlock
-                            FontSize="14"
-                            Foreground="White"
-                            Text="{Binding CurrentAdmin.JobTitle}" />
+                    <!--  Left: Logo & Title  -->
+                    <StackPanel
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Border
+                            Width="50"
+                            Height="50"
+                            Background="White"
+                            CornerRadius="25">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontFamily="Segoe Fluent Icons"
+                                FontSize="26"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                Text="&#xE80F;" />
+                        </Border>
+                        <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="24"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                Text="Admin Dashboard" />
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="White"
+                                Opacity="0.85"
+                                Text="Onewhero Bay Heritage Park Management" />
+                        </StackPanel>
                     </StackPanel>
-                    <Ellipse
-                        Width="60"
-                        Height="60"
-                        Margin="40,0,50,0">
-                        <Ellipse.Fill>
-                            <ImageBrush ImageSource="{Binding CurrentAdmin.ProfilePicture}" Stretch="UniformToFill">
-                                <ImageBrush.RelativeTransform>
-                                    <TransformGroup>
-                                        <ScaleTransform CenterX="0.5" CenterY="0.5" />
-                                        <SkewTransform CenterX="0.5" CenterY="0.5" />
-                                        <RotateTransform CenterX="0.5" CenterY="0.5" />
-                                        <TranslateTransform />
-                                    </TransformGroup>
-                                </ImageBrush.RelativeTransform>
-                            </ImageBrush>
-                        </Ellipse.Fill>
-                        <!--  Fallback color if no image is set  -->
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CurrentAdmin.ProfilePicture}" Value="{x:Null}">
-                                        <Setter Property="Fill" Value="{StaticResource SecondaryBrush}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
-                </StackPanel>
-            </Grid>
+
+               
+
+                    <!--  Right: User Profile  -->
+                    <StackPanel
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <StackPanel Margin="0,0,15,0" VerticalAlignment="Center">
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="{Binding CurrentAdmin.FullName}" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                FontSize="12"
+                                Foreground="White"
+                                Opacity="0.85"
+                                Text="{Binding CurrentAdmin.JobTitle}" />
+                        </StackPanel>
+                        <Border
+                            Width="50"
+                            Height="50"
+                            Background="White"
+                            CornerRadius="25">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontFamily="Segoe Fluent Icons"
+                                FontSize="28"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                Text="&#xE77B;" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
             <!--  ====== End of Row 0 Top Bar ======  -->
 
 
@@ -113,8 +116,8 @@
                 </Grid.ColumnDefinitions>
 
                 <!--  Sidebar  -->
+                <!--  Sidebar  -->
                 <Border Grid.Column="0" Style="{StaticResource AdminDashCard}">
-
                     <Grid Margin="16,20">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -122,144 +125,260 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <StackPanel Grid.Row="1">
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToDashboardCommand}"
-                                Content="Dashboard"
-                                Tag="Dashboard">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Dashboard">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToVisitorsCommand}"
-                                Content="All Visitors"
-                                Tag="Visitors">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Visitors">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToEventsCommand}"
-                                Content="All Events"
-                                Tag="Events">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Events">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToVisitsCommand}"
-                                Content="Park Visits"
-                                Tag="Visits">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Visits">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToBookingsCommand}"
-                                Content="All Bookings"
-                                Tag="Visits">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Bookings">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToAnalyticsCommand}"
-                                Content="Analytics"
-                                Tag="Analytics">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Analytics">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                            <Button
-                                Margin="0,0,0,10"
-                                Command="{Binding NavigateToMarketingCommand}"
-                                Content="Marketing"
-                                Tag="Marketing">
-                                <Button.Style>
-                                    <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Marketing">
-                                                <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Setter Property="BorderThickness" Value="0" />
-                                                <Setter Property="Foreground" Value="White" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-
+                        <!--  Logo/Title Section  -->
+                        <StackPanel Grid.Row="0" Margin="0,0,0,24">
+                            <TextBlock
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                Text="Navigation"
+                                TextAlignment="Center" />
+                            <Rectangle
+                                Height="2"
+                                Margin="0,8,0,0"
+                                Fill="{StaticResource PrimaryBrush}"
+                                Opacity="0.3" />
                         </StackPanel>
 
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding NavigateToDashboardCommand}"
+                                    Tag="Dashboard">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe Fluent Icons"
+                                            FontSize="18"
+                                            Text="&#xE80F;" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Text="Dashboard" />
+                                    </StackPanel>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Dashboard">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding NavigateToVisitorsCommand}"
+                                    Tag="Visitors">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe Fluent Icons"
+                                            FontSize="18"
+                                            Text="&#xE716;" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Text="All Visitors" />
+                                    </StackPanel>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Visitors">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding NavigateToEventsCommand}"
+                                    Tag="Events">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe Fluent Icons"
+                                            FontSize="18"
+                                            Text="&#xE787;" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Text="All Events" />
+                                    </StackPanel>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Events">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding NavigateToVisitsCommand}"
+                                    Tag="Visits">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe Fluent Icons"
+                                            FontSize="18"
+                                            Text="&#xE707;" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Text="Park Visits" />
+                                    </StackPanel>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Visits">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding NavigateToBookingsCommand}"
+                                    Tag="Bookings">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe Fluent Icons"
+                                            FontSize="18"
+                                            Text="&#xE8F1;" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Text="All Bookings" />
+                                    </StackPanel>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Bookings">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <!--  Divider  -->
+                                <Rectangle
+                                    Height="1"
+                                    Margin="0,12,0,12"
+                                    Fill="{StaticResource PrimaryBrush}"
+                                    Opacity="0.2" />
+
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding NavigateToAnalyticsCommand}"
+                                    Tag="Analytics">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe Fluent Icons"
+                                            FontSize="18"
+                                            Text="&#xE9D9;" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Text="Analytics" />
+                                    </StackPanel>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Analytics">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+
+                                <Button
+                                    Margin="0,0,0,8"
+                                    Command="{Binding NavigateToMarketingCommand}"
+                                    Tag="Marketing">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe Fluent Icons"
+                                            FontSize="18"
+                                            Text="&#xE8A1;" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="14"
+                                            Text="Marketing" />
+                                    </StackPanel>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource SidebarNavButton}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedMenuItem}" Value="Marketing">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!--  Logout Button with Icon  -->
                         <Button
                             Grid.Row="2"
                             Margin="0,24,0,0"
                             BorderBrush="#CC2020"
                             Command="{Binding LogoutCommand}"
-                            Content="Logout"
                             Foreground="#CC2020"
-                            Style="{StaticResource SecondaryButton}" />
+                            Style="{StaticResource SecondaryButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    FontFamily="Segoe Fluent Icons"
+                                    FontSize="16"
+                                    Text="&#xF3B1;" />
+                                <TextBlock VerticalAlignment="Center" Text="Logout" />
+                            </StackPanel>
+                        </Button>
                     </Grid>
                 </Border>
                 <!--  End Of Sidebar  -->

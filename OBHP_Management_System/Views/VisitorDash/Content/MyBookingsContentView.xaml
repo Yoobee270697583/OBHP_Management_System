@@ -15,7 +15,7 @@
         </Grid.RowDefinitions>
 
         <!--  Header  -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+        <StackPanel Margin="0,0,0,20">
             <TextBlock
                 FontSize="32"
                 FontWeight="Bold"
@@ -25,21 +25,36 @@
                 Margin="0,5,0,0"
                 FontSize="14"
                 Foreground="Gray"
-                Text="View and manage your event bookings" />
+                Text="View and manage your event bookings and park visits" />
+        </StackPanel>
+        <StackPanel
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                Width="120"
+                Margin="0,0,10,0"
+                HorizontalAlignment="Right"
+                Command="{Binding BookVisitCommand}"
+                Content="Book Visit"
+                Style="{StaticResource SecondaryButton}" />
+            <Button
+                Width="120"
+                HorizontalAlignment="Right"
+                Command="{Binding BookEventCommand}"
+                Content="Book Event"
+                Style="{StaticResource PrimaryButton}" />
         </StackPanel>
 
         <!--  Bookings List  -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{Binding MyBookings}">
+            <ItemsControl ItemsSource="{Binding AllBookingItems}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border
                             Margin="0,0,0,15"
                             Padding="20"
-                            Background="White"
-                            BorderBrush="{StaticResource SecondaryBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8">
+                            Style="{StaticResource FeaturedEventCard}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
@@ -47,32 +62,34 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
-                                <!--  Event Image - FIXED: Removed duplicate Background  -->
+                                <!--  Type Badge (moved to left)  -->
                                 <Border
                                     Grid.Column="0"
-                                    Width="120"
-                                    Height="120"
+                                    Width="80"
                                     Margin="0,0,20,0"
+                                    Padding="10,8"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource PrimaryBrush}"
                                     CornerRadius="8">
-                                    <Border.Background>
-                                        <ImageBrush ImageSource="{Binding Event.Image}" Stretch="UniformToFill">
-                                            <ImageBrush.Transform>
-                                                <TranslateTransform X="0" Y="0" />
-                                            </ImageBrush.Transform>
-                                        </ImageBrush>
-                                    </Border.Background>
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Event.Image}" Value="">
-                                                    <Setter Property="Background" Value="{StaticResource SecondaryBrush}" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Event.Image}" Value="{x:Null}">
-                                                    <Setter Property="Background" Value="{StaticResource SecondaryBrush}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        FontSize="14"
+                                        FontWeight="Bold"
+                                        Foreground="White"
+                                        TextAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Type}" Value="EventBooking">
+                                                        <Setter Property="Text" Value="EVENT" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Type}" Value="ParkVisit">
+                                                        <Setter Property="Text" Value="VISIT" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </Border>
 
                                 <!--  Booking Details  -->
@@ -81,21 +98,23 @@
                                         FontSize="20"
                                         FontWeight="SemiBold"
                                         Foreground="{StaticResource PrimaryBrush}"
-                                        Text="{Binding Event.Title}" />
+                                        Text="{Binding Title}" />
 
                                     <TextBlock Margin="0,5,0,0">
-                                        <Run Text="📅 Event Date: " />
-                                        <Run FontWeight="SemiBold" Text="{Binding Event.FormattedDate, Mode=OneWay}" />
+                                        <Run Text="📅 Date: " />
+                                        <Run FontWeight="SemiBold" Text="{Binding FormattedDate, Mode=OneWay}" />
                                     </TextBlock>
 
                                     <TextBlock Margin="0,5,0,0">
-                                        <Run Text="🎫 Tickets: " />
-                                        <Run FontWeight="SemiBold" Text="{Binding NumberOfTickets, Mode=OneWay}" />
+                                        <Run Text="🎫 " />
+                                        <Run Text="{Binding QuantityLabel, Mode=OneWay}" />
+                                        <Run Text=": " />
+                                        <Run FontWeight="SemiBold" Text="{Binding Quantity, Mode=OneWay}" />
                                     </TextBlock>
 
                                     <TextBlock Margin="0,5,0,0">
                                         <Run Text="💰 Total: $" />
-                                        <Run FontWeight="SemiBold" Text="{Binding TotalPrice, Mode=OneWay}" />
+                                        <Run FontWeight="SemiBold" Text="{Binding TotalPrice, StringFormat='F2', Mode=OneWay}" />
                                     </TextBlock>
 
                                     <TextBlock Margin="0,5,0,0">
@@ -110,14 +129,12 @@
                                 <!--  Action Buttons  -->
                                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                     <Button
-                                        Margin="0,0,0,10"
+                                        Width="120"
                                         Padding="15,8"
-                                        Content="View Details"
-                                        Style="{StaticResource PrimaryButton}" />
-                                    <Button
-                                        Padding="15,8"
-                                        Content="Cancel Booking"
-                                        Style="{StaticResource SecondaryButton}" />
+                                        Command="{Binding DataContext.CancelBookingItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        Content="Cancel"
+                                        Style="{StaticResource DeleteButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -142,12 +159,12 @@
                 FontSize="20"
                 FontWeight="SemiBold"
                 Foreground="Gray"
-                Text="No bookings yet" />
+                Text="No bookings or visits yet" />
             <TextBlock
                 HorizontalAlignment="Center"
                 FontSize="14"
                 Foreground="Gray"
-                Text="Book an event to see it here!" />
+                Text="Book an event or schedule a visit to see it here!" />
         </StackPanel>
     </Grid>
 </UserControl>
