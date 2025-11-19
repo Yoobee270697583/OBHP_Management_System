@@ -540,18 +540,38 @@ namespace OBHP_Management_System.ViewModels
         }
 
         // -------- EVENT CRUD --------
-        private void AddEvent()
+        private async void AddEvent()
         {
-            MessageBox.Show("Add Event dialog coming soon!", "Info",
-                MessageBoxButton.OK, MessageBoxImage.Information);
+            var eventEditorWindow = new Views.AdminDashViews.EventEditorWindow();
+            eventEditorWindow.Owner = Application.Current.Windows
+                .OfType<AdminShell>()
+                .FirstOrDefault();
+
+            var result = eventEditorWindow.ShowDialog();
+
+            if (result == true)
+            {
+                // Refresh events list
+                await RefreshDataAsync();
+            }
         }
 
-        private void EditEvent()
+        private async void EditEvent()
         {
             if (SelectedEvent == null) return;
 
-            MessageBox.Show($"Edit Event: {SelectedEvent.Title}\nDialog coming soon!",
-                "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            var eventEditorWindow = new Views.AdminDashViews.EventEditorWindow(SelectedEvent);
+            eventEditorWindow.Owner = Application.Current.Windows
+                .OfType<AdminShell>()
+                .FirstOrDefault();
+
+            var result = eventEditorWindow.ShowDialog();
+
+            if (result == true)
+            {
+                // Refresh events list
+                await RefreshDataAsync();
+            }
         }
 
         private async void DeleteEvent()
