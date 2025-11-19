@@ -27,8 +27,8 @@
                     Foreground="{StaticResource PrimaryBrush}"
                     Text="All Events" />
             </Grid>
-            <!--  Search/Filter Section  -->
-            <Grid Grid.Row="1" Margin="40,10">
+            <!--  Search/Filter Section (Not Implemented)  -->
+            <!--<Grid Grid.Row="1" Margin="40,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -51,7 +51,7 @@
                     Command="{Binding FilterEventsCommand}"
                     Content="Filter"
                     Style="{StaticResource SecondaryButton}" />
-            </Grid>
+            </Grid>-->
             <!--  Events List  -->
             <Grid Grid.Row="2" Margin="40,20">
                 <ItemsControl ItemsSource="{Binding AllEvents}">

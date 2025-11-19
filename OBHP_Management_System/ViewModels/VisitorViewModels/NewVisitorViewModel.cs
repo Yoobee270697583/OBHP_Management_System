@@ -2,6 +2,7 @@
 using OBHP_Management_System.Models;
 using OBHP_Management_System.Services;
 using OBHP_Management_System.ViewModels.Base;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 
@@ -23,6 +24,7 @@ namespace OBHP_Management_System.ViewModels
         {
             _databaseService = ServiceLocator.Instance.GetService<DatabaseService>();
             InitializeCommands();
+            InitializeInterests();
         }
 
         public string FirstName
@@ -88,6 +90,8 @@ namespace OBHP_Management_System.ViewModels
                 SetProperty(ref _isLoading, value);
             }
         }
+        // Interests Property
+        public ObservableCollection<InterestOption> AvailableInterests { get; set; } = new();
         // ==================== COMMANDS ====================
         public ICommand CreateVisitorCommand { get; set; } = null!;
         public ICommand BackToMainCommand { get; set; } = null!;
@@ -103,6 +107,27 @@ namespace OBHP_Management_System.ViewModels
                 executeMethod: _ => BackToMain(),
                 CanExecuteMethod: _ => true
             );
+        }
+
+        // Initialize Interests
+        private void InitializeInterests()
+        {
+            var interests = new List<InterestOption>
+            {
+                new() { Name = "Kiwi Conservation", Icon = "🥝" },
+                new() { Name = "Māori Culture & History", Icon = "🌺" },
+                new() { Name = "Native Bird Watching", Icon = "🦜" },
+                new() { Name = "Guided Educational Tours", Icon = "🎓" },
+                new() { Name = "Nature Photography", Icon = "📷" },
+                new() { Name = "Family Activities", Icon = "👨‍👩‍👧‍👦" },
+                new() { Name = "Conservation Programs", Icon = "🌱" },
+                new() { Name = "Hiking & Trails", Icon = "🥾" }
+            };
+
+            foreach (var interest in interests)
+            {
+                AvailableInterests.Add(interest);
+            }
         }
 
         private async Task CreateAccountAsync()
@@ -150,6 +175,12 @@ namespace OBHP_Management_System.ViewModels
 
                 System.Diagnostics.Debug.WriteLine($"📝 Creating new visitor account for: {Email}");
 
+                // Get selected Interests
+                var selectedInterests = AvailableInterests
+                    .Where(i => i.IsSelected)
+                    .Select(i => i.Name)
+                    .ToList();
+
                 // Create new visitor
                 var newVisitor = new Visitor
                 {
@@ -159,13 +190,17 @@ namespace OBHP_Management_System.ViewModels
                     PhoneNum = PhoneNum?.Trim() ?? string.Empty,
                     PasswordHash = Password,
                     RegistrationDate = DateTime.Now,
-                    IsActive = true
+                    IsActive = true,
+                    Interests = string.Join(", ", selectedInterests) // add interests as comma seperated string
                 };
 
                 // Add to database
                 var createdVisitor = await _databaseService.Visitors.AddAsync(newVisitor);
 
                 System.Diagnostics.Debug.WriteLine($"✅ Visitor account created: {createdVisitor.FullName}");
+                var interestsMessage = selectedInterests.Any()
+                    ? $"\n\nInterests: {string.Join(", ", selectedInterests)}"
+                    : "";
 
                 // Show success message
                 MessageBox.Show(
