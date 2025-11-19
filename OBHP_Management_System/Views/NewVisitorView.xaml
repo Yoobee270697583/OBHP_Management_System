@@ -6,8 +6,8 @@
     xmlns:local="clr-namespace:OBHP_Management_System.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Onewhero Bay Heritage Park - Visitor Register"
-    Width="400"
-    Height="800"
+    Width="650"
+    Height="650"
     Background="{StaticResource BackgroundBrush}"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
@@ -20,146 +20,286 @@
         </Grid.RowDefinitions>
 
         <!--  Header  -->
-        <TextBlock
-            Width="400"
-            Height="Auto"
-            Padding="12"
-            HorizontalAlignment="Center"
-            Background="{StaticResource PrimaryBrush}"
-            FontSize="14"
-            FontWeight="SemiBold"
-            Foreground="White"
-            Text="Visitor Register"
-            TextAlignment="Left" />
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <Grid Margin="20,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-        <!--  Center Content  -->
-        <StackPanel
-            Grid.Row="1"
-            Width="250"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center">
+                <Image
+                    Grid.Column="0"
+                    Width="40"
+                    Height="40"
+                    Margin="0,0,12,0"
+                    Source="pack://application:,,,/Images/OBHP_White.png" />
 
-            <!--  Logo  -->
-            <Image
-                Width="150"
-                Height="150"
-                Margin="0,0,0,20"
-                Source="pack://application:,,,/Images/OBHP_LOGO.png" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="White"
+                        Text="Visitor Registration" />
+                    <TextBlock
+                        FontSize="11"
+                        Foreground="White"
+                        Opacity="0.9"
+                        Text="Join our conservation community" />
+                </StackPanel>
+            </Grid>
+        </Border>
 
-            <TextBlock
-                Margin="0,0,0,20"
-                HorizontalAlignment="Center"
-                Foreground="#1B4D3E"
-                Style="{StaticResource H3}"
-                Text="New Visitor" />
-            <!--  ✅ Error Message Display  -->
-            <TextBlock
-                Margin="0,0,0,10"
-                HorizontalAlignment="Center"
-                FontSize="12"
-                Foreground="Red"
-                Text="{Binding ErrorMessage}"
-                TextAlignment="Center"
-                TextWrapping="Wrap"
-                Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}" />
+        <!--  Center Content with ScrollViewer  -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="30,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-            <!--  First Name Field  -->
-            <Label Content="First Name" Style="{StaticResource InputLabel}" />
-            <Border Background="#F0F0F0" CornerRadius="8">
-                <TextBox
-                    Padding="5,5,0,5"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Foreground="#6B6B6B"
-                    Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" />
-            </Border>
+                <!--  ============ ERROR MESSAGE (FULL WIDTH) ============  -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="0,0,0,15"
+                    Padding="12,8"
+                    Background="#FEE2E2"
+                    BorderBrush="#EF4444"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            FontSize="14"
+                            Text="⚠️" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="#991B1B"
+                            Text="{Binding ErrorMessage}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
 
-            <!--  First Name Field  -->
-            <Label Content="Last Name" Style="{StaticResource InputLabel}" />
-            <Border Background="#F0F0F0" CornerRadius="8">
-                <TextBox
-                    Padding="5,5,0,5"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Foreground="#6B6B6B"
-                    Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" />
-            </Border>
+                <!--  ============ LEFT COLUMN ============  -->
+                <StackPanel Grid.Row="1" Grid.Column="0">
 
-            <!--  Email Field  -->
-            <Label Content="Email" Style="{StaticResource InputLabel}" />
-            <Border Background="#F0F0F0" CornerRadius="8">
-                <TextBox
-                    Padding="5,5,0,5"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Foreground="#6B6B6B"
-                    Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
-            </Border>
+                    <!--  First Name  -->
+                    <Label Content="First Name *" Style="{StaticResource InputLabel}" />
+                    <Border
+                        Margin="0,0,0,12"
+                        Background="#F0F0F0"
+                        CornerRadius="8">
+                        <TextBox
+                            Padding="10,8"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#333"
+                            Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" />
+                    </Border>
 
-            <!--  Email Field  -->
-            <Label Content="Phone Number" Style="{StaticResource InputLabel}" />
-            <Border Background="#F0F0F0" CornerRadius="8">
-                <TextBox
-                    Padding="5,5,0,5"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Foreground="#6B6B6B"
-                    Text="{Binding PhoneNum, UpdateSourceTrigger=PropertyChanged}" />
-            </Border>
+                    <!--  Last Name  -->
+                    <Label Content="Last Name *" Style="{StaticResource InputLabel}" />
+                    <Border
+                        Margin="0,0,0,12"
+                        Background="#F0F0F0"
+                        CornerRadius="8">
+                        <TextBox
+                            Padding="10,8"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#333"
+                            Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" />
+                    </Border>
 
-            <!--  Password Input  -->
-            <Label Content="Password" Style="{StaticResource InputLabel}" />
+                    <!--  Email  -->
+                    <Label Content="Email Address *" Style="{StaticResource InputLabel}" />
+                    <Border
+                        Margin="0,0,0,12"
+                        Background="#F0F0F0"
+                        CornerRadius="8">
+                        <TextBox
+                            Padding="10,8"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#333"
+                            Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
+                    </Border>
+                </StackPanel>
 
-            <Border Background="#F0F0F0" CornerRadius="8">
-                <PasswordBox
-                    x:Name="PasswordInput"
-                    Padding="5,5,0,5"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Foreground="#333"
-                    PasswordChanged="PasswordBox_PasswordChanged" />
-            </Border>
+                <!--  ============ RIGHT COLUMN ============  -->
+                <StackPanel Grid.Row="1" Grid.Column="2">
 
-            <!--  Confirm Password Input  -->
-            <Label Content="Confirm Password" Style="{StaticResource InputLabel}" />
+                    <!--  Phone Number  -->
+                    <Label Content="Phone Number" Style="{StaticResource InputLabel}" />
+                    <Border
+                        Margin="0,0,0,12"
+                        Background="#F0F0F0"
+                        CornerRadius="8">
+                        <TextBox
+                            Padding="10,8"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#333"
+                            Text="{Binding PhoneNum, UpdateSourceTrigger=PropertyChanged}" />
+                    </Border>
 
-            <Border Background="#F0F0F0" CornerRadius="8">
-                <PasswordBox
-                    x:Name="ConfirmPasswordInput"
-                    Padding="5,5,0,5"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Foreground="#333"
-                    PasswordChanged="ConfirmPasswordBox_PasswordChanged" />
-            </Border>
+                    <!--  Password  -->
+                    <Label Content="Password *" Style="{StaticResource InputLabel}" />
+                    <Border
+                        Margin="0,0,0,12"
+                        Background="#F0F0F0"
+                        CornerRadius="8">
+                        <PasswordBox
+                            x:Name="PasswordInput"
+                            Padding="10,8"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#333"
+                            PasswordChanged="PasswordBox_PasswordChanged" />
+                    </Border>
 
-            <!--  Buttons  -->
-            <Button
-                Margin="0,10,0,10"
-                Command="{Binding CreateVisitorCommand}"
-                Content="Create Visitor Account"
-                Foreground="White"
-                Style="{StaticResource PrimaryButton}" />
-            <Button
-                Command="{Binding BackToMainCommand}"
-                Content="Back"
-                Style="{StaticResource SecondaryButton}" />
-        </StackPanel>
+                    <!--  Confirm Password  -->
+                    <Label Content="Confirm Password *" Style="{StaticResource InputLabel}" />
+                    <Border
+                        Margin="0,0,0,12"
+                        Background="#F0F0F0"
+                        CornerRadius="8">
+                        <PasswordBox
+                            x:Name="ConfirmPasswordInput"
+                            Padding="10,8"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#333"
+                            PasswordChanged="ConfirmPasswordBox_PasswordChanged" />
+                    </Border>
+                </StackPanel>
+
+                <!--  ============ INTERESTS SECTION (FULL WIDTH) ============  -->
+                <Border
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="0,10,0,20"
+                    Padding="20"
+                    Background="White"
+                    CornerRadius="12">
+                    <Border.Effect>
+                        <DropShadowEffect
+                            BlurRadius="15"
+                            Direction="270"
+                            Opacity="0.08"
+                            ShadowDepth="2" />
+                    </Border.Effect>
+                    <StackPanel>
+                        <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,8,0"
+                                FontSize="18"
+                                Text="🌿" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                Text="What interests you?" />
+                            <TextBlock
+                                Margin="6,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="#9CA3AF"
+                                Text="(Optional)" />
+                        </StackPanel>
+
+                        <TextBlock
+                            Margin="0,0,0,12"
+                            FontSize="11"
+                            Foreground="#6B7280"
+                            Text="Select topics to receive personalized event recommendations"
+                            TextWrapping="Wrap" />
+
+                        <!--  Interest Grid Layout  -->
+                        <ItemsControl ItemsSource="{Binding AvailableInterests}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Margin="0,0,12,8" IsChecked="{Binding IsSelected}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock
+                                                Margin="0,0,6,0"
+                                                FontSize="13"
+                                                Text="{Binding Icon}" />
+                                            <TextBlock
+                                                FontSize="12"
+                                                Foreground="#374151"
+                                                Text="{Binding Name}" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!--  ============ BUTTONS (FULL WIDTH) ============  -->
+                <Grid
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="15" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button
+                        Grid.Column="0"
+                        Command="{Binding CreateVisitorCommand}"
+                        Content="Create Account"
+                        Foreground="White"
+                        Style="{StaticResource PrimaryButton}" />
+
+                    <Button
+                        Grid.Column="2"
+                        MinWidth="100"
+                        Command="{Binding BackToMainCommand}"
+                        Content="Cancel"
+                        Style="{StaticResource SecondaryButton}" />
+                </Grid>
+            </Grid>
+        </ScrollViewer>
 
         <!--  Footer  -->
-        <StackPanel
+        <Border
             Grid.Row="2"
-            Margin="0,10"
-            HorizontalAlignment="Center"
-            Orientation="Horizontal">
-            <TextBlock
-                Margin="0,0,5,0"
-                FontSize="12"
-                Text="🕓" />
-            <TextBlock
-                FontSize="12"
-                Foreground="#777"
-                Text="Open 8am–8pm" />
-        </StackPanel>
+            Background="#F9FAFB"
+            BorderBrush="#E5E7EB"
+            BorderThickness="0,1,0,0">
+            <StackPanel
+                Margin="0,12"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,5,0"
+                    FontSize="12"
+                    Text="🕓" />
+                <TextBlock
+                    FontSize="12"
+                    Foreground="#6B7280"
+                    Text="Open 8am–8pm Daily" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

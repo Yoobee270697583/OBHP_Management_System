@@ -26,66 +26,83 @@
             </Grid.RowDefinitions>
 
             <!--  ===================== ROW 0: TOP BAR =====================  -->
-            <Grid Grid.Row="0" Background="{StaticResource PrimaryBrush}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+            <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+                <Grid Margin="40,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                <!--  Title  -->
-                <TextBlock
-                    Margin="50,12,0,12"
-                    VerticalAlignment="Center"
-                    FontSize="30"
-                    FontWeight="SemiBold"
-                    Foreground="White"
-                    Text="Admin Dashboard" />
-
-                <!--  Avatar + Name/Role  -->
-                <StackPanel
-                    Grid.Column="1"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock
-                            FontSize="16"
-                            FontWeight="SemiBold"
-                            Foreground="White"
-                            Text="{Binding CurrentAdmin.FullName}" />
-                        <TextBlock
-                            FontSize="14"
-                            Foreground="White"
-                            Text="{Binding CurrentAdmin.JobTitle}" />
+                    <!--  Left: Logo & Title  -->
+                    <StackPanel
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Border
+                            Width="50"
+                            Height="50"
+                            Background="White"
+                            CornerRadius="25">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontFamily="Segoe Fluent Icons"
+                                FontSize="26"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                Text="&#xE80F;" />
+                        </Border>
+                        <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="24"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                Text="Admin Dashboard" />
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="White"
+                                Opacity="0.85"
+                                Text="Onewhero Bay Heritage Park Management" />
+                        </StackPanel>
                     </StackPanel>
-                    <Ellipse
-                        Width="60"
-                        Height="60"
-                        Margin="40,0,50,0">
-                        <Ellipse.Fill>
-                            <ImageBrush ImageSource="{Binding CurrentAdmin.ProfilePicture}" Stretch="UniformToFill">
-                                <ImageBrush.RelativeTransform>
-                                    <TransformGroup>
-                                        <ScaleTransform CenterX="0.5" CenterY="0.5" />
-                                        <SkewTransform CenterX="0.5" CenterY="0.5" />
-                                        <RotateTransform CenterX="0.5" CenterY="0.5" />
-                                        <TranslateTransform />
-                                    </TransformGroup>
-                                </ImageBrush.RelativeTransform>
-                            </ImageBrush>
-                        </Ellipse.Fill>
-                        <!--  Fallback color if no image is set  -->
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CurrentAdmin.ProfilePicture}" Value="{x:Null}">
-                                        <Setter Property="Fill" Value="{StaticResource SecondaryBrush}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
-                </StackPanel>
-            </Grid>
+
+               
+
+                    <!--  Right: User Profile  -->
+                    <StackPanel
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <StackPanel Margin="0,0,15,0" VerticalAlignment="Center">
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="{Binding CurrentAdmin.FullName}" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                FontSize="12"
+                                Foreground="White"
+                                Opacity="0.85"
+                                Text="{Binding CurrentAdmin.JobTitle}" />
+                        </StackPanel>
+                        <Border
+                            Width="50"
+                            Height="50"
+                            Background="White"
+                            CornerRadius="25">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontFamily="Segoe Fluent Icons"
+                                FontSize="28"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                Text="&#xE77B;" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
             <!--  ====== End of Row 0 Top Bar ======  -->
 
 

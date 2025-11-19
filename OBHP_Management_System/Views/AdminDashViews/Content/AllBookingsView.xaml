@@ -162,8 +162,8 @@
                     Style="{StaticResource PrimaryButton}" />
             </StackPanel>
 
-            <!--  Action Buttons (Right)  -->
-            <StackPanel
+            <!--  Action Buttons (Right) Not connected  -->
+            <!--<StackPanel
                 Grid.Column="1"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal">
@@ -174,7 +174,7 @@
                     Content="Edit Booking"
                     Style="{StaticResource SecondaryButton}" />
 
-            </StackPanel>
+            </StackPanel>-->
         </Grid>
 
     </Grid>

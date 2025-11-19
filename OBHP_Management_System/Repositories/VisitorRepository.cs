@@ -18,15 +18,15 @@ namespace OBHP_Management_System.Repositories
 
         // SQL used to insert a new Visitor into the database, then return its Id
         protected override string InsertQuery => @"
-            INSERT INTO Visitors (FirstName, LastName, Email, PhoneNum, PasswordHash ,RegistrationDate, IsActive) 
-            VALUES (@FirstName, @LastName, @Email, @PhoneNum, @PasswordHash ,@RegistrationDate, @IsActive);
+            INSERT INTO Visitors (FirstName, LastName, Email, PhoneNum, PasswordHash, RegistrationDate, IsActive, Interests) 
+            VALUES (@FirstName, @LastName, @Email, @PhoneNum, @PasswordHash, @RegistrationDate, @IsActive, @Interests);
             SELECT last_insert_rowid();";
 
         // SQL used to update an existing Visitor
         protected override string UpdateQuery => @"
             UPDATE Visitors 
             SET FirstName = @FirstName, LastName = @LastName, Email = @Email, 
-                PhoneNum = @PhoneNum, PasswordHash = @PasswordHash, IsActive = @IsActive 
+                PhoneNum = @PhoneNum, PasswordHash = @PasswordHash, IsActive = @IsActive, Interests = @Interests 
             WHERE Id = @Id";
 
         // Maps a SQLite row into a Visitor model
@@ -48,7 +48,11 @@ namespace OBHP_Management_System.Repositories
                     : reader.GetString("PasswordHash"),
                 RegistrationDate = DateTime.Parse(reader.GetString("RegistrationDate")),
                 // SQLite stores bools as 0/1
-                IsActive = reader.GetInt32("IsActive") == 1
+                IsActive = reader.GetInt32("IsActive") == 1,
+                // Interests can be null or empty
+                Interests = reader.IsDBNull("Interests")
+                    ? string.Empty
+                    : reader.GetString("Interests")
             };
         }
 
@@ -63,6 +67,7 @@ namespace OBHP_Management_System.Repositories
             command.Parameters.AddWithValue("@PasswordHash", visitor.PasswordHash);
             command.Parameters.AddWithValue("@RegistrationDate", visitor.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
             command.Parameters.AddWithValue("@IsActive", visitor.IsActive ? 1 : 0);
+            command.Parameters.AddWithValue("@Interests", visitor.Interests ?? string.Empty);
         }
 
         // Validates a visitor login by checking email + password + IsActive flag

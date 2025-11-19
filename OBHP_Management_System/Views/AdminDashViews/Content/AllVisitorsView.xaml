@@ -96,6 +96,10 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
+                        <DataGridTextColumn
+                            Width="Auto"
+                            Binding="{Binding Interests}"
+                            Header="Interests" />
                     </DataGrid.Columns>
                 </DataGrid>
 

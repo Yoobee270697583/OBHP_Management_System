@@ -10,6 +10,7 @@
         public string PasswordHash { get; set; } = string.Empty;
         public DateTime RegistrationDate { get; set; }
         public bool IsActive { get; set; }
+        public string Interests { get; set; } = string.Empty; // Comma Seperated list of interests
         public string FullName => $"{FirstName} {LastName}";
         public Visitor()
         {

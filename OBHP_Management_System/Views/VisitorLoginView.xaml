@@ -28,8 +28,8 @@
             FontSize="14"
             FontWeight="SemiBold"
             Foreground="White"
-            Text="Visitor Login"
-            TextAlignment="Left" />
+            Text="Visitor Portal Access"
+            TextAlignment="Center" />
 
         <!--  Center Content  -->
         <StackPanel

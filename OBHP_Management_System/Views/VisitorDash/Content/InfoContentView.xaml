@@ -37,7 +37,7 @@
 
                 <UniformGrid Grid.Row="1" Columns="3">
                     <Border Margin="5" Style="{StaticResource QuickActionCard}">
-                        <StackPanel>
+                        <StackPanel VerticalAlignment="Center">
                             <TextBlock
                                 Margin="0,0,0,10"
                                 HorizontalAlignment="Center"
@@ -61,7 +61,7 @@
                     </Border>
 
                     <Border Margin="5" Style="{StaticResource QuickActionCard}">
-                        <StackPanel>
+                        <StackPanel VerticalAlignment="Center">
                             <TextBlock
                                 Margin="0,0,0,10"
                                 HorizontalAlignment="Center"
@@ -89,7 +89,7 @@
                     </Border>
 
                     <Border Margin="5" Style="{StaticResource QuickActionCard}">
-                        <StackPanel>
+                        <StackPanel VerticalAlignment="Center">
                             <TextBlock
                                 Margin="0,0,0,10"
                                 HorizontalAlignment="Center"

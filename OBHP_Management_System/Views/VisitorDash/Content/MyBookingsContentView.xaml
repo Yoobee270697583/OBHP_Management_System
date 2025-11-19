@@ -54,10 +54,7 @@
                         <Border
                             Margin="0,0,0,15"
                             Padding="20"
-                            Background="White"
-                            BorderBrush="Transparent"
-                            BorderThickness="1"
-                            CornerRadius="8">
+                            Style="{StaticResource FeaturedEventCard}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
@@ -137,7 +134,7 @@
                                         Command="{Binding DataContext.CancelBookingItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding}"
                                         Content="Cancel"
-                                        Style="{StaticResource SecondaryButton}" />
+                                        Style="{StaticResource DeleteButton}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
