@@ -14,6 +14,23 @@
 
 ---
 
+## 🔒 Credentials
+
+**Admin Credentials**:
+
+- Username: admin
+- Password: admin123
+
+**Visitor Credentials**:
+
+- Email: john@example.com
+- Password: password123
+
+- Email: jane@example.com
+- Password: password123
+
+---
+
 ## 🔧 Troubleshooting
 
 ### Database Issues
