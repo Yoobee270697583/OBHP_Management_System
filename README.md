@@ -1,6 +1,3 @@
-
----
-
 ## 🛠️ Technologies Used
 
 - **Framework**: .NET 8.0
