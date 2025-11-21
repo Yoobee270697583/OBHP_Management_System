@@ -20,7 +20,8 @@
 
 **Problem**: Database not found or connection errors
 
-**Solution**: 
+**Solution**:
+
 - The database is auto-created on first run in the `Data` folder
 - Location: `bin/Debug/net8.0-windows/Data/OBHP.db`
 - Delete the `OBHP.db` file to reset and re-seed the database
@@ -30,6 +31,7 @@
 **Problem**: Cannot log in with provided credentials
 
 **Solution**:
+
 1. Ensure the database has been initialized (check for `OBHP.db` in Data folder)
 2. Try deleting the database file and restarting the application
 3. Check the Output window in Visual Studio for error messages
@@ -39,6 +41,7 @@
 **Problem**: Build fails with missing references
 
 **Solution**:
+
 1. Clean the solution: **Build → Clean Solution**
 2. Restore NuGet packages: Right-click solution → **Restore NuGet Packages**
 3. Rebuild: **Build → Rebuild Solution**
@@ -48,6 +51,7 @@
 **Problem**: Application crashes on startup
 
 **Solution**:
+
 1. Check the Output window for exceptions
 2. Ensure .NET 8.0 SDK is installed
 3. Try running as Administrator
@@ -60,6 +64,7 @@
 ### Database Seeding
 
 The application automatically creates and seeds the database on first run with:
+
 - 2 admin accounts
 - 4 visitor accounts
 - 6 events
@@ -87,6 +92,7 @@ All sample data is for demonstration purposes.
 ## 📧 Support
 
 For issues or questions related to this project, please contact:
+
 - **Repository**: https://github.com/Yoobee270697583/OBHP_Management_System
 - **Email**: Refer to project documentation
 

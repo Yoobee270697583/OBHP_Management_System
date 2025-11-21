@@ -485,19 +485,5 @@ namespace OBHP_Management_System.ViewModels
                 .FirstOrDefault(w => w.DataContext == this)
                 ?.Close();
         }
-
-        // ==================== VALIDATION ====================
-        private bool CanBookEvent(object? parameter)
-        {
-            if (parameter is Event evt)
-            {
-                return !IsLoading &&
-                       CurrentVisitor != null &&
-                       evt.IsActive &&
-                       !evt.IsFull &&
-                       evt.EventDate > DateTime.Now;
-            }
-            return false;
-        }
     }
 }
