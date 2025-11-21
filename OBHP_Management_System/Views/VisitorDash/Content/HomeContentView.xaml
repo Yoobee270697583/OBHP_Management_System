@@ -62,7 +62,7 @@
                                     Text="&#xF67B;" />
 
                                 <StackPanel Grid.Row="1">
-                                    <TextBlock Style="{StaticResource QuickActionCardTitle}" Text="Register for Visit" />
+                                    <TextBlock Style="{StaticResource QuickActionCardTitle}" Text="Book a visit" />
                                     <TextBlock
                                         Margin="0,6,0,0"
                                         Style="{StaticResource QuickActionCardText}"
@@ -71,8 +71,8 @@
                                 </StackPanel>
                                 <Button
                                     Grid.Row="2"
-                                    Command="{Binding RegisterForVisitCommand}"
-                                    Content="Register Now"
+                                    Command="{Binding BookVisitCommand}"
+                                    Content="Book Visit Now"
                                     Style="{StaticResource QuickActionButton}" />
                             </Grid>
                         </Border>
@@ -103,7 +103,7 @@
                                 </StackPanel>
                                 <Button
                                     Grid.Row="2"
-                                    Command="{Binding ViewEventsCommand}"
+                                    Command="{Binding EventsCommand}"
                                     Content="View Events"
                                     Style="{StaticResource QuickActionButton}" />
                             </Grid>
@@ -135,7 +135,7 @@
                                 </StackPanel>
                                 <Button
                                     Grid.Row="2"
-                                    Command="{Binding ViewParkInfoCommand}"
+                                    Command="{Binding InfoCommand}"
                                     Content="Learn More"
                                     Style="{StaticResource QuickActionButton}" />
                             </Grid>
