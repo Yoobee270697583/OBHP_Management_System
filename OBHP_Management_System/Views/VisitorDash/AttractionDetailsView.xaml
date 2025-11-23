@@ -1,0 +1,153 @@
+﻿<Window
+    x:Class="OBHP_Management_System.Views.VisitorDash.AttractionDetailsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="{Binding AttractionName}"
+    Width="900"
+    Height="700"
+    Background="White"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  HEADER  -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock
+                FontSize="32"
+                FontWeight="Bold"
+                Foreground="#2C3E50"
+                Text="{Binding AttractionName, Mode=OneWay}"
+                TextWrapping="Wrap" />
+
+            <TextBlock
+                Margin="0,8,0,0"
+                FontSize="16"
+                FontWeight="Medium"
+                Foreground="#7F8C8D"
+                Text="{Binding ShortDescription, Mode=OneWay}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!--  CONTENT SCROLLVIEWER  -->
+        <ScrollViewer
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!--  OPENING HOURS  -->
+                <Border
+                    Margin="0,0,0,20"
+                    Padding="20"
+                    Background="#E8F5E9"
+                    BorderBrush="#4CAF50"
+                    BorderThickness="2"
+                    CornerRadius="8">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,15,0"
+                            VerticalAlignment="Center"
+                            FontSize="24"
+                            Text="🕒" />
+                        <StackPanel>
+                            <TextBlock
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Foreground="#2C3E50"
+                                Text="Opening Hours" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                FontSize="16"
+                                Foreground="#333"
+                                Text="{Binding OpeningHours, Mode=OneWay}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!--  DETAILED DESCRIPTION  -->
+                <Border
+                    Margin="0,0,0,20"
+                    Padding="20"
+                    Background="#F8F9FA"
+                    BorderBrush="#DDD"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,12"
+                            FontSize="20"
+                            FontWeight="SemiBold"
+                            Foreground="#2C3E50"
+                            Text="About This Attraction" />
+                        <TextBlock
+                            FontSize="14"
+                            Foreground="#333"
+                            LineHeight="24"
+                            Text="{Binding LongDescription, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  HIGHLIGHTS  -->
+                <Border
+                    Padding="20"
+                    Background="#FFF9E6"
+                    BorderBrush="#FFC107"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    Visibility="{Binding HasHighlights, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,12"
+                            FontSize="20"
+                            FontWeight="SemiBold"
+                            Foreground="#2C3E50"
+                            Text="✨ Highlights" />
+
+                        <ItemsControl ItemsSource="{Binding Highlights}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,4" Orientation="Horizontal">
+                                        <TextBlock
+                                            Margin="0,0,10,0"
+                                            FontSize="16"
+                                            FontWeight="Bold"
+                                            Foreground="#FFC107"
+                                            Text="•" />
+                                        <TextBlock
+                                            FontSize="14"
+                                            Foreground="#333"
+                                            Text="{Binding}"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!--  CLOSE BUTTON  -->
+        <Button
+            Grid.Row="2"
+            Margin="0,20,0,0"
+            Padding="40,12"
+            HorizontalAlignment="Center"
+            Command="{Binding CloseCommand}"
+            Content="Close"
+            Width="120"
+            FontSize="16"
+            Style="{StaticResource SecondaryButton}" />
+    </Grid>
+</Window>
