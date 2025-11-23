@@ -20,98 +20,6 @@
                     Text="Park Information" />
             </Grid>
 
-            <!--  Quick Info Cards  -->
-            <Grid Margin="40,20">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <TextBlock
-                    Grid.Row="0"
-                    Margin="0,0,0,15"
-                    FontSize="24"
-                    FontWeight="Medium"
-                    Foreground="{StaticResource PrimaryBrush}"
-                    Text="Essential Information" />
-
-                <UniformGrid Grid.Row="1" Columns="3">
-                    <Border Margin="5" Style="{StaticResource QuickActionCard}">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock
-                                Margin="0,0,0,10"
-                                HorizontalAlignment="Center"
-                                FontSize="30"
-                                Text="🕒" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardTitle}"
-                                Text="Opening Hours" />
-                            <TextBlock
-                                Margin="0,5"
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardText}"
-                                Text="8:00 AM - 6:00 PM" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                FontStyle="Italic"
-                                Style="{StaticResource QuickActionCardText}"
-                                Text="Daily" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Margin="5" Style="{StaticResource QuickActionCard}">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock
-                                Margin="0,0,0,10"
-                                HorizontalAlignment="Center"
-                                FontSize="30"
-                                Text="🎫" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardTitle}"
-                                Text="Admission" />
-                            <TextBlock
-                                Margin="0,5"
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardText}"
-                                Text="Adults: $15" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardText}"
-                                Text="Children (5-12): $8" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                FontWeight="Bold"
-                                Style="{StaticResource QuickActionCardText}"
-                                Text="Under 5: Free" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Margin="5" Style="{StaticResource QuickActionCard}">
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock
-                                Margin="0,0,0,10"
-                                HorizontalAlignment="Center"
-                                FontSize="30"
-                                Text="📍" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardTitle}"
-                                Text="Location" />
-                            <TextBlock
-                                Margin="0,5"
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardText}"
-                                Text="123 Heritage Way" />
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                Style="{StaticResource QuickActionCardText}"
-                                Text="Onewhero, Auckland" />
-                        </StackPanel>
-                    </Border>
-                </UniformGrid>
-            </Grid>
 
             <!--  About Section  -->
             <Grid Margin="40,20">
@@ -208,6 +116,98 @@
                             Text="✓" />
                         <TextBlock Text="Restroom Facilities" />
                     </StackPanel>
+                </UniformGrid>
+            </Grid>
+            <!--  Quick Info Cards  -->
+            <Grid Margin="40,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Margin="0,0,0,15"
+                    FontSize="24"
+                    FontWeight="Medium"
+                    Foreground="{StaticResource PrimaryBrush}"
+                    Text="Essential Information" />
+
+                <UniformGrid Grid.Row="1" Columns="3">
+                    <Border Margin="5" Style="{StaticResource QuickActionCard}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Margin="0,0,0,10"
+                                HorizontalAlignment="Center"
+                                FontSize="30"
+                                Text="🕒" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardTitle}"
+                                Text="Opening Hours" />
+                            <TextBlock
+                                Margin="0,5"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardText}"
+                                Text="8:00 AM - 6:00 PM" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontStyle="Italic"
+                                Style="{StaticResource QuickActionCardText}"
+                                Text="Daily" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="5" Style="{StaticResource QuickActionCard}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Margin="0,0,0,10"
+                                HorizontalAlignment="Center"
+                                FontSize="30"
+                                Text="🎫" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardTitle}"
+                                Text="Admission" />
+                            <TextBlock
+                                Margin="0,5"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardText}"
+                                Text="Adults: $15" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardText}"
+                                Text="Children (5-12): $8" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontWeight="Bold"
+                                Style="{StaticResource QuickActionCardText}"
+                                Text="Under 5: Free" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="5" Style="{StaticResource QuickActionCard}">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Margin="0,0,0,10"
+                                HorizontalAlignment="Center"
+                                FontSize="30"
+                                Text="📍" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardTitle}"
+                                Text="Location" />
+                            <TextBlock
+                                Margin="0,5"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardText}"
+                                Text="123 Heritage Way" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource QuickActionCardText}"
+                                Text="Onewhero, Auckland" />
+                        </StackPanel>
+                    </Border>
                 </UniformGrid>
             </Grid>
 

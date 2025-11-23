@@ -115,6 +115,7 @@
                                     </StackPanel>
 
                                     <!--  Book Button  -->
+                                    <StackPanel Grid.Column="2">
                                     <Button
                                         Grid.Column="2"
                                         Width="120"
@@ -123,8 +124,20 @@
                                         Command="{Binding DataContext.BookEventCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding}"
                                         Content="Book Now"
+                                        Style="{StaticResource PrimaryButton}" />
+
+                                    <Button
+                                        Grid.Column="2"
+                                        Width="120"
+                                        Margin="10"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding DataContext.ViewEventDetailsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        Content="View Details"
                                         Style="{StaticResource SecondaryButton}" />
+                                    </StackPanel>
                                 </Grid>
+                                    
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
