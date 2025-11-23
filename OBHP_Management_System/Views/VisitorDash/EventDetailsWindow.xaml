@@ -1,0 +1,268 @@
+﻿<Window
+    x:Class="OBHP_Management_System.Views.VisitorDash.EventDetailsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Event Details"
+    Width="900"
+    Height="700"
+    Background="White"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  HEADER  -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock
+                    FontSize="28"
+                    FontWeight="Bold"
+                    Foreground="#2C3E50"
+                    Text="{Binding EventTitle, Mode=OneWay}"
+                    TextWrapping="Wrap" />
+
+                <TextBlock
+                    Margin="0,5,0,0"
+                    FontSize="14"
+                    FontWeight="Medium"
+                    Foreground="#2C3E50"
+                    Text="{Binding FormattedDate, Mode=OneWay}" />
+            </StackPanel>
+
+            <!--  Availability Badge  -->
+            <Border
+                Grid.Column="1"
+                Padding="12,6"
+                VerticalAlignment="Top"
+                CornerRadius="12">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="#27AE60" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsFull}" Value="True">
+                                <Setter Property="Background" Value="#E74C3C" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Foreground="White">
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{}{0} / {1} spots">
+                            <Binding Mode="OneWay" Path="AvailableSpots" />
+                            <Binding Mode="OneWay" Path="MaxCapacity" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+            </Border>
+        </Grid>
+
+        <!--  CONTENT SCROLLVIEWER  -->
+        <ScrollViewer
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!--  EVENT IMAGE  -->
+                <Border
+                    Height="300"
+                    Margin="0,0,0,20"
+                    Background="#F8F9FA"
+                    CornerRadius="12"
+                    Visibility="{Binding HasImage, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Image Source="{Binding EventImage, Mode=OneWay}" Stretch="UniformToFill">
+                        <Image.Clip>
+                            <RectangleGeometry
+                                RadiusX="12"
+                                RadiusY="12"
+                                Rect="0,0,840,300" />
+                        </Image.Clip>
+                    </Image>
+                </Border>
+
+                <!--  EVENT INFO GRID  -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!--  Date & Time  -->
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="0,0,10,15">
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="#7F8C8D"
+                            Text="📅 Date &amp; Time" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="16"
+                            Foreground="#333"
+                            Text="{Binding FormattedDate, Mode=OneWay}" />
+                    </StackPanel>
+
+                    <!--  Duration  -->
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="10,0,0,15">
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="#7F8C8D"
+                            Text="⏱️ Duration" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="16"
+                            Foreground="#333"
+                            Text="{Binding DurationText, Mode=OneWay}" />
+                    </StackPanel>
+
+                    <!--  Price  -->
+                    <StackPanel
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Margin="0,0,10,15">
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="#7F8C8D"
+                            Text="💰 Price per Ticket" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="16"
+                            Foreground="#333">
+                            <Run Text="$" />
+                            <Run Text="{Binding Price, StringFormat='{}{0:F2}', Mode=OneWay}" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!--  Capacity  -->
+                    <StackPanel
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Margin="10,0,0,15">
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="#7F8C8D"
+                            Text="👥 Capacity" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="16"
+                            Foreground="#333">
+                            <Run Text="{Binding CurrentBookings, Mode=OneWay}" />
+                            <Run Text="/" />
+                            <Run Text="{Binding MaxCapacity, Mode=OneWay}" />
+                            <Run Text="booked" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!--  Status  -->
+                    <StackPanel
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2">
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="#7F8C8D"
+                            Text="📊 Status" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="16"
+                            Text="{Binding StatusText, Mode=OneWay}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#27AE60" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsFull}" Value="True">
+                                            <Setter Property="Foreground" Value="#E74C3C" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+
+                <!--  DESCRIPTION  -->
+                <Border
+                    Padding="20"
+                    Background="#F8F9FA"
+                    BorderBrush="#DDD"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,12"
+                            FontSize="18"
+                            FontWeight="SemiBold"
+                            Foreground="#2C3E50"
+                            Text="📝 About This Event" />
+                        <TextBlock
+                            FontSize="14"
+                            Foreground="#333"
+                            LineHeight="24"
+                            Text="{Binding Description, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!--  ACTION BUTTONS  -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Grid.Column="1"
+                Width="180"
+                Margin="0,0,10,0"
+                Padding="30,12"
+                Command="{Binding BookEventCommand}"
+                Content="Book This Event"
+                FontSize="16"
+                IsEnabled="{Binding CanBook}"
+                Style="{StaticResource PrimaryButton}" />
+
+            <Button
+                Grid.Column="2"
+                Width="120"
+                Padding="30,12"
+                Command="{Binding CloseCommand}"
+                Content="Close"
+                FontSize="16"
+                Style="{StaticResource SecondaryButton}" />
+        </Grid>
+    </Grid>
+</Window>
