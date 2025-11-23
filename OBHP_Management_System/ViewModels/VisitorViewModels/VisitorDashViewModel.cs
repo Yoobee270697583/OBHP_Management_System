@@ -98,6 +98,7 @@ namespace OBHP_Management_System.ViewModels
         public ICommand FilterEventsCommand { get; private set; } = null!;
         public ICommand LogoutCommand { get; private set; } = null!;
         public ICommand CancelBookingItemCommand { get; private set; } = null!;
+        public ICommand ViewEventDetailsCommand { get; private set; } = null!;
 
 
         // ==================== INITIALIZATION ====================
@@ -176,10 +177,9 @@ namespace OBHP_Management_System.ViewModels
                 CanExecuteMethod: param => param is BookingItem && !IsLoading
             );
 
-            // ✅ Add FilterEventsCommand
-            FilterEventsCommand = new RelayCommand(
-                executeMethod: param => FilterEvents(),
-                CanExecuteMethod: param => true
+            ViewEventDetailsCommand = new RelayCommand(
+                executeMethod: param => ViewEventDetails(param),
+                CanExecuteMethod: param => param is Event
             );
         }
 
@@ -478,6 +478,19 @@ namespace OBHP_Management_System.ViewModels
             }
         }
 
+        private void ViewEventDetails(object? parameter)
+        {
+            if (parameter is not Event selectedEvent) return;
+
+            var detailsWindow = new Views.VisitorDash.EventDetailsWindow(selectedEvent, CurrentVisitor)
+            {
+                Owner = Application.Current.Windows
+                    .OfType<Window>()
+                    .FirstOrDefault(w => w.IsActive)
+            };
+
+            detailsWindow.ShowDialog();
+        }
         private void CloseCurrentWindow()
         {
             Application.Current.Windows
